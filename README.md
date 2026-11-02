@@ -17,6 +17,7 @@ Projektet är i planeringsfasen. Ingen modell är tränad och inga dataset har h
 - [Genomförandeplan](docs/PLAN.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
+- [Alla källor: klipp och träningsminuter](docs/SOURCE_VOLUMES.md)
 - [Experiment och utvärdering](docs/EXPERIMENTS.md)
 - [Datakontrakt](docs/DATA_CONTRACT.md)
 - [Beslut](docs/DECISIONS.md)

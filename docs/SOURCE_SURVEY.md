@@ -2,6 +2,8 @@
 
 Researchdatum: 2026-11-02. Webbsidor och dokumentation har granskats; inga ljud eller datasetarkiv har hämtats. En katalogträff är inte en verifierad import. Uppskattningar om användbarhet nedan är våra bedömningar.
 
+Se [volymtabellen](SOURCE_VOLUMES.md) för samtliga förslag, uppskattade klipp och ljud-/träningsminuter.
+
 ## Viktigaste nya fynd och prioritet
 
 1. **NST Swedish ASR:** granska metadata före nästa ljudpilot. Dokumenterade dialektområden och CC0 gör detta till en starkare kandidat än enbart postnummeretiketter. Kontrollera vilka geografifält som finns i den faktiska leveransen.
