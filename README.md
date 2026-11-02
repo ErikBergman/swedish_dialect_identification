@@ -16,6 +16,7 @@ Projektet är i planeringsfasen. Ingen modell är tränad och inga dataset har h
 
 - [Genomförandeplan](docs/PLAN.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
+- [Bred källinventering](docs/SOURCE_SURVEY.md)
 - [Experiment och utvärdering](docs/EXPERIMENTS.md)
 - [Datakontrakt](docs/DATA_CONTRACT.md)
 - [Beslut](docs/DECISIONS.md)
@@ -27,4 +28,4 @@ Planerad kodstruktur: `src/swedish_dialect_identification/` för Pythonkod och `
 
 ## Nästa steg
 
-Gör en begränsad datapilot för Klang `sv-clean`: granska metadata, regiontäckning och möjliga återkommande personer över talar-ID:n. Välj klasser och uppdelning först efter granskningen. Se etapp 1 i planen. SR-spåret väntar på svar från SR.
+Granska först NST:s separata metadata. Välj därefter NST och/eller Klang `sv-clean` för en begränsad datapilot; kontrollera regiontäckning och talargrupper. Välj klasser och uppdelning först efter granskningen. Se etapp 1 i planen. SR-spåret väntar på svar från SR.

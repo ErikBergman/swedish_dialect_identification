@@ -8,7 +8,7 @@ Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal 
 
 ## Etapp 1: granska underlaget före modellval
 
-**Nästa konkreta arbetsuppgift:** gör en reproducerbar metadata- och ljudpilot för Klang `sv-clean` enligt [datakällorna](DATA_SOURCES.md).
+**Nästa konkreta arbetsuppgift (uppdaterad efter bredare research):** granska först NST:s separata metadata enligt [källinventeringen](SOURCE_SURVEY.md). Välj därefter NST och/eller Klang `sv-clean` för en reproducerbar metadata- och ljudpilot enligt [datakällorna](DATA_SOURCES.md).
 
 - Läs licens och attribution, välj exakt datasetrevision och dokumentera hämtningen.
 - Inventera klipp, talar-ID:n, saknade regioner, klipplängder och antal talare per möjlig klass. Ljudhämtning ska vara ett uttryckligt körsteg med begränsat urval först.

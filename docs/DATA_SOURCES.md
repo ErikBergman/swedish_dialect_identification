@@ -2,6 +2,8 @@
 
 Kontrollerat mot länkade primärkällor 2026-11-02. Detta är en källinventering, inte ett besked om att ljud har hämtats eller att alla användningsfrågor är lösta. Villkor och revision ska kontrolleras igen vid import.
 
+Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, arkiv och kreativa insamlingsspår. Den uppdaterar prioriteringen: granska NST:s metadata innan första ljudpiloten väljs.
+
 ## Klang Dialects: första kandidat för datapilot
 
 [Klangs datasetkort](https://huggingface.co/datasets/KlangAI/klang-dialects) anger CC BY 4.0. `sv-clean` innehåller 1 804 klipp, 656 talar-ID:n och 5,15 timmar. `region` är ett frivilligt, självrapporterat tresiffrigt postnummerprefix. Geografisk täckning är starkast i söder. Samma person kan ha flera talar-ID:n. `sv-raw` överlappar `sv-clean`; båda är publicerade som `test`.
