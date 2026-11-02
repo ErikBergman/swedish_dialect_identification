@@ -1,0 +1,27 @@
+# Local data and model artifacts
+/data/
+/artifacts/
+/runs/
+/models/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.DS_Store
