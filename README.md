@@ -17,9 +17,14 @@ Projektet är i planeringsfasen. Ingen modell är tränad och inga dataset har h
 - [Genomförandeplan](docs/PLAN.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Experiment och utvärdering](docs/EXPERIMENTS.md)
+- [Datakontrakt](docs/DATA_CONTRACT.md)
 - [Beslut](docs/DECISIONS.md)
 - [Arbetssätt för kodassistenter](AGENTS.md)
 
 ## Struktur
 
-`src/swedish_dialect_identification/` reserveras för Pythonkod och `tests/` för tester. Lokala data och modellartefakter ska ligga i ignorerade kataloger. Installation och beroenden läggs till tillsammans med den första körbara datapiloten, så att de kan verifieras i praktiken.
+Planerad kodstruktur: `src/swedish_dialect_identification/` för Pythonkod och `tests/` för tester. Lokala data och modellartefakter ska ligga i ignorerade kataloger. Installation och beroenden läggs till tillsammans med den första körbara datapiloten, så att de kan verifieras i praktiken.
+
+## Nästa steg
+
+Gör en begränsad datapilot för Klang `sv-clean`: granska metadata, regiontäckning och möjliga återkommande personer över talar-ID:n. Välj klasser och uppdelning först efter granskningen. Se etapp 1 i planen. SR-spåret väntar på svar från SR.

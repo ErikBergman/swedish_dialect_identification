@@ -1,0 +1,39 @@
+# Datakällor och tillstånd
+
+Kontrollerat mot länkade primärkällor 2026-11-02. Detta är en källinventering, inte ett besked om att ljud har hämtats eller att alla användningsfrågor är lösta. Villkor och revision ska kontrolleras igen vid import.
+
+## Klang Dialects: första kandidat för datapilot
+
+[Klangs datasetkort](https://huggingface.co/datasets/KlangAI/klang-dialects) anger CC BY 4.0. `sv-clean` innehåller 1 804 klipp, 656 talar-ID:n och 5,15 timmar. `region` är ett frivilligt, självrapporterat tresiffrigt postnummerprefix. Geografisk täckning är starkast i söder. Samma person kan ha flera talar-ID:n. `sv-raw` överlappar `sv-clean`; båda är publicerade som `test`.
+
+**Vårt beslut:** börja med endast `sv-clean`, lås en revision och skapa egna uppdelningar för denna uppgift. Talar-ID är en grupperingsnyckel, inte en garanti för unika personer. Region är en svag geografisk etikett. Kontrollera dubbletter och möjliga återkommande personer innan resultaten beskrivs som talaroberoende. Materialet är inte ett verifierat dialektfacit.
+
+Vid import: spara attribution, licensreferens, revision och ändringsbeskrivning. Kontrollera metadata utan att oavsiktligt hämta ljud; ljudet ingår i Parquetfilerna.
+
+## Sveriges Radio: väntar på svar
+
+Erik har mejlat SR om API-användning för ett open source-projekt. Inget beviljat tillstånd är dokumenterat här.
+
+[API-villkoren](https://www.sverigesradio.se/artikel/api-villkor) begränsar lagring, nedladdning och ändring i punkt 1 och kräver föregående godkännande för ML i punkt 8. Sidan säger att API:t inte längre underhålls. [SR:s tekniska support](https://teknisk-support.sverigesradio.se/org/teknisk-support/d/sveriges-radios-apier/) beskriver även planerad avveckling utan ett fast datum.
+
+När svar kommer, dokumentera vad som uttryckligen tillåts:
+
+- Vilka program, kanaler, inslag och tidsperioder som omfattas samt eventuella volymgränser.
+- Hämtning, lokal lagring, klippning och annan bearbetning samt lagringstid/radering.
+- Träning, utvärdering och eventuell modellpublicering.
+- Publicering av kod, metadata, ljud och härledda artefakter var för sig.
+- Hur röster och andra personuppgifter får hanteras, inklusive berörda medverkande.
+
+Förvara mejl och kontaktuppgifter privat. Versionshantera en saklig sammanfattning av omfattning, datum och begränsningar. Ett allmänt API-godkännande ska inte antas täcka alla punkter ovan. Ingen SR-insamling byggs i första etappen.
+
+## SweDia 2000: möjligt senare referensmaterial
+
+[Researchdata.se:s katalogpost](https://researchdata.se/sv/catalogue/dataset/ext0020-1) beskriver drygt 1 300 talare från 107 orter, kontrollerat och spontant tal samt begränsad åtkomst. Användningen anges vara för forskning och/eller undervisning.
+
+Undersök om ett fristående hobbyprojekt kan få tillgång och vad som gäller för modeller och publicering. Anta inte att åtkomst innebär fri återpublicering. SweDia är ett möjligt senare utvärderingsspår, inte ett beroende för första piloten.
+
+## Tidigare forskning och andra researchspår
+
+[Blomqvist, Chalmers 2017](https://odr.chalmers.se/items/164f1cb1-ed1a-4195-97b8-faa3a31ae9bd) studerar sju dialekter med SweDia2000. Sammanfattningen rapporterar 61,3 procent för enstaka ord och omkring 80 procent med tolv ord. Detta är bakgrund, inte en jämförbar referenspoäng för vårt upplägg.
+
+Isofs Dialektkarta och ytterligare öppna dataset från den tidigare konversationen är ännu inte granskade för detta projekt. Det finns inget verifierat underlag här för att hävda att projektet är först med sin lösning.
