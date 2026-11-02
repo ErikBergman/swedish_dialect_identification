@@ -6,6 +6,27 @@ Undersök om akustiska drag kan förutsäga bred regional anknytning i svenskt t
 
 Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal från en person. Datapiloten får använda kortare originalklipp; klipplängder ska redovisas och korta klipp får inte förlängas artificiellt för att motsvara produktmålet. Närliggande dialekter, blanddialekter och kartvisning är senare forskningsfrågor.
 
+## Lagringskrav: strömmande data från Koofr via rclone
+
+Beslut 2026-11-02: datorn är en MacBook Air M2 (2022) med mycket begränsat ledigt diskutrymme. Koofr ska vara projektets fjärrlager för tillåtet ljud och större härledda artefakter. Data ska läsas bitvis via rclone till en begränsad lokal arbetsbuffert; hela dataset får inte laddas ned eller synkroniseras till datorn. Längre körtid accepteras. Träning och featureextraktion körs lokalt; fjärrlagring tillför inte RAM eller beräkningskraft.
+
+Flöde: **Koofr → begränsad lokal buffert → MFCC/frysta talrepresentationer → återanvändbara features → klassificerare**.
+
+- Kontrollera ledigt diskutrymme, RAM och tillgänglig Koofr-kvot innan pilot. Sätt en konfigurerbar lagringsbudget och en reserv för macOS/växlingsminne. Budgetera också modellvikter, beroenden, temporära filer, loggar och bibliotekens egna cachekataloger.
+- Konfigurera en särskild rclone-remote för Koofr med applösenord lokalt. Inga lösenord, autentiseringsfiler eller hemliga anslutningsuppgifter i Git eller experimentloggar. Anslutningen är ännu inte konfigurerad.
+- Använd explicit rclone-baserad överföring av små datapaket eller strömning till läsaren. En monterad fjärrdisk får inte antas ge en hård cachegräns; diskbudgeten måste upprätthållas och kontrolleras av pipelinen.
+- Börja med paket om cirka 100–250 MB som ett justerbart pilotvärde. Tillåt högst ett aktivt paket och, endast om budgeten räcker, ett förhämtat paket. Räkna även in uppackad/avkodad storlek och RAM-buffertar. Gör utrymmeskontroll före varje överföring och pausa innan reserven underskrids.
+- Planera även första importen utan en full lokal kopia. Stora originalarkiv ska om möjligt läsas sekventiellt från källan och delas till Koofr i små paket, med samma lokala budget. Kontrollera att källformat och tillstånd medger detta; välj ett mindre urval eller annan källa om formatet kräver större arbetsutrymme.
+- Behåll fjärrlagrade original oförändrade. Ta bort endast projektets färdigbehandlade, återskapningsbara lokala buffertfiler när resultat har sparats och verifierats. Använd inte speglande synkronisering som kan radera fjärroriginal.
+- Spara paketindex, källrevision, kontrollsummor, transformationsversion och bearbetningsstatus. Skriv resultat atomärt, återförsök nätverksfel med väntetid och återuppta från senast verifierade delsteg. Saknade eller misslyckade paket får inte hoppas över tyst.
+- Skapa talargrupper och lås split innan strömmande träning. Blanda paket och exempel reproducerbart med begränsad minnesbuffert inom respektive split; blanda aldrig ihop träning, validering och test.
+- Beräkna MFCC eller frysta embeddingar en gång per versionsatt konfiguration. Återanvänd dem mellan klassificerarförsök för att undvika upprepad ljudhämtning. Lagra även features på Koofr om de inte ryms lokalt. Vid behov av träning i omgångar väljs en klassificerare med stöd för inkrementell träning; vanlig logistisk regression får inte antas stödja detta direkt.
+- Koofr-uppladdning omfattas av respektive källas lagrings- och användningsvillkor. SR-spåret väntar fortsatt på dokumenterat tillstånd.
+
+**Acceptanskriterier för lagringspiloten:** en liten körning via Koofr/rclone håller den uppmätta disk- och minnesbudgeten, kan återupptas efter avbrott utan dubblerade resultat och ger samma urval och features som en lokal kontrollkörning. Logga maximalt lokalt utrymme och överförd datamängd. Kontrollera att inga dolda helhetsnedladdningar sker.
+
+Tekniska referenser: [rclones Koofr-stöd](https://rclone.org/koofr/) och [Koofrs krav på applösenord för rclone](https://koofr.eu/help/koofr_with_webdav/why-does-my-rclone-connection-not-work/). Exakt överföringssätt och bibliotek verifieras i piloten.
+
 ## Etapp 1: granska underlaget före modellval
 
 **Nästa konkreta arbetsuppgift (uppdaterad efter bredare research):** granska först NST:s separata metadata enligt [källinventeringen](SOURCE_SURVEY.md). Välj därefter NST och/eller Klang `sv-clean` för en reproducerbar metadata- och ljudpilot enligt [datakällorna](DATA_SOURCES.md).
@@ -23,22 +44,22 @@ Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal 
 ## Etapp 2: skapa en liten reproducerbar Pythonpipeline
 
 - Välj stödd Pythonversion efter bibliotekskontroll; skapa virtuell miljö, projektmetadata och låsta beroenden. Börja CPU-baserat och verifiera installationen lokalt.
-- Implementera import till ett lokalt manifest enligt [datakontraktet](DATA_CONTRACT.md). Behåll originalen; härledda ljudfiler ska kunna återskapas.
+- Implementera Koofr/rclone-flödet och lagringspiloten ovan. Utöka [datakontraktet](DATA_CONTRACT.md) med fjärrobjekt/paket, kontrollsumma och lokal buffertsökväg; permanent lokal ljudfil ska inte krävas. Behåll ett litet lokalt manifest och splitindex. Originalen på Koofr bevaras och härledningar ska kunna återskapas.
 - Skapa deterministiska tränings-, validerings- och testuppdelningar på talargruppsnivå. Spara ett versionsbundet splitmanifest.
 - Kontrollera samplingsfrekvens, kanaler, tomma filer, varaktighet och dubbletter. Bestäm filtrering före experimenten.
 - Testa särskilt att talare, originalklipp, dubbletter och segment inte läcker mellan uppdelningar. Testa att saknade etiketter inte gissas fram.
 
-**Klart när:** en dokumenterad körning kan återskapa manifest, split och kvalitetsrapport utan SR eller manuella filändringar. Ljud och privata manifest ligger utanför Git.
+**Klart när:** en dokumenterad körning kan återskapa manifest, split och kvalitetsrapport utan SR eller manuella filändringar. Lagringspilotens acceptanskriterier ska också vara uppfyllda. Ljud och privata manifest ligger utanför Git.
 
 ## Etapp 3: enkel referensmodell
 
-Kör majoritetsklass och MFCC med logistisk regression enligt [experimentplanen](EXPERIMENTS.md). MFCC sammanfattar ljudets spektrala egenskaper; en enkel klassificerare gör det lättare att förstå vad datan räcker till. Studera fel och klassobalans innan fler modeller läggs till.
+Kör majoritetsklass och MFCC med logistisk regression enligt [experimentplanen](EXPERIMENTS.md). MFCC sammanfattar ljudets spektrala egenskaper; en enkel klassificerare gör det lättare att förstå vad datan räcker till. Återanvänd sparade MFCC-features och välj inkrementell klassificering om featuremängden inte ryms i minnet. Studera fel och klassobalans innan fler modeller läggs till.
 
 **Klart när:** experimentet går att upprepa med samma datarevision och seed; resultat, förväxlingsmatris och begränsningar är dokumenterade. Ett svagt resultat är ett giltigt utfall och ska inte döljas genom ändrad testuppdelning.
 
 ## Etapp 4: jämför med förtränade talrepresentationer
 
-Välj en specifik WavLM- eller Wav2Vec2-checkpoint först efter kontroll av modellkort, licens, språkstöd och lokal körbarhet. Extrahera frysta representationer och träna samma typ av enkel klassificerare. Jämför på identiska klipp och uppdelningar. Finjustering av hela modellen görs först om denna jämförelse motiverar kostnaden.
+Välj en specifik WavLM- eller Wav2Vec2-checkpoint först efter kontroll av modellkort, licens, språkstöd och lokal körbarhet. Extrahera frysta representationer paketvis via Koofr/rclone och spara dem för återanvändning. Träna samma typ av enkel klassificerare. Jämför på identiska klipp och uppdelningar. Finjustering av hela modellen görs först om denna jämförelse motiverar kostnaden.
 
 **Klart när:** förbättring eller avsaknad av förbättring har redovisats tillsammans med beräkningstid, minnesbehov och felanalys.
 
