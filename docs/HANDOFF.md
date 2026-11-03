@@ -47,6 +47,10 @@ Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/v
 
 ## Nästa steg när Erik vill gå vidare
 
+**Genomfört åtkomsttest 2026-11-03:** se [testprotokollet](SOURCE_ACCESS_TEST.md). Utan inloggning lästes 4 096 byte vardera från ett publikt SweDia-WAV-prov, en MP3 via Dialektkartan och en MP3 via Folke; alla tre svarade 206. Ingen ljudfil sparades, inget laddades upp till Koofr och ingen träning kördes. Lunds SweDia-metadata var läsbar men testad WAV-nedladdning gav 403; katalogens äldre SweDia-domän gav DNS-fel. Full forskningskorpusåtkomst är inte verifierad.
+
+Isofs två testposter innehöll ortskoordinater men relationen var `place_collected`, inte verifierad uppväxtort. Folkes testpost angav CC BY 2.5 SE, medan Dialektkartans licensfält var tomt. Licensfyndet gäller bara den posten. Privata råloggar och metadata, totalt cirka 3 MB, ligger i ignorerade `runs/access-probe/`. Starta inte om hela åtkomstundersökningen; nästa steg är att belägga användningsvillkor och talaranknytning för ett litet konkret urval.
+
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
 2. Granska SweDia 2000 och Isof för detaljerad talaranknytning till ort/lokalt område, personnycklar och projektets tillåtna användningar. Klargör även privat Koofr-lagring och eventuell modellpublicering. Skicka inga förfrågningar utan instruktion.
 3. Välj ett litet urval från en källa som klarar granskningen och återanvänd Koofr/rclone-flödet. Postnummer, valkrets och inspelningsplats ska inte behandlas som uppväxtort utan belägg. Inget nytt NST-arbete ska startas.

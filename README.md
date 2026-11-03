@@ -20,6 +20,7 @@ Ingen lokal ljudcache eller full datasetsynkronisering används. Piloten behöve
 
 - [Genomförandeplan](docs/PLAN.md)
 - [Körbart Koofr/rclone-POC](docs/STREAMING_POC.md)
+- [Åtkomsttest: SweDia och Isof](docs/SOURCE_ACCESS_TEST.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
 - [Alla källor: klipp och träningsminuter](docs/SOURCE_VOLUMES.md)

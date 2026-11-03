@@ -35,6 +35,8 @@ Tekniska referenser: [rclones Koofr-stöd](https://rclone.org/koofr/) och [Koofr
 
 **Nästa konkreta uppgift efter transport-POC:** granska SweDia 2000 och Isof för faktisk ortsanknytning, åtkomst och villkor för projektets användning. Välj därefter en begränsad pilot från en godkänd källa med tillräckligt detaljerad geografi enligt [datakällorna](DATA_SOURCES.md). Klang kräver kontroll av vad postnummeruppgiften avser; RixVox kräver källbelagd talarbakgrund. Ingen ersättningskälla är ännu vald.
 
+**Delsteg klart 2026-11-03:** [tekniskt åtkomsttest](SOURCE_ACCESS_TEST.md) lyckades för ett publikt SweDia-ljudprov och ljud/metadata via Dialektkartan och Folke. Hela SweDias forskningskorpus är inte åtkomstverifierad. Isofs prov visade redan ortskoordinater, men de gällde insamlingsplats; nästa steg är att belägga talaranknytning och tillåten användning för ett konkret urval.
+
 - Läs licens och attribution, välj exakt datasetrevision och dokumentera hämtningen.
 - Inventera klipp, talar-ID:n, saknade regioner, klipplängder och antal talare per möjlig klass. Ljudhämtning ska vara ett uttryckligt körsteg med begränsat urval först.
 - Lyssna på ett litet regionalt spritt urval: en talare, begripligt svenskt tal, musik, brus och eventuell förställning. Registrera urval och bedömningsgrund lokalt.

@@ -47,8 +47,16 @@ Förvara mejl och kontaktuppgifter privat. Versionshantera en saklig sammanfattn
 
 Undersök om ett fristående hobbyprojekt kan få tillgång och vad som gäller för modeller och publicering. Anta inte att åtkomst innebär fri återpublicering. Granska även hur talarens ortsanknytning är dokumenterad och hur många oberoende talare varje ort har. SweDia är en prioriterad kandidat för träning och/eller utvärdering, men åtkomst och projektets tillåtna användning återstår att klarlägga.
 
+**Åtkomsttest 2026-11-03:** ett publikt WAV-prov från Göteborgs webbplats svarade utan inloggning med HTTP 206 och 4 096 byte. Lunds arkiv visade orts-/sessionsmetadata öppet, men en testad WAV-länk gav 403. Katalogens äldre länk `swedat.ling.su.se` gav DNS-fel. Tillgång till hela forskningskorpusen och projektets användningar är inte verifierade. Se [testprotokollet](SOURCE_ACCESS_TEST.md).
+
+## Isof: teknisk åtkomst verifierad för enstaka exempel
+
+**Åtkomsttest 2026-11-03:** Dialektkartan och Folke gav vardera en publik metadatapost och ett MP3-prov via HTTP Range, 206 och 4 096 byte per fil. Folkes testpost angav CC BY 2.5 SE; Dialektkartans testpost hade tomt licensfält. Detta gäller enskilda poster och ska inte generaliseras till hela samlingen.
+
+Båda posterna hade ortskoordinater med relationen `place_collected`. Koordinaterna avser därmed insamlingsplats i dessa exempel och styrker inte i sig talarens uppväxtort. Nästa granskning behöver belägga talaranknytning och licens för ett konkret litet urval. Ingen träning eller Koofr-uppladdning har startats. Metod, källor och begränsningar finns i [testprotokollet](SOURCE_ACCESS_TEST.md).
+
 ## Tidigare forskning och andra researchspår
 
 [Blomqvist, Chalmers 2017](https://odr.chalmers.se/items/164f1cb1-ed1a-4195-97b8-faa3a31ae9bd) studerar sju dialekter med SweDia2000. Sammanfattningen rapporterar 61,3 procent för enstaka ord och omkring 80 procent med tolv ord. Detta är bakgrund, inte en jämförbar referenspoäng för vårt upplägg.
 
-Isof är också prioriterat för fortsatt granskning. Översikten är läst, men metadata, ortsanknytning och användningsvillkor för ett konkret träningsurval är ännu inte verifierade. Det finns inget verifierat underlag här för att hävda att projektet är först med sin lösning.
+Ytterligare kandidater finns i [källinventeringen](SOURCE_SURVEY.md). Det finns inget verifierat underlag här för att hävda att projektet är först med sin lösning.

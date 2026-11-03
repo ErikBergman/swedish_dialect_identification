@@ -4,6 +4,8 @@ Grundinventering: 2026-11-02. Prioritering uppdaterad 2026-11-03 efter Eriks bes
 
 Se [volymtabellen](SOURCE_VOLUMES.md) för samtliga förslag, uppskattade klipp och ljud-/träningsminuter.
 
+Uppföljning 2026-11-03: ett litet [åtkomsttest av SweDia och Isof](SOURCE_ACCESS_TEST.md) har verifierat publik läsning av tre ljudprefix och två Isof-metadataposter. Full korpusåtkomst och träningsurval återstår att bedöma. En testad Folke-post har uttrycklig CC BY-licens, men ortskoordinaterna i båda Isof-posterna anger insamlingsplats.
+
 ## Viktigaste nya fynd och prioritet
 
 1. **SweDia 2000 och Isof:** prioritera granskning av ortsanknytning, personnycklar och villkor för träning, privat molnlagring och modellpublicering. Ingen ny huvudkälla är ännu vald.
