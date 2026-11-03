@@ -82,6 +82,34 @@ class StreamingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Manifest ändrat"):
             poc.consume(self.manifest, self.state)
 
+    def test_inspection_manifest_never_starts_transfer(self):
+        poc.atomic_json(self.manifest, {"uploaded": False, "objects": [self.item]})
+        with patch.object(poc.subprocess, "Popen") as process:
+            with self.assertRaisesRegex(ValueError, "kandidatmanifest"):
+                poc.consume(self.manifest, self.state)
+            process.assert_not_called()
+
+    def test_completed_object_survives_later_interruption(self):
+        second = {**self.item, "id": "second"}
+        poc.atomic_json(self.manifest, {"objects": [self.item, second]})
+        original = poc.stream_object
+        attempts = 0
+
+        def interrupt_second(*args, **kwargs):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 2:
+                raise InterruptedError("Simulerat avbrott på andra objektet")
+            return original(*args, **kwargs)
+
+        with patch.object(poc, "stream_object", side_effect=interrupt_second):
+            with self.assertRaises(InterruptedError):
+                poc.consume(self.manifest, self.state)
+        self.assertEqual(list(json.loads(self.state.read_text())["results"]), ["test"])
+        report = poc.consume(self.manifest, self.state)
+        self.assertEqual(report["transferred_bytes_this_run"], len(self.content))
+        self.assertEqual(report["completed"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -94,6 +94,8 @@ def consume(manifest_path, state_path, interrupt_after=None):
     check_disk(state_path.parent)
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
+    if manifest.get("uploaded") is False:
+        raise ValueError("Endast granskat kandidatmanifest; objekten är inte uppladdade.")
     if interrupt_after is not None and interrupt_after <= 0:
         raise ValueError("Avbrottsgränsen måste vara positiv.")
     revision = hashlib.sha256(manifest_bytes).hexdigest()
