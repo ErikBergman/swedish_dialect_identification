@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Senast förberett: kommando för längre träning
+
+Erik bad om ett kommando för längre träning. [Kommando och plan](LONG_TRAINING.md): `.venv/bin/python -u scripts/train_long.py --epochs 300`. Fyra modeller tränas från grunden med samma 16-gruppsurval och fyrdelade split, snapshot vid 35 och slutpunkt vid 300. Tidigare modeller bevaras; nytt utdata ligger i `runs/swedia-long-300-v1/`. Samma kommando återupptar batchvis efter avbrott; annat epochtal får separat katalog. Detta är fortsatt utforskande CV på samma personer och ingen ny oberoende testmängd. Ingen större körning har startats av Codex; bara verklig förkontroll utan träning. 46 tester passerar.
+
 ## Senaste körning: 60 epoker och 16 poolade testgrupper
 
 Erik bad sedan om mer träning och fler testgrupper. [Förbestämd korsvalidering](CROSS_VALIDATION.md) är klar: fyra modeller med åtta träningsgrupper/fyra valideringsgrupper/fyra testgrupper vardera. Alla befintliga 16 källtalargrupper testas en gång per epochpunkt, alltid utanför just den modellens träning och skalning. Inga nya personer eller ljud har hämtats. Modellerna tränades från grunden till 60 epoker med snapshot vid 35; gamla vikter användes inte för roterade splitar.

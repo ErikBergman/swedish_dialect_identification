@@ -35,6 +35,7 @@ Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort.
 - [Resultat från första SweDia-piloten](docs/RESULTS_SWEDIA_PILOT.md)
 - [Kort fortsättning och självtest](docs/SELF_TEST.md)
 - [Mer träning och 16 testgrupper genom korsvalidering](docs/CROSS_VALIDATION.md)
+- [Kommando för längre träning](docs/LONG_TRAINING.md)
 - [Fler talare: granskning och åtkomstvägar](docs/SOURCE_EXPANSION.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
