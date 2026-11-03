@@ -6,6 +6,8 @@
 
 **Aktuellt källbeslut 2026-11-03:** NST Swedish ASR väljs bort helt, inklusive grovträning, finjustering och utvärdering. Inga fler NST-importer eller metadatautredningar planeras. Transportprovets kod och mätningar behålls som historik.
 
+**Nytt delmål 2026-11-03:** ett terminalkommando ska starta en liten privat SweDia-forskningspilot och återuppta efter avbrott med små förluster. [Pilotplanen](TRAINING_PILOT.md) låser fyra orter, 16 publika talprov och MFCC/SGD på CPU. Import och features sparas per fil, modellen efter högst åtta featurefönster. Koordinatkopplingen väntar; inga nya kart- eller geokodningssteg ingår. Detta tekniska delmål ersätter inte kraven på datakvalitet före ett större experiment.
+
 Undersök om akustiska drag kan förutsäga mer detaljerad geografisk anknytning i svenskt tal hos tidigare ohörda personer. Källvalet ska kräva dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område; en etikett som ”Norrland” räcker inte. Om underlaget bara har postnummeretiketter ska resultaten beskrivas som regional klassificering, inte verifierad dialektidentifiering.
 
 Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal från en person. Datapiloten får använda kortare originalklipp; klipplängder ska redovisas och korta klipp får inte förlängas artificiellt för att motsvara produktmålet. Metadatan ska redan från början stödja mer detaljerad ortsanknytning. Hur väl närliggande dialekter kan särskiljas, blanddialekter och kartvisning behöver utvärderas i senare steg.

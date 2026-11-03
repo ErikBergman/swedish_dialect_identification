@@ -33,3 +33,10 @@
 - Granska i första hand SweDia 2000 och Isof för ortsanknytning, personnycklar och användningsvillkor. Klang och RixVox är kompletterande spår om geografins innebörd och detaljnivå kan styrkas. Ingen ersättningskälla är ännu vald.
 - Det genomförda Koofr/rclone-POC:et, dess kod, provfiler och mätningar behålls som historik. Transportflödet återanvänds för nästa källa. Dokumentationsändringen innebär ingen radering lokalt eller på Koofr.
 - Detta beslut ersätter tidigare NST-prioritering i loggen. Se [aktuell plan](PLAN.md) och [överlämning](HANDOFF.md).
+
+## 2026-11-03: Startkommando och små checkpoints
+
+- Erik beställde ett terminalkommando för träning och betonade små förluster vid terminalavbrott. Koordinatkopplingen ska vänta.
+- En avgränsad privat forskningspilot har implementerats med 16 publika SweDia-talprov från fyra orter, MFCC och inkrementell logistisk klassificering. Full korpusåtkomst eller publiceringsrätt antas inte. NST används inte.
+- Import och features sparas per fil om högst 3 MiB. Modell, optimerarräknare, skalning och nästa träningsposition sparas atomärt efter högst åtta featurefönster, med föregående generation som reserv.
+- 28 tester och en full syntetisk körning av startkommandot har verifierat flödet och återupptagningen. Verklig SweDia-import väntar på särskilt överföringsgodkännande efter automatisk gransknings avslag; se [pilotplanen](TRAINING_PILOT.md) och [överlämningen](HANDOFF.md).

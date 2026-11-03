@@ -16,6 +16,8 @@ Välj en källa med dokumenterad uppväxtort eller tydligt avgränsat lokalt omr
 
 ## Första experimentserien
 
+**Avgränsad teknisk pilot 2026-11-03:** [SweDia-piloten](TRAINING_PILOT.md) har fyra ortsklasser och totalt 16 publika källpersoner, fördelade 8/4/4 på träning/validering/test. MFCC med inkrementell logistisk klassificering (`SGDClassifier`, log loss) används för att kunna spara efter varje batch. Denna lilla körning prövar träning och återupptagning, med tydlig begränsning till källans ortsetiketter och utan koordinatkoppling. Planens riktmärke för en stabil modell är inte uppfyllt. Ett större experiment kräver mer datagranskning och får inte motiveras med denna pilots testresultat ensamma.
+
 | ID | Data | Representation och modell | Syfte |
 | --- | --- | --- | --- |
 | E00 | Godkänd pilotkälla med dokumenterad ortsanknytning | Majoritetsklass | Visa den enklaste jämförelsen. |

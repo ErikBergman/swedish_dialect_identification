@@ -12,15 +12,26 @@ Ett första maskininlärningsprojekt för att undersöka regionala drag i svensk
 
 **Beslut 2026-11-03:** NST Swedish ASR väljs bort helt som datakälla, även för grovträning. Nästa källval ska prioritera detaljerad geografisk metadata.
 
-Ett tidigare Koofr/rclone-POC fungerar: tre NST-klipp (432 kB, 13,5 sekunder) har importerats till Koofr och lästs därifrån till RAM med verifierade kontrollsummor och signalmått. Avbrott och omstart är provade. Ingen modell är tränad.
+Ett tidigare Koofr/rclone-POC fungerar: tre NST-klipp (432 kB, 13,5 sekunder) har importerats till Koofr och lästs därifrån till RAM med verifierade kontrollsummor och signalmått. Avbrott och omstart är provade. Ingen färdig dialektmodell finns.
 
 Ingen lokal ljudcache eller full datasetsynkronisering används. Piloten behöver cirka 19 MiB lokalt för metadata och manifest och uppmättes till under 100 MiB sammanlagd RSS för Python/rclone. Se [körkommandon, gränser och mätningar](docs/STREAMING_POC.md) samt [överlämningen](docs/HANDOFF.md).
+
+## Starta träningspiloten
+
+```bash
+bash /Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification/scripts/train.sh
+```
+
+Kommandot förbereder ett begränsat publikt SweDia-urval från Bara, Fole, Orsa och Burträsk och tränar en liten MFCC/SGD-modell lokalt. Kör samma kommando igen efter avbrott: färdiga filer och features återanvänds, modellen fortsätter från senast sparade batch. Högst en pågående ljudfil om 3 MiB eller en batch om åtta featurefönster behöver göras om. Ingen koordinatkoppling ingår. Se [urval, forskningsvillkor, resurser och avbrottsskydd](docs/TRAINING_PILOT.md).
+
+Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort. Den är inte en färdig produktmodell eller ett belägg för tillförlitlig ortsbestämning.
 
 ## Dokumentation
 
 - [Genomförandeplan](docs/PLAN.md)
 - [Körbart Koofr/rclone-POC](docs/STREAMING_POC.md)
 - [Åtkomsttest: SweDia och Isof](docs/SOURCE_ACCESS_TEST.md)
+- [Startkommando och återupptagbar träning](docs/TRAINING_PILOT.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
 - [Alla källor: klipp och träningsminuter](docs/SOURCE_VOLUMES.md)
@@ -31,8 +42,8 @@ Ingen lokal ljudcache eller full datasetsynkronisering används. Piloten behöve
 
 ## Struktur
 
-POC-skripten finns under `scripts/` och testerna under `tests/`. De använder Pythons standardbibliotek och lokalt installerad rclone, utan nya Pythonberoenden. Python 3.14.4 och rclone 1.75.2 har verifierats. Lokala metadata/manifest ligger i ignorerade `data/` och resultat i `runs/`. Senare produktionskod kan flyttas till `src/swedish_dialect_identification/`.
+Skripten finns under `scripts/` och testerna under `tests/`. Transport-POC:et använder standardbiblioteket och rclone. Träningen använder en separat `.venv` med hash-låsta paket i `requirements-training.lock`; Python 3.14.4 på macOS arm64 är verifierat. Lokala metadata/manifest ligger i ignorerade `data/` och resultat i `runs/`. Senare produktionskod kan flyttas till `src/swedish_dialect_identification/`.
 
 ## Nästa steg
 
-Transportdelmålet är uppnått och flödet kan återanvändas för en annan källa. Granska i första hand SweDia 2000 och Isof för ortsanknutet material och tillåtna användningar. Klang och RixVox är kompletterande spår bara om geografins innebörd och detaljnivå kan styrkas. Ingen ny träningskälla, klassindelning eller split är vald. SR-spåret väntar på svar från SR.
+Nästa delmål är att starta och återuppta den lilla SweDia-träningspiloten med kommandot ovan. Före större modellförsök behöver talaranknytning, intervjuarinpass och fler oberoende personer granskas. Isof är fortsatt ett kompletterande spår. Kopplingen till koordinater väntar. SR-spåret väntar på svar från SR.

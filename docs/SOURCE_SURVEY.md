@@ -8,7 +8,7 @@ Uppföljning 2026-11-03: ett litet [åtkomsttest av SweDia och Isof](SOURCE_ACCE
 
 ## Viktigaste nya fynd och prioritet
 
-1. **SweDia 2000 och Isof:** prioritera granskning av ortsanknytning, personnycklar och villkor för träning, privat molnlagring och modellpublicering. Ingen ny huvudkälla är ännu vald.
+1. **SweDia 2000 och Isof:** SweDias publika lokala dialektprov är valda för en liten privat forskningspilot enligt [pilotplanen](TRAINING_PILOT.md). Prioritera fortsatt granskning av ortsanknytning, personnycklar och villkor före större träning och modellpublicering. Isof är ett kompletterande spår.
 2. **Klang:** möjlig liten komplettering, under förutsättning att postnummeruppgiftens innebörd och detaljnivå räcker för uppgiften. Den är inte verifierad uppväxtort.
 3. **RixVox-v2:** stor volym med identifierade talare. Kräver källbelagd uppväxtort eller lokal bakgrund; valkrets får inte ersätta detta.
 4. **Nordic Dialect Corpus, Talko och lokala arkiv:** möjliga ortsanknutna kompletteringar. Kontrollera tillstånd och överlappning med andra samlingar.

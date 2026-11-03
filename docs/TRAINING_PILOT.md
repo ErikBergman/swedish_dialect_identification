@@ -66,4 +66,6 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Körresultat för det verkliga urvalet dokumenteras efter förberedelse- och kontrollkörningen. Ett nytt fullt modellresultat är inte påstått enbart för att startkommandot finns.
+**Verifierat 2026-11-03:** 28 tester godkända. Hela startkommandot är dessutom provat med 16 syntetiska toner och verklig lokal rclone-läsning: en batch sparades, en ny process återupptog till nästa batch och en tredje process slutförde alla 30 epoker och skrev slutrapport. Detta är ett separat systemtest under `runs/training-smoke-synthetic/`, inte ett mänskligt dialektresultat.
+
+**Verkligt urval väntar på uttryckligt överföringsgodkännande:** automatisk godkännandegranskning stoppade `--prepare-only` eftersom just de 16 SweDia-röstproven och Koofr-destinationen måste godkännas särskilt. Frågan har ställts till Erik i chatten. Inget verkligt SweDia-ljud har ännu laddats upp eller tränats på. Efter godkännande ska förberedelser och en enda riktig träningsbatch verifieras före överlämning av den fortsatta körningen. Körresultat dokumenteras då här; syntetiska tester får inte ersätta denna redovisning.

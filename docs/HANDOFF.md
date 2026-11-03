@@ -3,11 +3,27 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Aktuellt delmål: ett startkommando för återupptagbar träning
+
+Erik har beställt ett terminalkommando som startar träning och inte förlorar mer än små delsteg om terminalen avbryts. Koppling till koordinater ska vänta. Startkommandot är implementerat:
+
+```bash
+bash /Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification/scripts/train.sh
+```
+
+Se [pilotplan och avbrottsskydd](TRAINING_PILOT.md). Urvalet är 16 publika SweDia-talprov från Bara, Fole, Orsa och Burträsk, fyra källpersoner per ort, med fast split 8/4/4. Ortsetiketten följer källans lokala dialektprov; individuellt verifierad uppväxt och diarisation saknas och får inte påstås vara lösta. Användningen är en privat forskningspilot enligt katalogens forskning-/undervisningsvillkor; inga data eller modellvikter publiceras.
+
+Import och features sparas per originalfil om högst 3 MiB. Modell, skalning och exakt nästa träningsposition sparas atomärt efter varje batch om högst åtta featurefönster. Kör samma kommando efter avbrott. En föregående checkpoint och processlås finns. Ändrad data, kod eller numeriska beroenden avvisas i en befintlig körning. Ingen full lokal ljudsamling lagras; original går via Koofr. Alla privata artefakter ligger under ignorerade `runs/`.
+
+Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1 och scikit-learn 1.9.1 är installerade i `.venv` via binärhjul. Alla sju beroenden är hash-låsta i `requirements-training.lock`. Miljön är cirka 203 MiB. Start kräver 8,5 GiB ledigt; fortsatta filsteg kontrollerar 8 GiB diskreserv. 28 tester passerar, inklusive verklig SIGKILL under checkpointskrivning, exakt modellidentitet efter återupptagning av osparad batch och lås mot samtidiga processer.
+
+**Väntar på uttryckligt överföringsgodkännande:** automatisk godkännandegranskning avvisade kontrollkörningen eftersom de 16 SweDia-röstproven och Koofr-destinationen måste godkännas särskilt. En fråga har ställts i chatten om just `dialects_app_storage:swedish_dialect_identification/training/swedia-public-v1/`. Ingen verklig SweDia-import eller träning får påstås genomförd innan detta är löst. En full körning av startkommandot med syntetiska toner och lokal rclone-läsning är klar under `runs/training-smoke-synthetic/`: batch 1 och 2 sparades i separata processer, sedan återupptogs till 30 epoker och slutrapport. Detta använder inte mänskliga röster och är inte ett dialektresultat. RSS-övre gräns: 150 585 344 byte; syntetiska testartefakter cirka 1,56 MB.
+
 ## Aktuellt beslut: NST bortvalt helt
 
 Erik har valt bort NST Swedish ASR helt eftersom tio breda uppväxtregioner, exempelvis ”Norrland”, inte ger tillräckligt detaljerad data för idén. Detta ersätter tidigare förslag om NST för grovträning följt av finjustering. Använd inte NST för träning, finjustering eller utvärdering och fortsätt inte import- eller metadataarbetet för den källan.
 
-Nästa källval ska prioritera dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. Granska först SweDia 2000 och Isof, inklusive åtkomst och användningsvillkor. Klang och RixVox är kompletterande spår om geografin kan styrkas; postnummer eller valkrets ensam är inte verifierad uppväxtort. Ingen ersättningskälla är ännu vald.
+Nästa större källval ska prioritera dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. SweDias publika lokala dialektprov är valda för den lilla tekniska forskningspiloten ovan; fortsatt granskning av SweDia och Isof behövs före större träning. Klang och RixVox är kompletterande spår om geografin kan styrkas; postnummer eller valkrets ensam är inte verifierad uppväxtort.
 
 Koofr/rclone-flödet och dess verifierade transportresultat återanvänds för nästa källa. Befintliga provfiler, kod och mätningar behålls som historik; detta beslut innebär ingen radering av lokala filer eller fjärrobjekt.
 
@@ -52,8 +68,8 @@ Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/v
 Isofs två testposter innehöll ortskoordinater men relationen var `place_collected`, inte verifierad uppväxtort. Folkes testpost angav CC BY 2.5 SE, medan Dialektkartans licensfält var tomt. Licensfyndet gäller bara den posten. Privata råloggar och metadata, totalt cirka 3 MB, ligger i ignorerade `runs/access-probe/`. Starta inte om hela åtkomstundersökningen; nästa steg är att belägga användningsvillkor och talaranknytning för ett litet konkret urval.
 
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
-2. Granska SweDia 2000 och Isof för detaljerad talaranknytning till ort/lokalt område, personnycklar och projektets tillåtna användningar. Klargör även privat Koofr-lagring och eventuell modellpublicering. Skicka inga förfrågningar utan instruktion.
-3. Välj ett litet urval från en källa som klarar granskningen och återanvänd Koofr/rclone-flödet. Postnummer, valkrets och inspelningsplats ska inte behandlas som uppväxtort utan belägg. Inget nytt NST-arbete ska startas.
-4. Först därefter: låst split, MFCC eller frysta representationer och en enkel klassificerare enligt [planen](PLAN.md). Behåll källans detaljerade geografi även om ett första experiment använder färre klasser. Kontrollera kompatibilitet och resursbudget innan beroenden installeras.
+2. Slutför vid behov den konkreta överföringsfrågan ovan. När den är godkänd: kör `bash scripts/train.sh --prepare-only`, följt av `bash scripts/train.sh --max-new-batches 1` för att verifiera en riktig sparad träningsbatch. Inga koordinater ska kopplas på.
+3. Lämna det vanliga startkommandot till Erik för att starta/fortsätta den fulla lilla körningen. Färdiga features återanvänds och träning efter förberedelser kräver inget nätverk. Inget nytt NST-arbete ska startas.
+4. Före större experiment: granska fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
 
 SR-material får fortfarande inte hämtas eller bearbetas: Erik väntar på tillstånd. Kodlicens är inte vald. Inget ljud, identifierande manifest, embeddings, modellvikter eller hemligheter ska in i Git eller publiceras utan kontroll av villkoren.

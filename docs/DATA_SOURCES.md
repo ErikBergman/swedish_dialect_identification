@@ -6,7 +6,7 @@ Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, ark
 
 ## Aktuellt källval: ortsanknytning före volym
 
-- Prioritera granskning av SweDia 2000 och Isof för ortsanknytning och användningsvillkor. Ingen av dem är ännu godkänd som träningskälla för projektet.
+- SweDias publika Göteborgswebbplats är vald för en avgränsad privat forskningspilot: 16 talprov från fyra orter. Användningen begränsas till forskning enligt katalogvillkoren. Detta innebär inte tillstånd för en offentlig produkt, modellpublicering eller åtkomst till hela forskningsdatabasen. Se [pilotplanen](TRAINING_PILOT.md).
 - Kräv dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. Kontrollera vad ortsetiketten faktiskt avser.
 - Klang är ett kompletterande spår om postnummerfältets innebörd och geografiska detalj räcker. RixVox kräver komplettering med källbelagd talarbakgrund; valkrets ensam räcker inte.
 - NST ska inte användas för grovträning, finjustering eller utvärdering. Inga fler NST-hämtningar eller metadatautredningar ingår i planen.
@@ -46,6 +46,8 @@ Förvara mejl och kontaktuppgifter privat. Versionshantera en saklig sammanfattn
 [Researchdata.se:s katalogpost](https://researchdata.se/sv/catalogue/dataset/ext0020-1) beskriver drygt 1 300 talare från 107 orter, kontrollerat och spontant tal samt begränsad åtkomst. Användningen anges vara för forskning och/eller undervisning.
 
 Undersök om ett fristående hobbyprojekt kan få tillgång och vad som gäller för modeller och publicering. Anta inte att åtkomst innebär fri återpublicering. Granska även hur talarens ortsanknytning är dokumenterad och hur många oberoende talare varje ort har. SweDia är en prioriterad kandidat för träning och/eller utvärdering, men åtkomst och projektets tillåtna användning återstår att klarlägga.
+
+**Avgränsat pilotval 2026-11-03:** nästa träningskommando använder endast de publika talproven från Bara, Fole, Orsa och Burträsk, fyra källpersoner per ort. Katalogen anger forskning/undervisning som tillåtet ändamål även för den publika delen. Pilotens modell och data hålls privata. [Inspelningsbeskrivningen](https://swedia.ling.gu.se/info/info_inspelning.html) anger rekrytering av representativa lokala dialekttalare via hembygdsföreningar. Etiketten beskriver källans dialektort, inte en individuellt verifierad uppväxtort. Talarurvalet och begränsningarna sparas i manifestet; inga koordinater kopplas på. Se [plan och startkommando](TRAINING_PILOT.md).
 
 **Åtkomsttest 2026-11-03:** ett publikt WAV-prov från Göteborgs webbplats svarade utan inloggning med HTTP 206 och 4 096 byte. Lunds arkiv visade orts-/sessionsmetadata öppet, men en testad WAV-länk gav 403. Katalogens äldre länk `swedat.ling.su.se` gav DNS-fel. Tillgång till hela forskningskorpusen och projektets användningar är inte verifierade. Se [testprotokollet](SOURCE_ACCESS_TEST.md).
 
