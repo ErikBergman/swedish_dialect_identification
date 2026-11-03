@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 import numpy as np
@@ -71,6 +72,25 @@ class CrossValidationTests(unittest.TestCase):
             self.assertEqual(result["2"]["report"]["completed_epochs"], 2)
             np.testing.assert_array_equal(normal["model"].coef_, resumed["model"].coef_)
             self.assertEqual(normal["model"].t_, resumed["model"].t_)
+
+    def test_scaler_reference_uses_float64_and_keeps_source_features_unchanged(self):
+        cache = cv.make_folds(fixture_cache())[0]
+        originals = [item["features"].copy() for item in cache]
+        diagnose = cv.self_test.diagnose
+        checked = []
+
+        def check_precision(state, arrays, features):
+            self.assertEqual(arrays["train"][0].dtype, np.float64)
+            checked.append(state["epoch"])
+            return diagnose(state, arrays, features)
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), patch.object(
+                cv.self_test, "diagnose", side_effect=check_precision):
+            cv.run_fold(cache, Path(tmp), {**train.TRAIN_CONFIG, "epochs": 3}, baseline_epoch=2)
+        self.assertEqual(checked, [2, 3])
+        for item, original in zip(cache, originals):
+            np.testing.assert_array_equal(item["features"], original)
+            self.assertEqual(item["features"].dtype, np.float32)
 
 
 if __name__ == "__main__":

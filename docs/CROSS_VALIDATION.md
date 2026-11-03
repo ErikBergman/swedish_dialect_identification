@@ -17,7 +17,9 @@ Förbestämd körplan 2026-11-03 på Eriks begäran om mer träning och fler tes
 /Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification/.venv/bin/python /Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification/scripts/cross_validate.py
 ```
 
-Privata artefakter under `runs/swedia-cross-validation-v1/`: plan och splitmanifest, fyra foldkataloger med checkpoints och individuella prediktioner samt aggregerad `report.json`. Samma kommando återupptar avbruten fold och återanvänder färdiga foldar.
+Privata artefakter under `runs/swedia-cross-validation-v2/`: plan och splitmanifest, fyra foldkataloger med checkpoints och individuella prediktioner samt aggregerad `report.json`. Samma kommando återupptar avbruten fold och återanvänder färdiga foldar.
+
+Första körningen (`v1`, commit `0580a96`) tränade alla fyra modeller till 60 epoker men stoppades vid diagnostiken för den sista folden. Skalningskontrollen jämförde ett float64-medelvärde med ett avrundat float32-medel; differensen var cirka 0,0000194. Kontrollreferensen ändrades till float64, samma precision som skalningen använder, utan ändring av data, träning, seed eller tolerans. En ny katalog används för omkörningen med samma plan och programhash enligt återupptagningsreglerna. De tidigare checkpointarna bevaras för jämförelse. Ett regressionstest verifierar kontrollprecisionen och att featurevärdena lämnas oförändrade.
 
 ## Resultat
 

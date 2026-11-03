@@ -89,8 +89,11 @@ def run_fold(cache, directory, config, *, baseline_epoch=35, max_new_batches=Non
     if before["epoch"] != baseline_epoch or before["binding"] != state["binding"]:
         raise ValueError("Baselinesnapshot har fel epoch eller bindning.")
     result = {}
+    # StandardScaler summerar i float64. Kontrollreferensen ska använda samma
+    # precision; ett float32-medel kan annars ge ett falskt läckagelarm.
+    diagnostic_arrays = {**arrays, "train": (arrays["train"][0].astype(np.float64), arrays["train"][1])}
     for point in (before, state):
-        report, predictions = self_test.diagnose(point, arrays, cache)
+        report, predictions = self_test.diagnose(point, diagnostic_arrays, cache)
         report["status"] = "diagnostic_snapshot" if point["epoch"] < config["epochs"] else "complete"
         report["completed_epochs"] = point["epoch"]
         report["evaluation_policy"] = PLAN["policy"]
@@ -129,7 +132,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT / "runs/swedia-four-towns-v1")
     parser.add_argument("--reference", type=Path, default=ROOT / "runs/swedia-self-test-v1")
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/swedia-cross-validation-v1")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/swedia-cross-validation-v2")
     args = parser.parse_args()
     source, reference, output = (p.resolve() for p in (args.source, args.reference, args.output))
     paths = (source, reference, output)
