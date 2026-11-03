@@ -33,6 +33,7 @@ Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort.
 - [Åtkomsttest: SweDia och Isof](docs/SOURCE_ACCESS_TEST.md)
 - [Startkommando och återupptagbar träning](docs/TRAINING_PILOT.md)
 - [Resultat från första SweDia-piloten](docs/RESULTS_SWEDIA_PILOT.md)
+- [Fler talare: granskning och åtkomstvägar](docs/SOURCE_EXPANSION.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
 - [Alla källor: klipp och träningsminuter](docs/SOURCE_VOLUMES.md)
@@ -49,4 +50,6 @@ Skripten finns under `scripts/` och testerna under `tests/`. Transport-POC:et an
 
 Första SweDia-träningen är klar: 30 epoker och 180 sparade batcher. Testresultatet är två rätt av fyra källtalargrupper (50 procent, majoritetsreferens 25 procent), vilket är för litet underlag för ett säkert kvalitetsbesked. Se [resultat och begränsningar](docs/RESULTS_SWEDIA_PILOT.md).
 
-Före nästa modellförsök behöver talaranknytning, intervjuarinpass och fler oberoende personer granskas. Det granskade sluttestet ska inte användas för ytterligare modellval och sedan beskrivas som oberoende. Isof är fortsatt ett kompletterande spår. Kopplingen till koordinater väntar. SR-spåret väntar på svar från SR.
+[Nästa datagranskning är genomförd](docs/SOURCE_EXPANSION.md): SweDias metadata visar 17 ytterligare talarkoder för Bara och Fole. Åtkomst till ljud och användningsvillkor behöver klarläggas. Isof gav inget färdigt fyrortsurval med styrkt talaranknytning och klarlagda ljudvillkor. Två privata mejlutkast är förberedda; inget är skickat.
+
+Det granskade sluttestet ska inte användas för ytterligare modellval och sedan beskrivas som oberoende. Kopplingen till koordinater väntar. SR-spåret väntar på svar från SR.

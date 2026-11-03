@@ -53,3 +53,10 @@
 - Test: två rätt av fyra källtalargrupper (50 procent), macro-F1 0,33; majoritetsreferens 25 procent. Validering: två av fyra, macro-F1 0,50. Det lilla underlaget medger inget stabilt kvalitetsbesked.
 - Det tekniska träningsdelmålet är uppnått. Nästa modellförsök behöver fler oberoende personer och granskning av talaranknytning, intervjuarinpass och miljöeffekter, med ett nytt förbestämt utvärderingsupplägg eftersom sluttestet nu är granskat. Koordinatkopplingen väntar.
 - Endast aggregerade resultat dokumenteras i [resultatrapporten](RESULTS_SWEDIA_PILOT.md); rådata, talar-ID:n och modellvikter förblir privata.
+
+## 2026-11-03: Fler talare granskas före nästa modellförsök
+
+- På Eriks begäran om nästa steg granskades enbart publik SweDia-/Isof-metadata, med beständig sidcache och små anrops-/bytebudgetar. Ingen ny ljudimport, träning eller koordinatkoppling gjordes.
+- SweDia gav 17 ytterligare konsultkoder i Bara/Fole. Orsa och Burträsk saknades i de granskade samlingslistorna. Koderna är kandidater till fler personer; oberoende och ortsanknytning behöver verifieras. Den tidigare 403-gränsen för Lunds ljud har inte prövats igen.
+- Isofs sökträffar visade varför insamlingsplats och ortssökning inte får användas som personetikett. Inget komplett nytt fyrortsurval godkändes. Licensmärkta kandidater finns endast i Bara-frågan i denna granskning.
+- Prioritera ett begränsat åtkomst-/metadataärende hos SweDias förvaltare, med Isof som komplement. Två privata mejlutkast är färdiga; inget skickas utan Eriks instruktion. Full metod, räknade volymer och nästa beroenden finns i [utökningsrapporten](SOURCE_EXPANSION.md).

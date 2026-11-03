@@ -35,6 +35,8 @@ Tekniska referenser: [rclones Koofr-stöd](https://rclone.org/koofr/) och [Koofr
 
 ## Etapp 1: granska underlaget före modellval
 
+**Utökningsgranskning genomförd 2026-11-03:** [SweDia och Isof](SOURCE_EXPANSION.md). 17 ytterligare SweDia-talarkoder har hittats i Bara/Fole, men ljudåtkomst och villkor återstår. De granskade Isof-posterna gav inget färdigt fyrortsurval. Nästa beroende är förvaltarens besked och kompletterad person-/ortsmetadata; privata mejlutkast är färdiga och oskickade. Ny träning väntar på ett granskat urval.
+
 **Avslutad teknisk pilot:** SweDias publika urval med fyra orter är färdigtränat efter 30 epoker och 180 batcher. [Resultatet](RESULTS_SWEDIA_PILOT.md) är två rätt av fyra testgrupper, mot en majoritetsreferens på en av fyra. Träning och återupptagning är verifierade, men underlaget är för litet för ett stabilt kvalitetsbesked. Inför större experiment behöver SweDia och Isof granskas vidare för individuell ortsanknytning, fler oberoende personer och användningsvillkor. Klang kräver kontroll av vad postnummeruppgiften avser; RixVox kräver källbelagd talarbakgrund.
 
 **Delsteg klart 2026-11-03:** [tekniskt åtkomsttest](SOURCE_ACCESS_TEST.md) lyckades för ett publikt SweDia-ljudprov och ljud/metadata via Dialektkartan och Folke. Hela SweDias forskningskorpus är inte åtkomstverifierad. Isofs prov visade redan ortskoordinater, men de gällde insamlingsplats; nästa steg är att belägga talaranknytning och tillåten användning för ett konkret urval.

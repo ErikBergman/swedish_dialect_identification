@@ -6,6 +6,7 @@ Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, ark
 
 ## Aktuellt källval: ortsanknytning före volym
 
+- **Utökningsgranskning 2026-11-03:** [rapport och metod](SOURCE_EXPANSION.md). SweDias metadata gav 17 ytterligare talarkoder för Bara och Fole; ljudåtkomst och projektets villkor behöver klarläggas. Orsa och Burträsk hittades inte i de granskade arkivlistorna. Isofs avgränsade ortsfrågor gav ännu inget godkänt fyrortsurval. Privata kontaktutkast finns, inget utskick eller ny ljudimport är gjort.
 - SweDias publika Göteborgswebbplats är vald för en avgränsad privat forskningspilot: 16 talprov från fyra orter. Användningen begränsas till forskning enligt katalogvillkoren. Detta innebär inte tillstånd för en offentlig produkt, modellpublicering eller åtkomst till hela forskningsdatabasen. Se [pilotplanen](TRAINING_PILOT.md).
 - Kräv dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. Kontrollera vad ortsetiketten faktiskt avser.
 - Klang är ett kompletterande spår om postnummerfältets innebörd och geografiska detalj räcker. RixVox kräver komplettering med källbelagd talarbakgrund; valkrets ensam räcker inte.

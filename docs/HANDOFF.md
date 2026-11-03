@@ -3,6 +3,16 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Senast genomförda steg: fler talare och åtkomstvägar
+
+Erik bad att köra nästa steg efter resultatgranskningen. En begränsad, återupptagbar metadatagranskning är nu genomförd; se [rapporten](SOURCE_EXPANSION.md). SweDias Lundsarkiv visar 13 konsultkoder för spontantal i Bara och 12 i Fole, totalt 17 ytterligare koder utanför de publika fyrpersonsurvalen. Orsa och Burträsk hittades inte i de granskade samlingslistorna; detta är inte bevis om hela korpusens täckning. Det tidigare ljudtestets 403 har inte prövats igen. Arkivets tillgång och projektets användningar behöver klarläggas med förvaltaren/deponenten.
+
+Isofs samtliga träffar i de avgränsade ortsfrågorna granskades: Bara 118, Fole 0, Orsa 40, Burträsk 40 poster. Endast Bara gav uttryckligt CC-märkta ljudposter, fem poster med fyra kandidat-ID:n i poster med en informant. Kandidaterna saknade strukturerade geografifält; två hade biografier, varav en visade livslång anknytning till en annan ort. Ingen ny individ har godkänts för fyrortsträning. Tomt licensfält och katalogens platsmatchning får inte fyllas ut med antaganden.
+
+Kod: `scripts/audit_source_expansion.py`. Kör om samma kommando för verifierad cacheåteranvändning; 151 svar, 6 325 511 byte, inga nya paket. Privata metadata och färdiga mejlutkast finns under `runs/source-expansion-v1/`, utkasten i `requests/swedia-access.txt` och `requests/isof-data-and-rights.txt`. **Inga mejl har skickats; Erik har inte beställt utskick.** Ingen ny ljudhämtning, Koofr-uppladdning, träning eller koordinatkoppling har gjorts. Ursprunglig träningskod/checkpoint är orörd. Hela testsamlingen har 36 passerande tester.
+
+Nästa beroende är besked om SweDia-åtkomst/användning och kompletterad talarmetadata, med Isof som kompletterande spår. Presentera de konkreta utkasten om Erik vill ta kontakten. Bygg inte fler epoker eller extra segment av samma personer som ersättning för fler oberoende talare. Ett nytt experiment behöver separat körkatalog och nytt förbestämt utvärderingsupplägg.
+
 ## Uppnått delmål: återupptagbar träning och första resultat
 
 Erik har kört startkommandot till slut. Den verkliga SweDia-modellen är färdigtränad med 30 epoker och 180 sparade batcher; rapport och checkpoint har verifierats. Test: två rätt av fyra källtalargrupper (50 procent), macro-F1 0,33 och majoritetsreferens 25 procent. Validering: två av fyra, macro-F1 0,50. Se [resultat och tolkning](RESULTS_SWEDIA_PILOT.md). Underlaget är för litet för ett stabilt kvalitetsbesked. Koordinatkopplingen ska fortfarande vänta. Befintligt kommando:
@@ -73,7 +83,7 @@ Isofs två testposter innehöll ortskoordinater men relationen var `place_collec
 
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
 2. Träningen är klar; gör inte om importen eller träningen och be inte om samma godkännande igen. Läs [resultatrapporten](RESULTS_SWEDIA_PILOT.md). Inga koordinater ska kopplas på.
-3. Före nästa modellförsök: granska fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Sluttestet har nu granskats; ett nytt förbestämt utvärderingsupplägg behövs för fortsatt modellval. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
+3. Läs [den genomförda utökningsgranskningen](SOURCE_EXPANSION.md); gör inte om hela inventeringen. Åtkomstförfrågningar är förberedda privat men inte skickade. Före nästa modellförsök krävs fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Sluttestet har nu granskats; ett nytt förbestämt utvärderingsupplägg behövs för fortsatt modellval. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
 4. Nytt dataurval eller ny modellkonfiguration ska använda en separat körkatalog. Färdiga features kan återanvändas bara med kontrollerad käll-/konfigurationsbindning. Inget nytt NST-arbete ska startas.
 
 SR-material får fortfarande inte hämtas eller bearbetas: Erik väntar på tillstånd. Kodlicens är inte vald. Inget ljud, identifierande manifest, embeddings, modellvikter eller hemligheter ska in i Git eller publiceras utan kontroll av villkoren.
