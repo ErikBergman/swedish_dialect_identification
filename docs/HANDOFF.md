@@ -3,44 +3,45 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
-## Uppnått
+## Uppnått delmål: Koofr/rclone-POC
 
-- Repoet har plan, datakontrakt, experimentupplägg, källinventering och volymtabell med 36 källor/delmängder/insamlingsförslag. Ingen modell är tränad och inga projekt-dataset har hämtats i denna chatt.
-- En MacBook Air M2 (2022) med mycket lite ledig lagring ska köra bearbetning och träning lokalt. Längre körtid accepteras. Data ska läsas bitvis från Koofr via rclone med begränsad lokal buffert; ingen full lokal datasetsynkronisering.
-- **Koofr-inloggningen fungerar nu.** Erik konfigurerade lokalt remoten `dialects_app_storage`, med `type = koofr`, `provider = koofr` och ett Koofr-applösenord.
-- Erik körde följande och delade ett lyckat resultat i chatten den 3 november 2026 cirka kl. 15:59:
+Eriks senaste avgränsning: välj en begränsad datakälla och få igång dataflöde från Koofr via rclone till MacBooken. Ingen fungerande app behövs. **Detta transportdelmål är genomfört och verifierat.** Se [rapport, licensunderlag och körkommandon](STREAMING_POC.md).
 
-```bash
-rclone lsd dialects_app_storage:
-```
+- Syntetisk PCM WAV (2 048 044 byte) skapades i RAM och laddades upp till en isolerad projektmapp. Verklig läsning avbröts efter 64 KiB, återstartades och verifierades utan dubblerade resultat.
+- Verklig källa: tre deterministiskt valda NST Swedish ASR-klipp, kanal 1, 432 132 byte och 13,5 sekunder; ett talar-ID och en session. Källan anger CC0. Erik godkände uttryckligen just dessa röstklipp till Koofr-destinationen nedan och streaming till RAM efter att automatisk godkännandegranskning begärt detta. Uppladdningen blev därefter godkänd och genomförd.
+- Första importen läste endast 393 226 komprimerade byte från ett högst 8 MiB HTTP-intervall i 30,2 GiB-arkivet. Inget helt ljudarkiv eller lokal ljudfil sparades. Metadatazip på 19 735 371 byte sparades lokalt; dess 239,8 MB CSV lästes radvis utan uppackning.
+- NST-strömmen klarade avbrott/omstart, full SHA-256-kontroll och identiska längd-/samplings-/RMS-/peakmått mot lokal kontroll i RAM. Komplett läsning: 432 132 byte på 1,87 s. Ny körning: 0 byte och exakt tre kvarvarande resultat.
+- Högsta rapporterade RSS-övre gräns för verklig import/läsning: cirka 95,1 MiB (summan av Python/rclones individuella maxima). Lokal data/resultat: cirka 18,86 MiB. Ingen lokal ljudcache. Ingen modell eller ML-featureextraktion har körts.
+- 13 tester godkända med `python3 -m unittest discover -s tests -v`. Testerna täcker transportfel, avbrott, checkpoints, begränsad källäsning och urval. Inga nya beroenden installerade.
 
-Kommandot listade mappar i Koofr utan fel. Detta är evidens från Eriks terminalutskrift, inte en separat agentverifiering. Det tidigare 401-felet är löst i detta test. Läsning av filinnehåll, uppladdning, lagringskvot, genomströmning och avbrottsåterhämtning har ännu inte testats. Ingen projektmapp på Koofr har dokumenterats som skapad.
+## Befintliga objekt och lokal körning
 
-## Anslutningsuppgifter
+- Remote: `dialects_app_storage:`; konfiguration hanteras lokalt under `/Users/erikbergman/.config/rclone/rclone.conf`. Läs/skriv inte ut lösenord eller kopiera konfigurationen till repoet.
+- Isolerad fjärrmapp: `dialects_app_storage:swedish_dialect_identification/poc/2026-11-03-a1/`.
+- Fjärrinnehåll skapat av piloten: `synthetic.wav` samt `nst/clip-001.wav`, `nst/clip-002.wav`, `nst/clip-003.wav`. Användarens andra mappar/original har inte berörts. Inget raderas automatiskt.
+- Privata lokala manifest: `data/pilot/synthetic.json`, `data/pilot/nst.json`; metadata: `data/pilot/metadata_se_csv.zip`. Kandidat från läsande kontroll: `data/pilot/nst-candidate.json` (`uploaded: false`).
+- Privata checkpoints: `runs/pilot/synthetic.json`, `runs/pilot/nst.json`. Båda är klara. Kör `python3 scripts/stream_poc.py consume data/pilot/nst.json runs/pilot/nst.json` för en omkörning som återanvänder checkpointen. Välj en ny resultatfil för att faktiskt läsa fjärrobjekten igen.
+- Kod: `scripts/stream_poc.py`, `scripts/import_nst_poc.py`. Endast standardbibliotek och rclone; testat med Python 3.14.4, rclone 1.75.2. ffmpeg finns men behövs inte för detta POC.
 
-- Remote: `dialects_app_storage:`.
-- Lokal konfigurationssökväg från rclones ursprungliga terminalmeddelande: `/Users/erikbergman/.config/rclone/rclone.conf`.
-- Konfigurationen hanteras lokalt. Läs eller skriv inte ut dess lösenordsfält och kopiera inte filen till repoet. Inga lösenord finns i dessa dokument. Be inte Erik dela dem i chatten.
-- Erik kan konfigurera rclone i sin terminal även när aktuell katalog är ett annat repo. Remote-namnet är inte bundet till den terminalens arbetskatalog. Kör projektarbete i projektets egen katalog.
+## Resurser och viktiga begränsningar
 
-## Nästa konkreta steg
+- MacBook Air M2, 16 GiB RAM. Vid start 10,35 GiB ledigt lokalt; Koofr cirka 1,01 TiB ledigt. Kontrollera igen före nästa körning.
+- POC-budget: 64 MiB lokala data, 8 GiB ledig diskreserv, 4 MiB per objekt, mål 256 MiB RSS. Inga stora modeller/installationer. Lagrings-/minnesbudget för träning är ännu inte fastställd.
+- Läsning sker objektvis till RAM med 64 KiB block; avbrutet objekt börjar om från noll. Färdigt objekt hoppas över enligt betrodd lokal checkpoint. Ingen bytevis fortsättning eller ny fjärrverifiering av redan färdig checkpoint. En körning per manifest/resultatfil; inga samtidighetslås.
+- Importen håller högst tre små ljudobjekt i RAM och återstartas helt vid fel. Använd en ny unik fjärrundermapp vid ny import. Lämnade partiella fjärrimporter raderas inte automatiskt.
+- RMS/peak är signalprov, inte MFCC eller talembeddingar. Planens fulla lagrings-/ML-acceptanskriterier är inte uppfyllda bara för att transport-POC:et lyckats.
 
-1. Läs `AGENTS.md`, denna överlämning och [planen](PLAN.md). Kontrollera Git-status och bevara eventuella nya användarändringar.
-2. Kontrollera tillgång till rclone och den namngivna remoten utan att exponera hemligheter. Gör om den begränsade listningen vid behov; lista inte hela användarens moln rekursivt.
-3. Mät ledigt lokalt diskutrymme och RAM samt undersök Koofrs tillgängliga kvot. Välj därefter cachebudget, reservutrymme och paketstorlek. 100–250 MB per paket är ett pilotförslag, inte en verifierad säker budget.
-4. Förbered en isolerad projektmapp på Koofr och gör ett litet överföringsprov med syntetiskt testinnehåll. Kontrollera innehåll/kontrollsumma och återhämtning efter avbrott. Rör inte användarens andra mappar eller fjärroriginal.
-5. Granska NST:s separata metadata innan ljudkälla och klasser väljs. Följ [källinventeringen](SOURCE_SURVEY.md) och [datakällornas villkor](DATA_SOURCES.md). Därefter liten NST- och/eller Klang-pilot via Koofr/rclone, utan full lokal nedladdning.
-6. Implementera en liten reproducerbar Pythonpipeline: manifest, person-/inspelningsgrupper, låst split och återupptagbar bearbetning. Extrahera MFCC/frysta talembeddingar paketvis och återanvänd resultaten för klassificerarförsök. Beroenden installeras först efter kompatibilitetskontroll och utrymmesbudget.
+## Metadatafynd inför ett eventuellt ML-steg
 
-## Beslut och begränsningar att ta med
+NST:s CSV har 309 347 rader, 931 olika `Speaker_ID`, tio uppväxtregioner och separata `Region_of_Birth`/`Region_of_Youth`. 51 talar-ID:n har motstridiga regionpar; station + talar-ID ger 985 nycklar, varav tio fortfarande har motsägelser. Orsaken är inte fastställd. Välj ingen personnyckel eller klassfördelning utifrån okontrollerade ID:n. Stationsmetadata och stationsnummer i filnamn kan enligt källdokumentationen skilja sig.
 
-- Gör små sammanhängande commits i Eriks befintliga Git-identitet; ändra inte globala Git-inställningar. Ingen push är beställd.
-- Erik har mejlat SR om tillstånd för ett open source-projekt. Inget beviljat tillstånd har dokumenterats; ingen SR-insamling får startas på antagandet att mejlet räcker.
-- NST är prioriterad för metadatagranskning. Klang är en liten modern kompletterande källa. Postnummer och valkrets är geografiska proxyetiketter, inte verifierade dialekter. Klang kan ha flera ID:n för samma person.
-- Volymtabellens träningsminuter är ett illustrativt 70-procentsscenario före bortfall, inte uppmätt användbar träningsmängd. Summera inte överlappande källor.
-- Kodlicens är ännu inte vald. Ljud, privata manifest, modellfiler, embeddings och hemligheter ska inte läggas i Git.
-- Lokal Python/ffmpeg-inventering från 2026-11-02 finns i planen. RAM, exakt ledigt diskutrymme och ML-kompatibilitet är ännu inte verifierade. Koofr löser lagring men tillför inte RAM eller beräkningskraft.
+Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/validering/test. Ingen regionalt representativ lyssningskontroll, geografisk klassmappning, personoberoende split eller modellträning är gjord.
 
-## Fortsättningsprompt
+## Nästa steg när Erik vill gå vidare
 
-> Fortsätt projektet i `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`. Läs `AGENTS.md` och `docs/HANDOFF.md`. Koofr-remoten `dialects_app_storage:` har fungerat i Eriks terminal. Börja med resurskontroll och en liten lagringspilot enligt planen, därefter NST:s metadata. Håll lokal lagring begränsad och gör små commits i mitt namn.
+1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
+2. Transport-POC:et behöver inte byggas om. Vid behov: återläs befintliga tre fjärrobjekt till en ny resultatfil och jämför.
+3. Utred NST:s person-/sessionsnycklar och metadataavvikelser före större urval. Därefter välj ett litet spritt urval och kontrollera faktiskt innehåll/regioner. Klang är en möjlig senare komplettering.
+4. Först därefter: låst split, MFCC eller frysta representationer och en enkel klassificerare enligt [planen](PLAN.md). Kontrollera kompatibilitet och resursbudget innan beroenden installeras.
+
+SR-material får fortfarande inte hämtas eller bearbetas: Erik väntar på tillstånd. Kodlicens är inte vald. Inget ljud, identifierande manifest, embeddings, modellvikter eller hemligheter ska in i Git eller publiceras utan kontroll av villkoren.

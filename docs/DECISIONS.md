@@ -15,3 +15,12 @@
 - Koofr via rclone är valt fjärrlager med begränsad lokal buffert enligt planen. Längre körtid accepteras.
 - Erik har skapat remoten `dialects_app_storage:` och delat en lyckad `rclone lsd`-körning. Mapplistning och inloggning fungerar; läsning av filinnehåll och skrivning är ännu inte verifierade.
 - Resursbudget, isolerad lagringspilot och NST:s metadata är nästa steg. Status och fortsättningsprompt finns i [överlämningen](HANDOFF.md).
+
+## 2026-11-03: Transport-POC genomfört
+
+- Erik avgränsade delmålet till ett litet Koofr/rclone-POC utan fungerande app. Detta är verifierat med syntetiskt ljud och tre NST-klipp om totalt 432 132 byte och 13,5 sekunder.
+- NST:s CC0 kontrollerades på nytt. Efter automatisk gransknings begäran godkände Erik uttryckligen uppladdning av de tre röstklippen till projektets privata Koofr-mapp och efterföljande streaming till RAM.
+- 64 MiB lokal databudget, 8 GiB diskreserv, högst 4 MiB per objekt och mål 256 MiB RSS. Ingen lokal ljudcache eller full arkivhämtning. Inga nya Pythonberoenden installerades.
+- Verifierat: avbrott/omstart, SHA-256, identiska enkla signalmått och inga dubblerade resultat. Detta är inte en MFCC-/embedding- eller träningspilot.
+- NST:s motstridiga talar-/regionuppgifter ska utredas innan personer grupperas, klasser väljs eller split låses. Alla tre transportprov är exkluderade från träning.
+- Se [resultat och körkommandon](STREAMING_POC.md) samt [uppdaterad överlämning](HANDOFF.md).

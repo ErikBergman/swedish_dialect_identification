@@ -4,7 +4,13 @@ Kontrollerat mot länkade primärkällor 2026-11-02. Detta är en källinventeri
 
 Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, arkiv och kreativa insamlingsspår. Den uppdaterar prioriteringen: granska NST:s metadata innan första ljudpiloten väljs.
 
-## Klang Dialects: första kandidat för datapilot
+## NST: vald källa för transport-POC
+
+Återkontrollerat 2026-11-03: [Nasjonalbibliotekets NST-katalogpost](https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-56/) anger CC0 för ljud och metadata. Tre kanal-1-klipp, 432 132 byte och 13,5 sekunder, valdes deterministiskt från arkivets början. Erik godkände uttryckligen privat lagring av detta rösturval i projektets Koofr-mapp och efterföljande streaming. Ingen publicering eller modellträning har skett. Revision, licensunderlag, resursgränser och metadatafynd finns i [POC-rapporten](STREAMING_POC.md).
+
+Metadata innehåller födelse- och uppväxtregion, men talar-ID:n visar motsägelser som måste utredas före split eller klassificering. Urvalet gäller transport och representerar inte regional balans.
+
+## Klang Dialects: kompletterande kandidat för datapilot
 
 [Klangs datasetkort](https://huggingface.co/datasets/KlangAI/klang-dialects) anger CC BY 4.0. `sv-clean` innehåller 1 804 klipp, 656 talar-ID:n och 5,15 timmar. `region` är ett frivilligt, självrapporterat tresiffrigt postnummerprefix. Geografisk täckning är starkast i söder. Samma person kan ha flera talar-ID:n. `sv-raw` överlappar `sv-clean`; båda är publicerade som `test`.
 

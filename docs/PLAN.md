@@ -2,6 +2,8 @@
 
 ## Mål och avgränsning
 
+**Status 2026-11-03:** ett separat transport-POC är genomfört med syntetiskt ljud och tre verkliga NST-klipp via Koofr/rclone. Se [körning och mätningar](STREAMING_POC.md). Avbrott/omstart, SHA-256 och enkla PCM-signalmått är verifierade inom liten disk-/minnesbudget. MFCC, embeddingar, personoberoende split och modellträning återstår; etappernas fulla acceptanskriterier är alltså inte uppfyllda. Det aktuella POC-delmålet kräver ingen fungerande app.
+
 Undersök om akustiska drag kan förutsäga bred regional anknytning i svenskt tal hos tidigare ohörda personer. Om underlaget bara har postnummeretiketter ska resultaten beskrivas som regional klassificering, inte verifierad dialektidentifiering.
 
 Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal från en person. Datapiloten får använda kortare originalklipp; klipplängder ska redovisas och korta klipp får inte förlängas artificiellt för att motsvara produktmålet. Närliggande dialekter, blanddialekter och kartvisning är senare forskningsfrågor.
@@ -13,7 +15,7 @@ Beslut 2026-11-02: datorn är en MacBook Air M2 (2022) med mycket begränsat led
 Flöde: **Koofr → begränsad lokal buffert → MFCC/frysta talrepresentationer → återanvändbara features → klassificerare**.
 
 - Kontrollera ledigt diskutrymme, RAM och tillgänglig Koofr-kvot innan pilot. Sätt en konfigurerbar lagringsbudget och en reserv för macOS/växlingsminne. Budgetera också modellvikter, beroenden, temporära filer, loggar och bibliotekens egna cachekataloger.
-- Konfigurera en särskild rclone-remote för Koofr med applösenord lokalt. Inga lösenord, autentiseringsfiler eller hemliga anslutningsuppgifter i Git eller experimentloggar. Uppdatering 2026-11-03: Erik har konfigurerat remoten `dialects_app_storage:` och verifierat lyckad mapplistning i sin terminal. Filöverföring och lagringspilot är ännu inte testade; se [överlämningen](HANDOFF.md).
+- Konfigurera en särskild rclone-remote för Koofr med applösenord lokalt. Inga lösenord, autentiseringsfiler eller hemliga anslutningsuppgifter i Git eller experimentloggar. Uppdatering 2026-11-03: remoten `dialects_app_storage:` är verifierad med uppladdning, läsning och avbrott/omstart i ett litet [transport-POC](STREAMING_POC.md); se [överlämningen](HANDOFF.md).
 - Använd explicit rclone-baserad överföring av små datapaket eller strömning till läsaren. En monterad fjärrdisk får inte antas ge en hård cachegräns; diskbudgeten måste upprätthållas och kontrolleras av pipelinen.
 - Börja med paket om cirka 100–250 MB som ett justerbart pilotvärde. Tillåt högst ett aktivt paket och, endast om budgeten räcker, ett förhämtat paket. Räkna även in uppackad/avkodad storlek och RAM-buffertar. Gör utrymmeskontroll före varje överföring och pausa innan reserven underskrids.
 - Planera även första importen utan en full lokal kopia. Stora originalarkiv ska om möjligt läsas sekventiellt från källan och delas till Koofr i små paket, med samma lokala budget. Kontrollera att källformat och tillstånd medger detta; välj ett mindre urval eller annan källa om formatet kräver större arbetsutrymme.
@@ -29,7 +31,7 @@ Tekniska referenser: [rclones Koofr-stöd](https://rclone.org/koofr/) och [Koofr
 
 ## Etapp 1: granska underlaget före modellval
 
-**Nästa konkreta arbetsuppgift (uppdaterad efter bredare research):** granska först NST:s separata metadata enligt [källinventeringen](SOURCE_SURVEY.md). Välj därefter NST och/eller Klang `sv-clean` för en reproducerbar metadata- och ljudpilot enligt [datakällorna](DATA_SOURCES.md).
+**Nästa konkreta ML-uppgift efter transport-POC:** utred NST:s motstridiga talar-/regionuppgifter som upptäcktes vid metadatagranskningen. Välj därefter ett bredare men begränsat NST- och/eller Klang-urval för regional kvalitetsgranskning enligt [datakällorna](DATA_SOURCES.md). De tre verifierade transportklippen är inte ett träningsurval.
 
 - Läs licens och attribution, välj exakt datasetrevision och dokumentera hämtningen.
 - Inventera klipp, talar-ID:n, saknade regioner, klipplängder och antal talare per möjlig klass. Ljudhämtning ska vara ett uttryckligt körsteg med begränsat urval först.
