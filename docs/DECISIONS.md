@@ -60,3 +60,9 @@
 - SweDia gav 17 ytterligare konsultkoder i Bara/Fole. Orsa och Burträsk saknades i de granskade samlingslistorna. Koderna är kandidater till fler personer; oberoende och ortsanknytning behöver verifieras. Den tidigare 403-gränsen för Lunds ljud har inte prövats igen.
 - Isofs sökträffar visade varför insamlingsplats och ortssökning inte får användas som personetikett. Inget komplett nytt fyrortsurval godkändes. Licensmärkta kandidater finns endast i Bara-frågan i denna granskning.
 - Prioritera ett begränsat åtkomst-/metadataärende hos SweDias förvaltare, med Isof som komplement. Två privata mejlutkast är färdiga; inget skickas utan Eriks instruktion. Full metod, räknade volymer och nästa beroenden finns i [utökningsrapporten](SOURCE_EXPANSION.md).
+
+## 2026-11-03: Kort fortsättning på uttrycklig begäran
+
+- Erik bad om en kort träningssession och självtest av aktuell träffsäkerhet. Fem extra epoker kördes på en separat modellkopia, från 30/180 till 35/210 epoker/batcher, med samma data och inställningar. Inget nytt ljud eller modellval ingick.
+- Test: fortsatt 2/4 rätt (50 procent, macro-F1 0,33). Validering: 3/4 (75 procent). Träning: 8/8 (100 procent). Ingen observerad testförbättring. Det redan granskade testet användes diagnostiskt och får inte beskrivas som ett nytt oberoende sluttest.
+- Originalcheckpoint och rapport bevarades byteidentiska; tre nya tester verifierar fortsättning, återupptagning och skydd mot ändrade förutsättningar. Hela sviten har 39 passerande tester. Se [körplan, självkontroller och resultat](SELF_TEST.md).

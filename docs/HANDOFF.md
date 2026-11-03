@@ -3,6 +3,12 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Senast genomförda körning: kort fortsättning och självtest
+
+Erik bad därefter uttryckligen om en kort träningssession och aktuell träffsäkerhet. [Körplan och resultat](SELF_TEST.md): en kopia av den färdiga modellen fortsattes exakt fem epoker till 35 epoker och 210 batcher, med oförändrat urval, split och övriga inställningar. Träning 8/8 rätt (100 %), validering 3/4 (75 %, före 50 %), test oförändrat 2/4 (50 %, macro-F1 0,33). Det redan granskade testet användes bara diagnostiskt, utan sökning eller val av bästa modell. Originalet på 30 epoker är bevarat och byteverifierat; inget nytt ljud hämtades eller laddades upp. De fem extra epokerna gav ingen observerad testförbättring.
+
+Verktyg: `.venv/bin/python scripts/self_test.py`. Separata privata artefakter under `runs/swedia-self-test-v1/`; samma kommando återupptar kopian vid behov, och den slutförda kopian får inga fler batcher vid omkörning. `continuation.json` binder ursprunglig checkpoint och den förbestämda körplanen; `comparison.json` har före/efter, måttkontroller och resurser; `post-check.json` visar ändrade vikter och exakt 235 tillagda optimeraruppdateringar. Tre nya tester och hela sviten, 39 tester, passerar. Den ordinarie träningskoden ändrades inte. Koordinatkopplingen väntar fortfarande. Gör inga fler epoker automatiskt; nästa kvalitetssteg kräver bättre underlag enligt avsnittet nedan.
+
 ## Senast genomförda steg: fler talare och åtkomstvägar
 
 Erik bad att köra nästa steg efter resultatgranskningen. En begränsad, återupptagbar metadatagranskning är nu genomförd; se [rapporten](SOURCE_EXPANSION.md). SweDias Lundsarkiv visar 13 konsultkoder för spontantal i Bara och 12 i Fole, totalt 17 ytterligare koder utanför de publika fyrpersonsurvalen. Orsa och Burträsk hittades inte i de granskade samlingslistorna; detta är inte bevis om hela korpusens täckning. Det tidigare ljudtestets 403 har inte prövats igen. Arkivets tillgång och projektets användningar behöver klarläggas med förvaltaren/deponenten.
@@ -82,7 +88,7 @@ Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/v
 Isofs två testposter innehöll ortskoordinater men relationen var `place_collected`, inte verifierad uppväxtort. Folkes testpost angav CC BY 2.5 SE, medan Dialektkartans licensfält var tomt. Licensfyndet gäller bara den posten. Privata råloggar och metadata, totalt cirka 3 MB, ligger i ignorerade `runs/access-probe/`. Starta inte om hela åtkomstundersökningen; nästa steg är att belägga användningsvillkor och talaranknytning för ett litet konkret urval.
 
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
-2. Träningen är klar; gör inte om importen eller träningen och be inte om samma godkännande igen. Läs [resultatrapporten](RESULTS_SWEDIA_PILOT.md). Inga koordinater ska kopplas på.
+2. Originalträningen och den uttryckligen beställda femepoksfortsättningen är klara; gör inte om importen eller träningen och be inte om samma godkännande igen. Läs [originalresultatet](RESULTS_SWEDIA_PILOT.md) och [självtestet](SELF_TEST.md). Inga koordinater ska kopplas på.
 3. Läs [den genomförda utökningsgranskningen](SOURCE_EXPANSION.md); gör inte om hela inventeringen. Åtkomstförfrågningar är förberedda privat men inte skickade. Före nästa modellförsök krävs fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Sluttestet har nu granskats; ett nytt förbestämt utvärderingsupplägg behövs för fortsatt modellval. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
 4. Nytt dataurval eller ny modellkonfiguration ska använda en separat körkatalog. Färdiga features kan återanvändas bara med kontrollerad käll-/konfigurationsbindning. Inget nytt NST-arbete ska startas.
 

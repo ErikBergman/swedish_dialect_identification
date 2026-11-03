@@ -42,3 +42,7 @@ Det tekniska delmålet är uppnått: ljudimport via Koofr, återanvändbara feat
 Etiketterna är källans lokala dialektprov, inte individuellt verifierad uppväxtort. Intervjuarinpass är inte separerade, eventuell personöverlappning mellan käll-ID:n är inte kontrollerad och inspelningsmiljö kan påverka utfallet. Nästa modellförsök behöver fler oberoende personer och granskning av dessa faktorer. Eftersom sluttestet nu är granskat ska ytterligare modellval följa ett nytt förbestämt utvärderingsupplägg; optimera inte mot detta tests fyra svar och presentera sedan dem som ett nytt oberoende sluttest. Koordinatkopplingen väntar fortsatt.
 
 Privat modell och full rapport ligger kvar under `runs/swedia-four-towns-v1/`. Detta dokument innehåller aggregerade resultat; ljud, individuella prediktioner, talar-ID:n och modellvikter versionshanteras inte.
+
+## Senare kort självtest
+
+Erik beställde därefter en kort träningssession. En separat kopia fortsattes från 30 till 35 epoker; testresultatet var oförändrat 2/4 (50 procent) och valideringen steg till 3/4 (75 procent). Originalet och denna ursprungliga rapport är bevarade. Se [förbestämd körplan, före/efter och kontroller](SELF_TEST.md). Samma redan granskade test användes diagnostiskt och resultatet är ingen ny oberoende utvärdering.
