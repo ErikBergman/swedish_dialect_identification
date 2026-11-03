@@ -15,9 +15,13 @@ Se [pilotplan och avbrottsskydd](TRAINING_PILOT.md). Urvalet är 16 publika SweD
 
 Import och features sparas per originalfil om högst 3 MiB. Modell, skalning och exakt nästa träningsposition sparas atomärt efter varje batch om högst åtta featurefönster. Kör samma kommando efter avbrott. En föregående checkpoint och processlås finns. Ändrad data, kod eller numeriska beroenden avvisas i en befintlig körning. Ingen full lokal ljudsamling lagras; original går via Koofr. Alla privata artefakter ligger under ignorerade `runs/`.
 
-Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1 och scikit-learn 1.9.1 är installerade i `.venv` via binärhjul. Alla sju beroenden är hash-låsta i `requirements-training.lock`. Miljön är cirka 203 MiB. Start kräver 8,5 GiB ledigt; fortsatta filsteg kontrollerar 8 GiB diskreserv. 28 tester passerar, inklusive verklig SIGKILL under checkpointskrivning, exakt modellidentitet efter återupptagning av osparad batch och lås mot samtidiga processer.
+Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1 och scikit-learn 1.9.1 är installerade i `.venv` via binärhjul. Alla sju beroenden är hash-låsta i `requirements-training.lock`. Miljön är cirka 203 MiB. Efter ny resurskontroll med cirka 7,2 GiB ledigt används 6 GiB diskreserv för den lilla RAM-baserade körningen. Bara om paket behöver installeras krävs ytterligare 512 MiB, totalt 6,5 GiB. 28 tester passerar, inklusive verklig SIGKILL under checkpointskrivning, exakt modellidentitet efter återupptagning av osparad batch och lås mot samtidiga processer.
 
-**Väntar på uttryckligt överföringsgodkännande:** automatisk godkännandegranskning avvisade kontrollkörningen eftersom de 16 SweDia-röstproven och Koofr-destinationen måste godkännas särskilt. En fråga har ställts i chatten om just `dialects_app_storage:swedish_dialect_identification/training/swedia-public-v1/`. Ingen verklig SweDia-import eller träning får påstås genomförd innan detta är löst. En full körning av startkommandot med syntetiska toner och lokal rclone-läsning är klar under `runs/training-smoke-synthetic/`: batch 1 och 2 sparades i separata processer, sedan återupptogs till 30 epoker och slutrapport. Detta använder inte mänskliga röster och är inte ett dialektresultat. RSS-övre gräns: 150 585 344 byte; syntetiska testartefakter cirka 1,56 MB.
+**Godkännande och verklig kontrollkörning klara:** Erik svarade uttryckligen ”Ja, godkänn lagring och lokal träning” för just de 16 SweDia-talproven och `dialects_app_storage:swedish_dialect_identification/training/swedia-public-v1/`. Automatisk granskning godkände därefter förberedelserna. Alla 16 källfiler, totalt 27 989 668 byte, är verifierade på Koofr och 16 lokala featurefiler är klara. Ingen lokal ljudcache finns. Förberedelsekörningens RSS-övre gräns var 252 985 344 byte (cirka 241 MiB).
+
+Två riktiga träningsbatcher har körts i separata processer med `--max-new-batches 1`; den andra återupptog efter den första utan ny ljudhämtning. Ordinarie `runs/swedia-four-towns-v1/checkpoint.bin` innehåller nu steg 2, och startkommandot ovan fortsätter resten av de 30 epokerna. Ingen slutrapport eller full testutvärdering på riktigt tal är ännu körd. `--status` visar aktuell checkpoint. Ge inte ett nytt syntetiskt eller större experiment samma körkatalog.
+
+En separat full syntetisk körning finns under `runs/training-smoke-synthetic/`: batch 1 och 2 sparades i separata processer, sedan återupptogs till 30 epoker och slutrapport. Detta är inte ett dialektresultat. Den körningen föregick den senare diskreservjusteringen och ska inte återupptas med ändrad kod; behov av ny syntetisk kontroll hanteras i en ny separat testkatalog.
 
 ## Aktuellt beslut: NST bortvalt helt
 
@@ -50,7 +54,7 @@ Transportprovets dåvarande avgränsning: välj en begränsad datakälla och få
 ## Resurser och viktiga begränsningar
 
 - MacBook Air M2, 16 GiB RAM. Vid start 10,35 GiB ledigt lokalt; Koofr cirka 1,01 TiB ledigt. Kontrollera igen före nästa körning.
-- POC-budget: 64 MiB lokala data, 8 GiB ledig diskreserv, 4 MiB per objekt, mål 256 MiB RSS. Inga stora modeller/installationer. Lagrings-/minnesbudget för träning är ännu inte fastställd.
+- POC-budget: 64 MiB lokala data, 8 GiB ledig diskreserv, 4 MiB per objekt, mål 256 MiB RSS. Inga stora modeller/installationer. Detta är den historiska transportbudgeten; aktuell träningsbudget beskrivs överst och i pilotplanen.
 - Läsning sker objektvis till RAM med 64 KiB block; avbrutet objekt börjar om från noll. Färdigt objekt hoppas över enligt betrodd lokal checkpoint. Ingen bytevis fortsättning eller ny fjärrverifiering av redan färdig checkpoint. En körning per manifest/resultatfil; inga samtidighetslås.
 - Den historiska NST-importen höll högst tre små ljudobjekt i RAM och återstartades helt vid fel. Återanvänd resursprinciperna för nästa godkända källa; starta inga nya NST-importer.
 - RMS/peak är signalprov, inte MFCC eller talembeddingar. Planens fulla lagrings-/ML-acceptanskriterier är inte uppfyllda bara för att transport-POC:et lyckats.
@@ -68,7 +72,7 @@ Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/v
 Isofs två testposter innehöll ortskoordinater men relationen var `place_collected`, inte verifierad uppväxtort. Folkes testpost angav CC BY 2.5 SE, medan Dialektkartans licensfält var tomt. Licensfyndet gäller bara den posten. Privata råloggar och metadata, totalt cirka 3 MB, ligger i ignorerade `runs/access-probe/`. Starta inte om hela åtkomstundersökningen; nästa steg är att belägga användningsvillkor och talaranknytning för ett litet konkret urval.
 
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
-2. Slutför vid behov den konkreta överföringsfrågan ovan. När den är godkänd: kör `bash scripts/train.sh --prepare-only`, följt av `bash scripts/train.sh --max-new-batches 1` för att verifiera en riktig sparad träningsbatch. Inga koordinater ska kopplas på.
+2. Godkännande, förberedelser och två sparade träningsbatcher är redan verifierade. Kör det vanliga startkommandot ovan för att fortsätta från checkpoint steg 2; gör inte om importen och be inte om samma godkännande igen. Inga koordinater ska kopplas på.
 3. Lämna det vanliga startkommandot till Erik för att starta/fortsätta den fulla lilla körningen. Färdiga features återanvänds och träning efter förberedelser kräver inget nätverk. Inget nytt NST-arbete ska startas.
 4. Före större experiment: granska fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
 

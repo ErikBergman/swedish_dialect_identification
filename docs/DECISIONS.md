@@ -39,4 +39,10 @@
 - Erik beställde ett terminalkommando för träning och betonade små förluster vid terminalavbrott. Koordinatkopplingen ska vänta.
 - En avgränsad privat forskningspilot har implementerats med 16 publika SweDia-talprov från fyra orter, MFCC och inkrementell logistisk klassificering. Full korpusåtkomst eller publiceringsrätt antas inte. NST används inte.
 - Import och features sparas per fil om högst 3 MiB. Modell, optimerarräknare, skalning och nästa träningsposition sparas atomärt efter högst åtta featurefönster, med föregående generation som reserv.
-- 28 tester och en full syntetisk körning av startkommandot har verifierat flödet och återupptagningen. Verklig SweDia-import väntar på särskilt överföringsgodkännande efter automatisk gransknings avslag; se [pilotplanen](TRAINING_PILOT.md) och [överlämningen](HANDOFF.md).
+- 28 tester och en full syntetisk körning av startkommandot har verifierat flödet och återupptagningen. Verklig SweDia-import stoppades först av automatisk granskning, men Erik godkände därefter uttryckligen lagring och lokal träning. Alla 16 filer/features och återupptagning mellan två riktiga träningsbatcher är nu verifierade; se [pilotplanen](TRAINING_PILOT.md) och [överlämningen](HANDOFF.md).
+
+## 2026-11-03: Resursjustering och överlämning av riktig körning
+
+- Vid återstart hade ledigt utrymme minskat till cirka 7,2 GiB och den ursprungliga 8,5 GiB-startgränsen stoppade körningen före hämtning. Träningsmiljön var redan installerad och ingen lokal ljudcache behövs. Reserven för denna lilla pilot justerades därför till 6 GiB, med extra 512 MiB endast vid paketinstallation.
+- 28 tester passerade efter justeringen. Förberedelserna verifierade alla 16 Koofr-objekt och 16 lokala featurefiler; källjud 27 989 668 byte, uppmätt RSS-övre gräns cirka 241 MiB.
+- En första riktig batch sparades och en ny process återupptog till batch två. Ordinarie startkommando lämnas till Erik för resten av träningen. Sluttestresultat har inte granskats och koordinatkopplingen väntar.
