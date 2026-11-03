@@ -1,5 +1,7 @@
 # Arbetssätt
 
+- Läs `docs/HANDOFF.md` vid fortsatt arbete i en ny chatt för aktuell status och nästa steg.
+
 - Projektägare: Erik Bergman. Använd befintlig Git-identitet; ändra inte globala Git-inställningar.
 - Gör små, sammanhängande commits vid färdiga delsteg. Granska diffen och kontrollera berörda funktioner innan commit. Lägg endast till filer som hör till delsteget. Pusha inte utan instruktion.
 - Skriv projektdokumentation på svenska och kodidentifierare på engelska.

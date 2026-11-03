@@ -12,6 +12,8 @@ Ett första maskininlärningsprojekt för att undersöka regionala drag i svensk
 
 Projektet är i planeringsfasen. Ingen modell är tränad och inga dataset har hämtats.
 
+Koofr-remoten `dialects_app_storage:` är konfigurerad och mapplistning har fungerat i Eriks terminal (2026-11-03). Se [status och överlämning till nästa chatt](docs/HANDOFF.md).
+
 ## Dokumentation
 
 - [Genomförandeplan](docs/PLAN.md)
