@@ -8,6 +8,28 @@ Varje klipp väger lika i resultatet. Varje modell beräknar medelpoäng över k
 
 Baslinjen för 300 epoker är **24/60 rätt (40,0 %)** och macro-F1 0,384. På de närliggande orterna blev det **14/32 rätt (43,75 %)** och macro-F1 0,440. [Resultatlogg](nearby-evaluations.json)
 
+I förväxlingsmatriserna visar raderna källortens område enligt facit och kolumnerna modellens val. Fetstil markerar rätt klassificerade klipp.
+
+### Hela testurvalet (60 klipp)
+
+| Facit ↓ / Modellens val → | Bara | Burträsk | Fole | Orsa |
+|---|---:|---:|---:|---:|
+| Bara | **7** | 4 | 7 | 2 |
+| Burträsk | 0 | **4** | 0 | 4 |
+| Fole | 4 | 0 | **3** | 1 |
+| Orsa | 7 | 7 | 0 | **10** |
+
+### Närliggande orter (32 klipp)
+
+| Facit ↓ / Modellens val → | Bara | Burträsk | Fole | Orsa |
+|---|---:|---:|---:|---:|
+| Bara | **4** | 4 | 3 | 1 |
+| Burträsk | 0 | **4** | 0 | 4 |
+| Fole | 1 | 0 | **2** | 1 |
+| Orsa | 3 | 1 | 0 | **4** |
+
+## Körkommandon
+
 Kör testet på den färdiga 300-epokskörningen från valfri katalog.
 
 ```bash
