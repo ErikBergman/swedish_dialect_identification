@@ -37,6 +37,7 @@ Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort.
 - [Mer träning och 16 testgrupper genom korsvalidering](docs/CROSS_VALIDATION.md)
 - [Kommando för längre träning](docs/LONG_TRAINING.md)
 - [Fler talare: granskning och åtkomstvägar](docs/SOURCE_EXPANSION.md)
+- [Ljudlänkar kring de fyra pilotorterna](docs/NEARBY_CLIPS.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
 - [Alla källor: klipp och träningsminuter](docs/SOURCE_VOLUMES.md)

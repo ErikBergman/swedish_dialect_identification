@@ -3,9 +3,17 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Senast genomfört: länkinventering runt de fyra orterna
+
+Erik bad att hitta så många ljudklipp som möjligt runt Bara, Fole, Orsa och Burträsk och därefter invänta vidare instruktioner. [Inventeringen](NEARBY_CLIPS.md) gav 3 389 olika ljudadresser: 672 i namngivna närområden, 23 på ursprungsorterna och 2 694 i separat regional reserv. 693 av 695 nära/ursprungsortslänkar fick positiv HEAD. 60 SweDia-talprov från 15 andra orter har positiv HEAD; Isof och Oremål kompletterar. Antalen gäller adresser, inte unika personer eller godkänt träningsunderlag. Behåll varje källort separat; `place_collected` är inte uppväxtort.
+
+Öppna `runs/nearby-clips-v1/index.md` och områdeslistorna där. Privata källpost-/ljudlänkar, HEAD och metadata finns i samma ignorerade katalog; aggregerad rapport och inventeringsverktyg versionshanteras. Inga ljudbyte, Koofr-uppladdningar, mejl, koordinatkopplingar eller träningssteg ingick. Invänta Eriks vidare instruktioner före import eller nya experiment.
+
 ## Senast förberett: kommando för längre träning
 
 Erik bad om ett kommando för längre träning. [Kommando och plan](LONG_TRAINING.md): `.venv/bin/python -u scripts/train_long.py --epochs 300`. Fyra modeller tränas från grunden med samma 16-gruppsurval och fyrdelade split, snapshot vid 35 och slutpunkt vid 300. Tidigare modeller bevaras; nytt utdata ligger i `runs/swedia-long-300-v1/`. Samma kommando återupptar batchvis efter avbrott; annat epochtal får separat katalog. Detta är fortsatt utforskande CV på samma personer och ingen ny oberoende testmängd. Ingen större körning har startats av Codex; bara verklig förkontroll utan träning. 46 tester passerar.
+
+Eriks egen 300-epokskörning har därefter verifierats som färdig i den privata rapporten: 6/16 rätt (37,5 %, macro-F1 0,275) mot 5/16 vid 35 epoker. Bara och Orsa 3/4 vardera, Fole och Burträsk 0/4. Resultatet gäller samma tidigare använda 16 grupper och är inte en ny oberoende utvärdering.
 
 ## Senaste körning: 60 epoker och 16 poolade testgrupper
 

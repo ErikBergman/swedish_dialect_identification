@@ -6,6 +6,7 @@ Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, ark
 
 ## Aktuellt källval: ortsanknytning före volym
 
+- **Ny länkinventering 2026-11-03:** [ljud kring pilotorterna](NEARBY_CLIPS.md). 3 389 olika ljudadresser, varav 695 i namngivna närområden eller på ursprungsorterna. Bland kandidaterna finns 60 SweDia-talprov från 15 ytterligare orter. Endast metadata och HEAD kontrollerades; inga nya klipp godkändes för träning. Privata områdeslistor finns under `runs/nearby-clips-v1/`.
 - **Utökningsgranskning 2026-11-03:** [rapport och metod](SOURCE_EXPANSION.md). SweDias metadata gav 17 ytterligare talarkoder för Bara och Fole; ljudåtkomst och projektets villkor behöver klarläggas. Orsa och Burträsk hittades inte i de granskade arkivlistorna. Isofs avgränsade ortsfrågor gav ännu inget godkänt fyrortsurval. Privata kontaktutkast finns, inget utskick eller ny ljudimport är gjort.
 - SweDias publika Göteborgswebbplats är vald för en avgränsad privat forskningspilot: 16 talprov från fyra orter. Användningen begränsas till forskning enligt katalogvillkoren. Detta innebär inte tillstånd för en offentlig produkt, modellpublicering eller åtkomst till hela forskningsdatabasen. Se [pilotplanen](TRAINING_PILOT.md).
 - Kräv dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. Kontrollera vad ortsetiketten faktiskt avser.
