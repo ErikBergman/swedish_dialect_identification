@@ -1,0 +1,87 @@
+[
+  {
+    "all": {
+      "accuracy": 0.4,
+      "clips": 60,
+      "confusion_matrix": [
+        [
+          7,
+          4,
+          7,
+          2
+        ],
+        [
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          4,
+          0,
+          3,
+          1
+        ],
+        [
+          7,
+          7,
+          0,
+          10
+        ]
+      ],
+      "correct": 24,
+      "macro_f1": 0.3843463377425536
+    },
+    "class_order": [
+      "Bara",
+      "Burträsk",
+      "Fole",
+      "Orsa"
+    ],
+    "epochs": 300,
+    "evaluated_at": "2026-11-03T19:24:17.171451+01:00",
+    "method": "mfcc_clip_mean_four_model_mean_area_proxy_v1",
+    "model_sha256": [
+      "0d4e820590a43e7768e3ad25b18c4529190e0a04a77b9c65fa62fe690513d1f9",
+      "67372ee870ed37c5366897792256194627874d08345a011e6d7c7de1ce7b3d6f",
+      "fd52943a03e2affc3c256ae43cdf21e551dbb95f106ca782c84ebc150edb03d4",
+      "4dc20dfd0752e88ce1672b0113408286b0d320bd61163b9d93335ea76f784fe6"
+    ],
+    "nearby": {
+      "accuracy": 0.4375,
+      "clips": 32,
+      "confusion_matrix": [
+        [
+          4,
+          4,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          1,
+          0,
+          4
+        ]
+      ],
+      "correct": 14,
+      "macro_f1": 0.4398692810457516
+    },
+    "run": "swedia-long-300-v1",
+    "suite": "swedia-nearby-v1",
+    "suite_sha256": "7b37b9f0d0acdc76f78b33b53bb8b274bbf3710618b09d3dc5f93182c8f5dd53",
+    "towns": 15
+  }
+]

@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Återkommande test kring pilotorterna
+
+Det fasta SweDia-urvalet reserverar 60 prover från 15 andra orter för utvärdering. Testet jämför modellens fyra områdesklasser med inventeringens områdesindelning och särredovisar 32 prover från namngivna närområden. Använd `scripts/evaluate_nearby.py --train-epochs N` för en ny längre session med efterföljande test. [Metod och kommandon](NEARBY_EVALUATION.md) · [Resultatlogg](nearby-evaluations.json)
+
 ## Senast genomfört: länkinventering runt de fyra orterna
 
 Erik bad att hitta så många ljudklipp som möjligt runt Bara, Fole, Orsa och Burträsk och därefter invänta vidare instruktioner. [Inventeringen](NEARBY_CLIPS.md) gav 3 389 olika ljudadresser: 672 i namngivna närområden, 23 på ursprungsorterna och 2 694 i separat regional reserv. 693 av 695 nära/ursprungsortslänkar fick positiv HEAD. 60 SweDia-talprov från 15 andra orter har positiv HEAD; Isof och Oremål kompletterar. Antalen gäller adresser, inte unika personer eller godkänt träningsunderlag. Behåll varje källort separat; `place_collected` är inte uppväxtort.

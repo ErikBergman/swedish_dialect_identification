@@ -1,5 +1,7 @@
 # Kommando för längre träning
 
+Använd det kombinerade kommandot för att köra det fasta ortstestet och logga resultatet efter varje ny session. [Träning med efterföljande test](NEARBY_EVALUATION.md)
+
 Förberett på Eriks begäran 2026-11-03. Samma godkända 16 SweDia-källtalargrupper och samma fyrdelade split som i [korsvalideringen](CROSS_VALIDATION.md) återanvänds. Fyra modeller tränas från grunden till det valda antalet epoker; detta är en separat körning och tidigare modeller bevaras.
 
 ```bash
