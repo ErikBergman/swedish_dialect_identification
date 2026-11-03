@@ -23,4 +23,41 @@ Första körningen (`v1`, commit `0580a96`) tränade alla fyra modeller till 60 
 
 ## Resultat
 
-Planen dokumenterades före körningen. Resultaten läggs till efter den förbestämda jämförelsen.
+Slutfört 2026-11-03 med commit `6f4f4ae`, efter kontrollrättningen ovan. Fyra modeller tränades från grunden till 60 epoker. Varje modell hade åtta träningsgrupper, fyra valideringsgrupper och fyra testgrupper. Varje grupp fick exakt en testprediktion per epochpunkt från en modell som inte hade tränats eller skalats på gruppen.
+
+| Poolat testmått, samma 16 grupper | 35 epoker | 60 epoker |
+|---|---:|---:|
+| Rätt källtalargrupper | 5/16 | 5/16 |
+| Accuracy | 31,25 % | 31,25 % |
+| Macro-F1 | 0,236 | 0,236 |
+| Majoritetsreferens | 25 % | 25 % |
+
+Ingen grupp gick från fel till rätt eller från rätt till fel mellan 35 och 60 epoker. Alla fyra slutmodellers koefficienter och optimerartillstånd ändrades efter epoch 35; utebliven förbättring beror alltså inte på att ingen ny träning kördes.
+
+| Testdel | Grupper | 35 epoker | 60 epoker |
+|---|---:|---:|---:|
+| Fold 0, originalets test | 4 | 2/4, 50 % | 2/4, 50 % |
+| Fold 1 | 4 | 0/4, 0 % | 0/4, 0 % |
+| Fold 2 | 4 | 2/4, 50 % | 2/4, 50 % |
+| Fold 3 | 4 | 1/4, 25 % | 1/4, 25 % |
+
+På originalsplitten var träning 8/8 och validering 3/4 vid båda epochpunkterna. Det bredare måttet 31,25 procent kan inte jämföras som en försämring från tidigare 50 procent: utvärderingspersonerna och modellerna skiljer sig. Den tidigare fyrgruppssplitten ger fortfarande 50 procent; korsvalideringen visar att det utfallet varierar kraftigt med urvalet.
+
+Förväxlingsmatris, poolade testprediktioner vid båda epochpunkterna:
+
+| Källans ort → modellens klass | Bara | Burträsk | Fole | Orsa |
+|---|---:|---:|---:|---:|
+| Bara | 3 | 0 | 1 | 0 |
+| Burträsk | 1 | 0 | 0 | 3 |
+| Fole | 4 | 0 | 0 | 0 |
+| Orsa | 0 | 1 | 1 | 2 |
+
+**Bedömning:** mer träning gav ingen observerad förbättring med dessa features och inställningar. Modellen träffade bara en grupp mer än majoritetsreferensens fyra av sexton. Det är ett svagt utforskande resultat på ett mycket litet material; ingen stabil fördel eller statistisk säkerhet påstås. Testpersonen hålls undan i sin egen fold, men de fyra träningsmängderna överlappar och inga nya personer har tillkommit. Ortsetiketter, intervjuarröster och inspelningsmiljö har samma begränsningar som tidigare.
+
+## Kontroller och resurser
+
+44 tester passerar, inklusive varje grupp testad exakt en gång, splitseparation, avvisning av extra klipp från samma grupp, poolning utan dubbelräkning, återupptagning precis vid baselinesnapshot och rätt numerisk kontrollprecision. Fold 0:s snapshot vid 35 återgav den tidigare 35-epoksmodellens koefficienter, intercept, skalningsmedel och optimerarräknare exakt. Tidigare 30-/35-epoksartefakter, features och metadata var SHA-256-identiska efter körningen.
+
+En separat kontroll jämförde alla fyra slutmodeller före och efter rättningen av kontrollprecisionen: koefficienter och intercept var exakt identiska. Det bekräftar att rättningen endast påverkade diagnostiken. Kontrollresultat finns privat i `post-check.json`; de misslyckade körningarnas artefakter bevaras utan att användas för modellval.
+
+Den lyckade körningen tog cirka 2,56 sekunder exklusive biblioteksstart, med högsta RSS cirka 139 MiB. Cirka 8,1 GiB disk var ledigt före körningen och skrivkontrollen reserverade 6 GiB. Inga paket installerades eller ljudbyte hämtades/laddades upp. Samtliga modellbatcher sparades atomärt. Ingen modell har automatiskt ersatt den tidigare pilotmodellen. Nästa kvalitetsförsök bör använda fler oberoende personer och ett nytt förbestämt upplägg; undvik fortsatt modellval mot dessa redan använda grupper.

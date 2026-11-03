@@ -64,3 +64,5 @@ Varje körning ska lokalt spara:
 - Mått, antal per klass, förväxlingsmatris, körtid och felanalys.
 
 Små aggregerade rapporter kan versionshanteras under `docs/`. Ljud, individuella prediktioner, checkpoints och stora körloggar hålls lokalt under ignorerade kataloger. Den första lilla SweDia-piloten är slutförd; se [aggregerade resultat och begränsningar](RESULTS_SWEDIA_PILOT.md). Sluttestet är nu granskat och får inte användas för fortsatt modellval och sedan beskrivas som oberoende.
+
+På Eriks begäran genomfördes därefter [fyrdelad korsvalidering](CROSS_VALIDATION.md) med fast jämförelse 35/60 epoker. Alla 16 befintliga grupper testades en gång vardera, utan träning eller skalning på testpersonen i den aktuella folden. Utfallet var 5/16 (31,25 procent) vid båda punkterna. Inget modellval gjordes och inga nya personer tillkom. Det tidigare sluttestets personer ingår nu i träning i andra foldar; framtida oberoende sluttest kräver nya personer och ny förbestämd utvärdering.

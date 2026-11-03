@@ -3,6 +3,16 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Senaste körning: 60 epoker och 16 poolade testgrupper
+
+Erik bad sedan om mer träning och fler testgrupper. [Förbestämd korsvalidering](CROSS_VALIDATION.md) är klar: fyra modeller med åtta träningsgrupper/fyra valideringsgrupper/fyra testgrupper vardera. Alla befintliga 16 källtalargrupper testas en gång per epochpunkt, alltid utanför just den modellens träning och skalning. Inga nya personer eller ljud har hämtats. Modellerna tränades från grunden till 60 epoker med snapshot vid 35; gamla vikter användes inte för roterade splitar.
+
+Poolad accuracy är 5/16 (31,25 procent) vid både 35 och 60 epoker, macro-F1 0,236; majoritetsreferens 25 procent. Foldarnas accuracy är 50/0/50/25 procent vid båda punkterna, utan någon rätt/fel-förändring mellan dem. Originalsplitten har fortsatt 50 procent test och 75 procent validering. Det bredare resultatet är ingen direkt försämring från 50 procent eftersom testurval/modeller skiljer sig. Ingen observerad förbättring av extra träning. Alla 16 grupper har nu använts även för träning i andra foldar; detta är utforskande CV och inget nytt oberoende sluttest.
+
+Kommando: `.venv/bin/python scripts/cross_validate.py`. Lyckad körning under `runs/swedia-cross-validation-v2/`, med fyra foldkataloger, plan/splitar, privata prediktioner, `report.json` och `post-check.json`. Första körningen (`v1`) tränade klart men stoppades av en precisionstillblandning i kontrollberäkningen av skalningsmedel. Rättningen ändrade endast kontrollreferensen till float64; omkörningens fyra slutmodeller är exakt identiska med de första. Ingen hyperparameter eller tolerans ändrades. Följ den nya katalogen, inte den avbrutna rapporteringen i v1.
+
+44 tester passerar, inklusive CV-splitar, dubbelräkning, återupptagning vid snapshot och numerisk kontrollprecision. Originalets 30- och 35-epoksartefakter var byteidentiska efteråt; träningskodens ursprungliga bindning är orörd. Fold 0 vid 35 återgav den faktiska tidigare modellens vikter och optimerarräknare exakt. Fortsatt modellval behöver nya personer och ett nytt förbestämt upplägg. Koordinatkopplingen väntar.
+
 ## Senast genomförda körning: kort fortsättning och självtest
 
 Erik bad därefter uttryckligen om en kort träningssession och aktuell träffsäkerhet. [Körplan och resultat](SELF_TEST.md): en kopia av den färdiga modellen fortsattes exakt fem epoker till 35 epoker och 210 batcher, med oförändrat urval, split och övriga inställningar. Träning 8/8 rätt (100 %), validering 3/4 (75 %, före 50 %), test oförändrat 2/4 (50 %, macro-F1 0,33). Det redan granskade testet användes bara diagnostiskt, utan sökning eller val av bästa modell. Originalet på 30 epoker är bevarat och byteverifierat; inget nytt ljud hämtades eller laddades upp. De fem extra epokerna gav ingen observerad testförbättring.
@@ -88,7 +98,7 @@ Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/v
 Isofs två testposter innehöll ortskoordinater men relationen var `place_collected`, inte verifierad uppväxtort. Folkes testpost angav CC BY 2.5 SE, medan Dialektkartans licensfält var tomt. Licensfyndet gäller bara den posten. Privata råloggar och metadata, totalt cirka 3 MB, ligger i ignorerade `runs/access-probe/`. Starta inte om hela åtkomstundersökningen; nästa steg är att belägga användningsvillkor och talaranknytning för ett litet konkret urval.
 
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
-2. Originalträningen och den uttryckligen beställda femepoksfortsättningen är klara; gör inte om importen eller träningen och be inte om samma godkännande igen. Läs [originalresultatet](RESULTS_SWEDIA_PILOT.md) och [självtestet](SELF_TEST.md). Inga koordinater ska kopplas på.
+2. Originalträningen, femepoksfortsättningen och fyrdelad korsvalidering till 60 epoker är klara; gör inte om importen eller träningen och be inte om samma godkännande igen. Läs [korsvalideringen](CROSS_VALIDATION.md), [originalresultatet](RESULTS_SWEDIA_PILOT.md) och [självtestet](SELF_TEST.md). Inga koordinater ska kopplas på.
 3. Läs [den genomförda utökningsgranskningen](SOURCE_EXPANSION.md); gör inte om hela inventeringen. Åtkomstförfrågningar är förberedda privat men inte skickade. Före nästa modellförsök krävs fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Sluttestet har nu granskats; ett nytt förbestämt utvärderingsupplägg behövs för fortsatt modellval. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
 4. Nytt dataurval eller ny modellkonfiguration ska använda en separat körkatalog. Färdiga features kan återanvändas bara med kontrollerad käll-/konfigurationsbindning. Inget nytt NST-arbete ska startas.
 

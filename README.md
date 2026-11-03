@@ -34,6 +34,7 @@ Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort.
 - [Startkommando och återupptagbar träning](docs/TRAINING_PILOT.md)
 - [Resultat från första SweDia-piloten](docs/RESULTS_SWEDIA_PILOT.md)
 - [Kort fortsättning och självtest](docs/SELF_TEST.md)
+- [Mer träning och 16 testgrupper genom korsvalidering](docs/CROSS_VALIDATION.md)
 - [Fler talare: granskning och åtkomstvägar](docs/SOURCE_EXPANSION.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
@@ -52,6 +53,8 @@ Skripten finns under `scripts/` och testerna under `tests/`. Transport-POC:et an
 Första SweDia-träningen är klar: 30 epoker och 180 sparade batcher. Testresultatet är två rätt av fyra källtalargrupper (50 procent, majoritetsreferens 25 procent), vilket är för litet underlag för ett säkert kvalitetsbesked. Se [resultat och begränsningar](docs/RESULTS_SWEDIA_PILOT.md).
 
 En [separat femepoksfortsättning och självtest](docs/SELF_TEST.md) är också klar: träning 100 procent, validering 75 procent och test oförändrat 50 procent (2/4). Originalmodellen är bevarad. Detta är diagnostik på samma redan granskade testgrupper, ingen ny oberoende utvärdering.
+
+Senaste [fyrdelade korsvalideringen](docs/CROSS_VALIDATION.md) testar alla 16 befintliga grupper en gång vardera med en modell som inte tränats på gruppen. Resultatet är 5/16 (31,25 procent) efter både 35 och 60 epoker; ingen observerad förbättring av extra träning. Den gamla fyrgruppssplitten ligger kvar på 50 procent. Detta är ett bredare utforskande test på samma personer, inte 16 nya personer eller ett nytt oberoende sluttest.
 
 [Nästa datagranskning är genomförd](docs/SOURCE_EXPANSION.md): SweDias metadata visar 17 ytterligare talarkoder för Bara och Fole. Åtkomst till ljud och användningsvillkor behöver klarläggas. Isof gav inget färdigt fyrortsurval med styrkt talaranknytning och klarlagda ljudvillkor. Två privata mejlutkast är förberedda; inget är skickat.
 

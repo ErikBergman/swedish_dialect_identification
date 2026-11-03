@@ -66,3 +66,10 @@
 - Erik bad om en kort träningssession och självtest av aktuell träffsäkerhet. Fem extra epoker kördes på en separat modellkopia, från 30/180 till 35/210 epoker/batcher, med samma data och inställningar. Inget nytt ljud eller modellval ingick.
 - Test: fortsatt 2/4 rätt (50 procent, macro-F1 0,33). Validering: 3/4 (75 procent). Träning: 8/8 (100 procent). Ingen observerad testförbättring. Det redan granskade testet användes diagnostiskt och får inte beskrivas som ett nytt oberoende sluttest.
 - Originalcheckpoint och rapport bevarades byteidentiska; tre nya tester verifierar fortsättning, återupptagning och skydd mot ändrade förutsättningar. Hela sviten har 39 passerande tester. Se [körplan, självkontroller och resultat](SELF_TEST.md).
+
+## 2026-11-03: Mer träning och bredare utforskande utvärdering
+
+- Erik beställde mer träning och fler testgrupper. Fyra gruppseparerade foldar gav 16 poolade testgrupper från det redan godkända materialet. Inga nya personer eller extra segment räknades som nya individer. Varje testperson hölls undan från den aktuella modellens träning och skalning; modellerna tränades från grunden.
+- Förbestämd jämförelse 35/60 epoker: 5/16 rätt (31,25 procent, macro-F1 0,236) vid båda punkterna, mot majoritetsreferens 25 procent. Originalsplitten låg kvar på 50 procent. Extra träning gav ingen observerad förbättring och ingen bästa modell valdes.
+- Den första rapporteringen stoppades av olika numerisk precision i skalningskontrollen. Kontrollreferensen rättades till float64 och samma plan kördes om separat; alla fyra slutmodellers koefficienter och intercept var exakt identiska före/efter rättningen. 44 tester passerar och tidigare modeller/data är byteverifierat bevarade.
+- Materialet är nu återanvänt för utforskande korsvalidering; framtida oberoende sluttest behöver nya personer. [Full rapport, kontroller och begränsningar](CROSS_VALIDATION.md).
