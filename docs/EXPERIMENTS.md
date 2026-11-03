@@ -8,11 +8,17 @@
 
 Geografiska proxyetiketter kan bara direkt utvärdera förutsägelse av dessa etiketter. Goda resultat mot postnummer eller radiokanaler bevisar inte dialektidentifiering.
 
+## Källkrav efter beslut 2026-11-03
+
+NST Swedish ASR är bortvalt helt och ingår inte i grovträning, finjustering eller utvärdering. Förslaget att grovträna på NST och sedan finjustera på andra källor är därmed avfört. Det tidigare NST-transportprovet är enbart historik.
+
+Välj en källa med dokumenterad uppväxtort eller tydligt avgränsat lokalt område kopplat till talaren. Granska i första hand SweDia och Isof enligt [källinventeringen](SOURCE_SURVEY.md); åtkomst och användning är ännu inte klarlagda för ett konkret urval. Bevara geografisk upplösning och originaluppgifter även om ett första experiment har färre klasser. Enbart stora regionetiketter uppfyller inte projektets datakrav.
+
 ## Första experimentserien
 
 | ID | Data | Representation och modell | Syfte |
 | --- | --- | --- | --- |
-| E00 | Godkänd pilotkälla med användbara regionetiketter | Majoritetsklass | Visa den enklaste jämförelsen. |
+| E00 | Godkänd pilotkälla med dokumenterad ortsanknytning | Majoritetsklass | Visa den enklaste jämförelsen. |
 | E01 | Samma klipp och split som E00 | MFCC, medelvärde och spridning per klipp; skalning och logistisk regression | Första akustiska modellen. |
 | E02 | Samma klipp och split som E01 | Fryst WavLM eller Wav2Vec2; enkel pooling och logistisk regression | Mäta nyttan av förtränade representationer. |
 | E03 | Tillåten SR-data, om tillgänglig | Samma representation som vald referensmodell | Undersöka kanalproxy och överföring till separat referenstest. |

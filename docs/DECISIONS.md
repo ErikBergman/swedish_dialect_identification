@@ -24,3 +24,12 @@
 - Verifierat: avbrott/omstart, SHA-256, identiska enkla signalmått och inga dubblerade resultat. Detta är inte en MFCC-/embedding- eller träningspilot.
 - NST:s motstridiga talar-/regionuppgifter ska utredas innan personer grupperas, klasser väljs eller split låses. Alla tre transportprov är exkluderade från träning.
 - Se [resultat och körkommandon](STREAMING_POC.md) samt [uppdaterad överlämning](HANDOFF.md).
+
+## 2026-11-03: NST väljs bort helt; mer detaljerad geografi krävs
+
+- Erik beslutade att helt avstå från NST Swedish ASR. Tio breda uppväxtregioner, bland annat ”Norrland”, är för ospecifikt för idén. Volymen väger inte upp bristen på geografisk detalj.
+- NST ska inte användas för grovträning, finjustering eller utvärdering. Tidigare förslag om NST följt av finjustering är avfört, liksom fortsatt NST-import och metadatautredning.
+- Prioritera dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område knutet till talaren. Representativa koordinater får inte skapa skenbar precision för grova etiketter.
+- Granska i första hand SweDia 2000 och Isof för ortsanknytning, personnycklar och användningsvillkor. Klang och RixVox är kompletterande spår om geografins innebörd och detaljnivå kan styrkas. Ingen ersättningskälla är ännu vald.
+- Det genomförda Koofr/rclone-POC:et, dess kod, provfiler och mätningar behålls som historik. Transportflödet återanvänds för nästa källa. Dokumentationsändringen innebär ingen radering lokalt eller på Koofr.
+- Detta beslut ersätter tidigare NST-prioritering i loggen. Se [aktuell plan](PLAN.md) och [överlämning](HANDOFF.md).

@@ -1,28 +1,30 @@
 # Bred inventering: tal och geografisk anknytning
 
-Researchdatum: 2026-11-02. Webbsidor och dokumentation har granskats; inga ljud eller datasetarkiv har hämtats. En katalogträff är inte en verifierad import. Uppskattningar om användbarhet nedan är våra bedömningar.
+Grundinventering: 2026-11-02. Prioritering uppdaterad 2026-11-03 efter Eriks beslut att välja bort NST. Ett litet historiskt NST-transportprov är genomfört; övriga källor är fortfarande researchspår. En katalogträff är inte en verifierad import. Uppskattningar om användbarhet nedan är våra bedömningar.
 
 Se [volymtabellen](SOURCE_VOLUMES.md) för samtliga förslag, uppskattade klipp och ljud-/träningsminuter.
 
 ## Viktigaste nya fynd och prioritet
 
-1. **NST Swedish ASR:** granska metadata före nästa ljudpilot. Dokumenterade dialektområden och CC0 gör detta till en starkare kandidat än enbart postnummeretiketter. Kontrollera vilka geografifält som finns i den faktiska leveransen.
-2. **Klang:** behåll som liten, modern kompletterande källa och möjlig jämförelse över inspelningsmiljöer.
-3. **RixVox-v2:** stort, öppet material med identifierade talare och valkretsmetadata. Intressant för svaga etiketter och komplettering med biografier.
-4. **Isof, SweDia, Nordic Dialect Corpus, Talko och lokala arkiv:** potentiellt bättre ortsanknytning; kontrollera överlappning och tillstånd per källa.
+1. **SweDia 2000 och Isof:** prioritera granskning av ortsanknytning, personnycklar och villkor för träning, privat molnlagring och modellpublicering. Ingen ny huvudkälla är ännu vald.
+2. **Klang:** möjlig liten komplettering, under förutsättning att postnummeruppgiftens innebörd och detaljnivå räcker för uppgiften. Den är inte verifierad uppväxtort.
+3. **RixVox-v2:** stor volym med identifierade talare. Kräver källbelagd uppväxtort eller lokal bakgrund; valkrets får inte ersätta detta.
+4. **Nordic Dialect Corpus, Talko och lokala arkiv:** möjliga ortsanknutna kompletteringar. Kontrollera tillstånd och överlappning med andra samlingar.
 5. **SLS på Wikimedia Commons:** inventera uttryckligt licensierade ortsmärkta exempel, framför allt för finlandssvenska.
+
+**NST Swedish ASR är bortvalt helt**, även för grovträning, finjustering och utvärdering. De tio breda uppväxtregionerna ger otillräcklig geografisk detalj. Transport-POC:et behålls som historik; inga fler NST-importer eller metadatautredningar planeras.
 
 Vi kan inte utlova fullständig täckning. Svenska här omfattar också finlandssvenskt material; det ska inte automatiskt slås ihop till en enda klass. Älvdalska hanteras separat om det förekommer.
 
 ## Verifierade resurser
 
-### NST Swedish ASR Database
+### NST Swedish ASR Database: bortvald, historisk inventering
 
-[Nasjonalbibliotekets katalog, omorganiserad version](https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-56/) anger CC0 och erbjuder separata metadataarkiv i JSON/CSV. En ljudkanal är cirka 30 GB, så metadata kan granskas först. [Originaldokumentationen](https://www.nb.no/sbfil/dok/nst_taledat_se.pdf) beskriver tio svenska dialektområden, bland annat Västergötland, Göteborgsområdet, Östergötland, Dalarna och Norrland.
+[Nasjonalbibliotekets katalog, omorganiserad version](https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-56/) anger CC0 och erbjuder separata metadataarkiv i JSON/CSV. En ljudkanal är cirka 30 GB; separat metadata användes för det historiska transportprovet. [Originaldokumentationen](https://www.nb.no/sbfil/dok/nst_taledat_se.pdf) beskriver tio svenska dialektområden, bland annat Västergötland, Göteborgsområdet, Östergötland, Dalarna och Norrland.
 
 [Omorganiseringsdokumentationen](https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/se_2020/se-16khz_reorganized.pdf) beskriver manusläst tal, sessionsmetadata och när-/fjärrmikrofon för samma inspelning. Den omorganiserade versionen omfattar ursprungliga träningsdelen, inte originaltestet. Stationsnummer i filnamn och metadata kan skilja sig.
 
-**Nästa kontroll:** täckning per dialektområde, talaridentitet över sessioner, eventuella uppväxt-/födelseregioner och sambandet mellan region och inspelningsstation. Mikrofonkanaler och sessioner får inte räknas som oberoende talare. Stationsnummer får inte användas som geografi utan kontrollerad mappning.
+**Utfall av granskningen:** metadata innehåller tio breda uppväxtregioner, inklusive ”Norrland”, och motstridiga regionuppgifter för vissa talar-ID:n. Erik valde bort källan 2026-11-03 eftersom geografins detaljnivå inte räcker. Ingen fortsatt granskning eller träning med NST planeras. Se det historiska [transportprovet](STREAMING_POC.md).
 
 ### RixVox-v2 och Riksdagen
 
@@ -95,8 +97,8 @@ FLEURS och andra flerspråkiga dataset ska inte räknas som geografiskt etikette
 
 Spara separat: `recording_location`, `residence_region`, `birth_region`, `upbringing_regions`, `represented_region` och `reviewed_dialect`. Varje uppgift behöver källreferens, datum, geografisk upplösning och status (direkt uppgift eller proxy). Exakta privatadresser behövs inte. En person kan ha flera anknytningar och dialekten kan skifta över tid och situation.
 
-1. Läs NST:s separata metadata och kontrollera fält, regionbalans och personnycklar utan att först hämta ljudarkiven.
-2. Välj därefter liten ljudpilot: NST och/eller Klang, med separat rapport per källa.
+1. Granska SweDia och Isof för dokumenterad ortsanknytning, personnycklar och tillåten användning. Prioritera geografisk detalj före ljudvolym.
+2. Välj därefter en liten pilot från en godkänd källa med tillräckligt detaljerad geografi. Återanvänd Koofr/rclone-flödet; NST ska inte importeras igen.
 3. Inventera ett litet öppet SLS-urval och ett begränsat RixVox-urval med dokumenterad biografisk region för att bedöma nyttan.
 4. Förbered möjliga förfrågningar till Isof eller hembygdsarkiv. Skicka inget utan Eriks instruktion.
 5. Behåll ett oberoende, mer noggrant annoterat test. Låt inte en viss källa eller inspelningsapparat vara ensam representant för en klass.

@@ -2,6 +2,8 @@
 
 Datum: 2026-11-03. Endast transport, integritet och enkla signalmått; ingen app, modellträning eller klassindelning.
 
+**Historisk rapport. Beslut senare samma dag, 2026-11-03:** NST Swedish ASR är bortvalt helt på grund av otillräcklig geografisk detalj, även för grovträning, finjustering och utvärdering. Inga fler NST-importer eller metadatautredningar planeras. Genomförda mätningar och befintliga provfiler behålls som historik; Koofr/rclone-flödet kan användas med nästa godkända källa. Aktuell riktning finns i [planen](PLAN.md) och [överlämningen](HANDOFF.md).
+
 ## Resurser och gränser
 
 - MacBook Air M2, 16 GiB RAM. `memory_pressure` rapporterade 41 procent system-wide memory free; det är inte ett löfte om tillgängligt träningsminne.
@@ -50,7 +52,7 @@ Kontrollerat 2026-11-03 mot primärkällor:
 - [Nasjonalbibliotekets katalogpost](https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-56/) länkar både ljud och metadata och anger **CC Zero**, med National Library of Norway som rättighetsinnehavare.
 - Den länkade [CC0 1.0-texten](https://creativecommons.org/publicdomain/zero/1.0/) medger kopiering, bearbetning och distribution utan upphovsrättsligt tillstånd. CC0 undanröjer inte integritetsrättigheter. Här avses endast privat projektlagring av tre redan offentligt tillgängliga talprov på Eriks uttryckligen valda Koofr-lager, utan publicering, identifiering eller modellträning.
 - [Leveransdokumentationen](https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/se_2020/se-16khz_reorganized.pdf) beskriver manusläst tal, anonymiserade metadata, närmikrofon i kanal 1 och stationsavvikelser. Pseudonyma talar-ID:n betraktas ändå inte som garanterat anonyma.
-- Uppdraget i denna chatt är att välja en begränsad datakälla och försöka strömma den från Koofr via rclone. Planen och överlämningen anger NST-pilot efter syntetiskt prov. Ingen annan extern destination används.
+- Uppdraget i denna chatt är att välja en begränsad datakälla och försöka strömma den från Koofr via rclone. Den dåvarande planen och överlämningen angav NST-pilot efter syntetiskt prov; detta är ersatt av beslutet att välja bort NST. Ingen annan extern destination används.
 
 Automatisk godkännandegranskning avvisade först uppladdningen på grund av otillräckligt belagd licens/destinationsauktorisation, och därefter även med licensunderlaget eftersom röstinnehållet ansågs kräva uttryckligt destinationsgodkännande. Erik godkände sedan i chatten exakt dessa tre klipp till `dialects_app_storage:swedish_dialect_identification/poc/2026-11-03-a1/nst/` och efterföljande läsning till RAM. Körningen godkändes och genomfördes därefter. Inget återstår blockerat för detta POC.
 
@@ -68,7 +70,7 @@ Automatisk godkännandegranskning avvisade först uppladdningen på grund av oti
 
 309 347 rader, 931 olika `Speaker_ID` och tio uppväxtregioner. 51 talar-ID:n har fler än ett par av födelse-/uppväxtregioner. Kombinationen station + talar-ID ger 985 nycklar, varav tio fortfarande har motstridiga regionpar. Ingen av dessa nycklar är därför fastställd som personnyckel. Antal per region ska inte beskrivas som antal säkert oberoende personer. Någon slutsats om orsaken till motsägelserna är ännu inte dragen.
 
-Ingen split eller dialektklass tilldelas: samtliga tre transportprov märks `excluded`. Nästa ML-steg kräver separat utredning av ID:n, sessioner, geografins innebörd och läckagerisk.
+Ingen split eller dialektklass tilldelas: samtliga tre transportprov märks `excluded`. NST ska inte gå vidare till något ML-steg. ID- och regionproblemen dokumenteras enbart som historiska fynd.
 
 ## Verifierat resultat med NST
 
@@ -86,34 +88,13 @@ Ingen split eller dialektklass tilldelas: samtliga tre transportprov märks `exc
 
 Överföringsmåtten avser konsumerad nyttolast. Avbrott kan medföra mer transport i nätverksbuffertar. Tiderna gäller mycket små filer och ska inte extrapoleras till stora dataset. Budgeten för lokala data är kontrollerad med `du` efter delstegen; de enda bestående stora lokala filerna är det storleksbegränsade metadataarkivet. RSS följs som processmaxima efter körningen och är ingen hård minnesbegränsare.
 
-### Återskapa eller kontrollera körningen
+### Fortsatt användning efter källbytet
 
-Detta kräver den lokalt konfigurerade remoten och nätverksåtkomst. Metadata och resultat är privata och ska fortsätta vara Git-ignorerade. Ingen konfigurationsfil eller lösenordsuppgift ska kopieras.
-
-```bash
-# Befintlig verifierad körning: läser checkpointen och överför 0 byte.
-python3 scripts/stream_poc.py consume data/pilot/nst.json runs/pilot/nst.json
-# Ny resultatfil tvingar ny läsning av alla tre befintliga fjärrobjekt.
-python3 scripts/stream_poc.py consume data/pilot/nst.json runs/pilot/nst-recheck.json
-
-# Förbered en ny import med en ny unik fjärrundermapp.
-curl --fail --location --max-time 90 --max-filesize 25165824 \
-  --output data/pilot/metadata_se_csv.zip \
-  https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/se_2020/metadata_se_csv.zip
-python3 scripts/import_nst_poc.py data/pilot/metadata_se_csv.zip \
-  data/pilot/nst-new-candidate.json \
-  dialects_app_storage:swedish_dialect_identification/poc/NY-UNIK-KORNING/nst --inspect-only
-# Nästa kommando laddar upp de tre granskade klippen.
-python3 scripts/import_nst_poc.py data/pilot/metadata_se_csv.zip \
-  data/pilot/nst-new.json \
-  dialects_app_storage:swedish_dialect_identification/poc/NY-UNIK-KORNING/nst
-python3 scripts/stream_poc.py consume data/pilot/nst-new.json runs/pilot/nst-new.json
-python3 -m unittest discover -s tests -v
-```
+Använd den syntetiska piloten ovan för nya transporttester och återanvänd den generella läsaren med nästa godkända datakälla. Kommandon för ny NST-import har tagits bort ur den aktuella vägledningen. `scripts/import_nst_poc.py`, befintliga privata manifest och checkpoints behålls för spårbarhet av det genomförda provet; de är ingen fortsatt arbetsuppgift. Ingen kod eller provdata har raderats genom dokumentationsbeslutet.
 
 13 tester godkända på Python 3.14.4. Utöver syntetiska transporttester prövas avvisning av fulla HTTP-svar, ändrad källrevision och överstora svar, bytegränsen och exakt urval av tre WAV-filer. En senare objekts avbrott lämnar tidigare färdigt resultat intakt. Ett kandidatmanifest från `--inspect-only` kan inte användas som om objekten vore uppladdade.
 
-Importen är avsiktligt liten och börjar om helt vid fel. Uppladdade klipp före ett eventuellt senare importfel kan finnas kvar i den unika fjärrmappen; inget raderas automatiskt. Använd inte samma mapp för en ny import och kör inte flera processer mot samma manifest/resultatfil samtidigt. POC:et har ingen låsmekanism.
+Den historiska importen var avsiktligt liten och började om helt vid fel. Befintliga fjärrobjekt behålls som historik; inget raderas automatiskt. Den generella läsaren saknar samtidighetslås: kör inte flera processer mot samma manifest/resultatfil.
 
 ## Avgränsning
 

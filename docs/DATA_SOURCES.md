@@ -2,19 +2,26 @@
 
 Kontrollerat mot länkade primärkällor 2026-11-02. Detta är en källinventering, inte ett besked om att ljud har hämtats eller att alla användningsfrågor är lösta. Villkor och revision ska kontrolleras igen vid import.
 
-Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, arkiv och kreativa insamlingsspår. Den uppdaterar prioriteringen: granska NST:s metadata innan första ljudpiloten väljs.
+Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, arkiv och kreativa insamlingsspår. Aktuell prioritet är detaljerad geografisk metadata; NST är bortvalt enligt Eriks beslut 2026-11-03.
 
-## NST: vald källa för transport-POC
+## Aktuellt källval: ortsanknytning före volym
+
+- Prioritera granskning av SweDia 2000 och Isof för ortsanknytning och användningsvillkor. Ingen av dem är ännu godkänd som träningskälla för projektet.
+- Kräv dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. Kontrollera vad ortsetiketten faktiskt avser.
+- Klang är ett kompletterande spår om postnummerfältets innebörd och geografiska detalj räcker. RixVox kräver komplettering med källbelagd talarbakgrund; valkrets ensam räcker inte.
+- NST ska inte användas för grovträning, finjustering eller utvärdering. Inga fler NST-hämtningar eller metadatautredningar ingår i planen.
+
+## NST: bortvald källa, historiskt transport-POC
 
 Återkontrollerat 2026-11-03: [Nasjonalbibliotekets NST-katalogpost](https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-56/) anger CC0 för ljud och metadata. Tre kanal-1-klipp, 432 132 byte och 13,5 sekunder, valdes deterministiskt från arkivets början. Erik godkände uttryckligen privat lagring av detta rösturval i projektets Koofr-mapp och efterföljande streaming. Ingen publicering eller modellträning har skett. Revision, licensunderlag, resursgränser och metadatafynd finns i [POC-rapporten](STREAMING_POC.md).
 
-Metadata innehåller födelse- och uppväxtregion, men talar-ID:n visar motsägelser som måste utredas före split eller klassificering. Urvalet gäller transport och representerar inte regional balans.
+Metadata innehåller bara tio breda födelse-/uppväxtregioner, exempelvis ”Norrland”, och uppfyller inte projektets krav på geografisk detalj. Talar-ID:n visar dessutom motsägelser. Det genomförda transportprovet behålls som historik; materialet ska inte gå vidare till träning eller utvärdering.
 
 ## Klang Dialects: kompletterande kandidat för datapilot
 
 [Klangs datasetkort](https://huggingface.co/datasets/KlangAI/klang-dialects) anger CC BY 4.0. `sv-clean` innehåller 1 804 klipp, 656 talar-ID:n och 5,15 timmar. `region` är ett frivilligt, självrapporterat tresiffrigt postnummerprefix. Geografisk täckning är starkast i söder. Samma person kan ha flera talar-ID:n. `sv-raw` överlappar `sv-clean`; båda är publicerade som `test`.
 
-**Vårt beslut:** börja med endast `sv-clean`, lås en revision och skapa egna uppdelningar för denna uppgift. Talar-ID är en grupperingsnyckel, inte en garanti för unika personer. Region är en svag geografisk etikett. Kontrollera dubbletter och möjliga återkommande personer innan resultaten beskrivs som talaroberoende. Materialet är inte ett verifierat dialektfacit.
+**Om Klang väljs efter geografisk granskning:** använd endast `sv-clean`, lås en revision och skapa egna uppdelningar för denna uppgift. Något nytt beslut om träningskälla är inte fattat. Talar-ID är en grupperingsnyckel, inte en garanti för unika personer. Region är en svag geografisk etikett. Kontrollera dubbletter och möjliga återkommande personer innan resultaten beskrivs som talaroberoende. Materialet är inte ett verifierat dialektfacit.
 
 Vid import: spara attribution, licensreferens, revision och ändringsbeskrivning. Kontrollera metadata utan att oavsiktligt hämta ljud; ljudet ingår i Parquetfilerna.
 
@@ -34,14 +41,14 @@ När svar kommer, dokumentera vad som uttryckligen tillåts:
 
 Förvara mejl och kontaktuppgifter privat. Versionshantera en saklig sammanfattning av omfattning, datum och begränsningar. Ett allmänt API-godkännande ska inte antas täcka alla punkter ovan. Ingen SR-insamling byggs i första etappen.
 
-## SweDia 2000: möjligt senare referensmaterial
+## SweDia 2000: prioriterad kandidat för geografisk granskning
 
 [Researchdata.se:s katalogpost](https://researchdata.se/sv/catalogue/dataset/ext0020-1) beskriver drygt 1 300 talare från 107 orter, kontrollerat och spontant tal samt begränsad åtkomst. Användningen anges vara för forskning och/eller undervisning.
 
-Undersök om ett fristående hobbyprojekt kan få tillgång och vad som gäller för modeller och publicering. Anta inte att åtkomst innebär fri återpublicering. SweDia är ett möjligt senare utvärderingsspår, inte ett beroende för första piloten.
+Undersök om ett fristående hobbyprojekt kan få tillgång och vad som gäller för modeller och publicering. Anta inte att åtkomst innebär fri återpublicering. Granska även hur talarens ortsanknytning är dokumenterad och hur många oberoende talare varje ort har. SweDia är en prioriterad kandidat för träning och/eller utvärdering, men åtkomst och projektets tillåtna användning återstår att klarlägga.
 
 ## Tidigare forskning och andra researchspår
 
 [Blomqvist, Chalmers 2017](https://odr.chalmers.se/items/164f1cb1-ed1a-4195-97b8-faa3a31ae9bd) studerar sju dialekter med SweDia2000. Sammanfattningen rapporterar 61,3 procent för enstaka ord och omkring 80 procent med tolv ord. Detta är bakgrund, inte en jämförbar referenspoäng för vårt upplägg.
 
-Isofs Dialektkarta och ytterligare öppna dataset från den tidigare konversationen är ännu inte granskade för detta projekt. Det finns inget verifierat underlag här för att hävda att projektet är först med sin lösning.
+Isof är också prioriterat för fortsatt granskning. Översikten är läst, men metadata, ortsanknytning och användningsvillkor för ett konkret träningsurval är ännu inte verifierade. Det finns inget verifierat underlag här för att hävda att projektet är först med sin lösning.

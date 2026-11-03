@@ -35,8 +35,12 @@ Planerat internt manifest: UTF-8 JSONL, en rad per ljudklipp eller segment. Impl
 - Spara datasetrevision, transformationsinställningar, mappningsversion och seed så att manifestet kan återskapas. Pseudonyma ID:n ska inte beskrivas som säkert anonymiserade.
 - Publicerade rapporter ska i första hand innehålla aggregerade antal och poäng. En faktisk person får inte betraktas som ny bara för att källans ID byts.
 
-## Separat transportformat i POC
+## Geografisk detalj vid källval
 
-`scripts/stream_poc.py` använder tills vidare ett enklare privat JSON-manifest, inte det fullständiga JSONL-kontraktet ovan. Varje objekt har `id`, `remote`, `bytes`, `sha256` och `local_control`. NST-importen lägger till källans arkivmedlem, revisions-/licensreferenser och valda metadata. Samtliga transportprov är `excluded`; detta format får inte användas som ett färdigt träningsmanifest. Fältens namn ska mappas explicit vid en senare pipelineutbyggnad.
+Beslut 2026-11-03: NST är bortvalt helt. Träningskällor ska ha dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område knutet till talaren. Spara uppgiftens innebörd, geografiska upplösning och källa. Ett platsnamn eller en koordinat för inspelningsplats, postnummerområde eller valkrets styrker inte i sig uppväxtort. Om en representativ områdespunkt används ska den märkas som sådan; den får inte öka etikettens påstådda precision.
+
+## Separat transportformat i historiskt POC
+
+`scripts/stream_poc.py` använder tills vidare ett enklare privat JSON-manifest, inte det fullständiga JSONL-kontraktet ovan. Varje objekt har `id`, `remote`, `bytes`, `sha256` och `local_control`. NST-importen lägger till källans arkivmedlem, revisions-/licensreferenser och valda metadata. Samtliga transportprov är `excluded`; NST är bortvalt även från framtida modellförsök. Detta format får inte användas som ett färdigt träningsmanifest. Fältens namn ska mappas explicit vid en senare pipelineutbyggnad.
 
 Resultatfilen binds till SHA-256 för hela manifestet och skrivs atomärt efter verifierad överföring. Avbrutna objekt körs om från början; redan färdiga objekt dubbleras inte. Manifest, kontrollsummor kopplade till enskilda talprov och signalresultat förvaras utanför Git. Se [POC-rapporten](STREAMING_POC.md).

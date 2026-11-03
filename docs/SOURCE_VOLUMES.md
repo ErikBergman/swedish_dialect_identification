@@ -1,6 +1,6 @@
 # Volymöversikt över samtliga datakällor och insamlingsspår
 
-Uppdaterad 2026-11-02. Tabellen kompletterar [källinventeringen](SOURCE_SURVEY.md). Antal och minuter avser källornas råmaterial, inte redan nedladdad eller godkänd projektdata. Inget ljud har hämtats.
+Grundinventering 2026-11-02; NST:s status uppdaterad 2026-11-03. Tabellen kompletterar [källinventeringen](SOURCE_SURVEY.md). Antal och minuter avser källornas råmaterial, inte redan nedladdad eller godkänd projektdata. Ett litet NST-transportprov har genomförts, men NST är nu bortvalt helt. Övriga rader är källinventering, inte importerad träningsdata.
 
 **Träningsminuter** betyder ljudets längd, inte datorns träningstid. Där en totalsiffra finns för en avgränsad korpus visar kolumnen ett **illustrativt 70-procentsscenario före bortfall**, med 15 procent vardera till validering och test. Det är ingen prognos över användbar mängd: rättigheter, regionetiketter, talaruppdelning, tystnad, flera röster och kvalitetsfilter kan minska mängden kraftigt. Gruppindelning ger inte exakt 70 procent av ljudtiden. För öppna flöden och oavgränsade arkiv anges okänt i stället för påhittade totaler.
 
@@ -8,8 +8,8 @@ Klipp kan här betyda kort segment, yttrande eller hel intervju. Enheterna anges
 
 | Källa / förslag | Uppskattat antal klipp / inspelningar | Ljudminuter, brutto | Träningsminuter, 70 %-scenario | Begränsning / status |
 | --- | ---: | ---: | ---: | --- |
-| [NST ASR, omorganiserad träningsdel](https://www.nb.no/sbfil/dok/nst_taledat_se.pdf) | 287 040 yttranden¹ | Okänt | Okänt | Dialektområden; CC0; duration måste summeras |
-| [NST ASR, originalets testdel](https://www.nb.no/sbfil/dok/nst_taledat_se.pdf) | 78 960 yttranden¹ | Okänt | Reserveras för test | Separat från omorganiserad leverans; kontrollera personöverlapp |
+| [NST ASR, omorganiserad träningsdel](https://www.nb.no/sbfil/dok/nst_taledat_se.pdf) | 309 347 metadataförtecknade klipp¹ | Okänt | Ej aktuellt | Bortvald helt: tio breda uppväxtregioner räcker inte; historiskt transportprov |
+| [NST ASR, originalets testdel](https://www.nb.no/sbfil/dok/nst_taledat_se.pdf) | 78 960 yttranden¹ | Okänt | Ej aktuellt | Bortvald helt, även som testkälla; separat från omorganiserad leverans |
 | [Klang sv-clean](https://huggingface.co/datasets/KlangAI/klang-dialects) | 1 804 | 309 | ≈216 | Före bortfall av saknad region och kvalitetsfilter; CC BY 4.0 |
 | [Klang sv-raw (alternativ)](https://huggingface.co/datasets/KlangAI/klang-dialects) | 1 883 | 325,8 | ≈228 | Överlappar sv-clean; får inte adderas |
 | [RixVox-v2 / riksdagstal](https://huggingface.co/datasets/KBLab/rixvox-v2) | 3 564 952 segment | ≈1 380 000 | ≈966 000 | Regionalt användbar del okänd; valkrets är proxy; ODC-BY |
@@ -47,7 +47,7 @@ Klipp kan här betyda kort segment, yttrande eller hel intervju. Enheterna anges
 
 ## Beräkningsunderlag och osäkerheter
 
-- **NST¹:** originaldokumentationens tabell anger 287 040 yttranden i träningsdelen och 78 960 i testdelen. Dessa är dokumenterade originalantal, inte verifierade filantal i den aktuella leveransen. Den omorganiserade versionen omfattar bara träningsdelen. Två mikrofonkanaler får inte dubblera mängden tal. Summera faktiska durationer i nästa metadata-/ljudgranskning.
+- **NST¹:** vår genomgång av den omorganiserade CSV-leveransen gav 309 347 rader med unika kanal-1-filnamn. Det är metadataförtecknade klipp, inte en fullständig inventering av ljudarkivet. Originaldokumentationen anger 287 040 yttranden i träningsdelen och 78 960 i testdelen; skillnaden mot aktuell metadata är inte utredd. Två mikrofonkanaler får inte dubblera mängden tal. Källan är bortvald helt och ingen fortsatt volym-/metadatautredning planeras. Se det historiska [transportprovet](STREAMING_POC.md).
 - **Klang:** 5,15 × 60 = 309 minuter och 5,43 × 60 = 325,8 minuter. Därefter × 0,70 och avrundning. `sv-clean` ingår i `sv-raw`; använd inte båda som oberoende data.
 - **RixVox:** cirka 23 000 × 60 = 1 380 000 minuter; × 0,70 = 966 000. Detta inkluderar material utan användbar regional etikett. Datasetkortets radantal används för segmentantal, inte för antal personer.
 - **SweDia²:** ett räkneexempel med cirka 1 300 talarinspelningar × typisk längd 30–40 minuter = cirka 39 000–52 000 minuter; × 0,70 = 27 300–36 400. Källan anger talare, inte exakt filantal; flera talare kan förekomma i samma intervju. Intervallet är varken uppmätt total eller statistiskt osäkerhetsintervall.

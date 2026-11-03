@@ -4,9 +4,11 @@
 
 **Status 2026-11-03:** ett separat transport-POC är genomfört med syntetiskt ljud och tre verkliga NST-klipp via Koofr/rclone. Se [körning och mätningar](STREAMING_POC.md). Avbrott/omstart, SHA-256 och enkla PCM-signalmått är verifierade inom liten disk-/minnesbudget. MFCC, embeddingar, personoberoende split och modellträning återstår; etappernas fulla acceptanskriterier är alltså inte uppfyllda. Det aktuella POC-delmålet kräver ingen fungerande app.
 
-Undersök om akustiska drag kan förutsäga bred regional anknytning i svenskt tal hos tidigare ohörda personer. Om underlaget bara har postnummeretiketter ska resultaten beskrivas som regional klassificering, inte verifierad dialektidentifiering.
+**Aktuellt källbeslut 2026-11-03:** NST Swedish ASR väljs bort helt, inklusive grovträning, finjustering och utvärdering. Inga fler NST-importer eller metadatautredningar planeras. Transportprovets kod och mätningar behålls som historik.
 
-Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal från en person. Datapiloten får använda kortare originalklipp; klipplängder ska redovisas och korta klipp får inte förlängas artificiellt för att motsvara produktmålet. Närliggande dialekter, blanddialekter och kartvisning är senare forskningsfrågor.
+Undersök om akustiska drag kan förutsäga mer detaljerad geografisk anknytning i svenskt tal hos tidigare ohörda personer. Källvalet ska kräva dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område; en etikett som ”Norrland” räcker inte. Om underlaget bara har postnummeretiketter ska resultaten beskrivas som regional klassificering, inte verifierad dialektidentifiering.
+
+Den första produktidén är ett lokalt verktyg för cirka 10–30 sekunder tal från en person. Datapiloten får använda kortare originalklipp; klipplängder ska redovisas och korta klipp får inte förlängas artificiellt för att motsvara produktmålet. Metadatan ska redan från början stödja mer detaljerad ortsanknytning. Hur väl närliggande dialekter kan särskiljas, blanddialekter och kartvisning behöver utvärderas i senare steg.
 
 ## Lagringskrav: strömmande data från Koofr via rclone
 
@@ -31,15 +33,15 @@ Tekniska referenser: [rclones Koofr-stöd](https://rclone.org/koofr/) och [Koofr
 
 ## Etapp 1: granska underlaget före modellval
 
-**Nästa konkreta ML-uppgift efter transport-POC:** utred NST:s motstridiga talar-/regionuppgifter som upptäcktes vid metadatagranskningen. Välj därefter ett bredare men begränsat NST- och/eller Klang-urval för regional kvalitetsgranskning enligt [datakällorna](DATA_SOURCES.md). De tre verifierade transportklippen är inte ett träningsurval.
+**Nästa konkreta uppgift efter transport-POC:** granska SweDia 2000 och Isof för faktisk ortsanknytning, åtkomst och villkor för projektets användning. Välj därefter en begränsad pilot från en godkänd källa med tillräckligt detaljerad geografi enligt [datakällorna](DATA_SOURCES.md). Klang kräver kontroll av vad postnummeruppgiften avser; RixVox kräver källbelagd talarbakgrund. Ingen ersättningskälla är ännu vald.
 
 - Läs licens och attribution, välj exakt datasetrevision och dokumentera hämtningen.
 - Inventera klipp, talar-ID:n, saknade regioner, klipplängder och antal talare per möjlig klass. Ljudhämtning ska vara ett uttryckligt körsteg med begränsat urval först.
 - Lyssna på ett litet regionalt spritt urval: en talare, begripligt svenskt tal, musik, brus och eventuell förställning. Registrera urval och bedömningsgrund lokalt.
-- Utred en dokumenterad och licensierad geografisk mappning. Postnummerprefix får inte direkt likställas med lingvistiska dialektgränser. Lämna tvetydiga prefix omappade.
+- Utred en dokumenterad och licensierad geografisk mappning. Spara originaluppgift, källreferens, geografisk upplösning och matchningsstatus. Postnummer, valkrets och inspelningsplats styrker inte automatiskt uppväxtort. Lämna tvetydiga uppgifter omappade; en representativ koordinat får inte göra en grov region till en skenbart exakt ort.
 - Granska dubbletter och återkommande personer över talar-ID:n. Spara osäkra fall för manuell kontroll; röstlikhet är inte ett säkert identitetsbevis.
 
-**Leverans:** datarapport med bortfall, kandidatklasser, stöd per klass och bedömning av läckagerisk. Föreslå initialt 3–6 breda regioner om datan stödjer det. Ett preliminärt riktmärke är minst 30 oberoende talargrupper per klass, med minst 5 i vardera validering och test. Det räcker för en pilot, inte ett precist produktpåstående. Om underlaget är för tunt: minska antalet klasser med saklig geografisk motivering, komplettera data eller redovisa att försöket är utforskande.
+**Leverans:** datarapport med bortfall, kandidatklasser, stöd per klass och bedömning av läckagerisk. Föreslå geografiska klasser utifrån verifierade orter eller tydligt avgränsade lokala områden. Ett förenklat pilotförsök med färre klasser får inte ersätta kravet på detaljerad källmetadata. Ett preliminärt riktmärke är minst 30 oberoende talargrupper per klass, med minst 5 i vardera validering och test. Det räcker för en pilot, inte ett precist produktpåstående. Om underlaget är för tunt: minska antalet klasser med saklig geografisk motivering, komplettera data eller redovisa att försöket är utforskande.
 
 **Klart när:** källan får användas, etikettens innebörd är tydlig och det finns en försvarbar uppdelning. Om bara ID-oberoende kan visas måste den begränsningen följa alla resultat.
 
