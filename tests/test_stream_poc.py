@@ -15,6 +15,10 @@ spec.loader.exec_module(poc)
 
 class StreamingTests(unittest.TestCase):
     def setUp(self):
+        # Testa överföringar oberoende av värddatorns tillfälliga fria utrymme.
+        usage = patch.object(poc.shutil, "disk_usage")
+        usage.start().return_value.free = 10 * 1024**3
+        self.addCleanup(usage.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)

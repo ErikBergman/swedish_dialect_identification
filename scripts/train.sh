@@ -11,8 +11,8 @@ python3 - <<'PY'
 import shutil, sys
 if sys.version_info[:2] != (3, 14):
     raise SystemExit('Startkommandot är verifierat med Python 3.14. Välj den versionen på PATH.')
-if shutil.disk_usage('.').free < 8 * 1024**3 + 512 * 1024**2:
-    raise SystemExit('Behöver minst 8,5 GiB ledigt för diskreserv och träningsmiljö.')
+if shutil.disk_usage('.').free < 6 * 1024**3:
+    raise SystemExit('Behöver minst 6 GiB ledigt för diskreserv.')
 if not shutil.which('rclone'):
     raise SystemExit('rclone saknas på PATH.')
 PY
@@ -29,6 +29,11 @@ for line in Path('requirements-training.lock').read_text().splitlines():
             raise SystemExit(1)
 PY
 then
+    .venv/bin/python - <<'PY'
+import shutil
+if shutil.disk_usage('.').free < 6 * 1024**3 + 512 * 1024**2:
+    raise SystemExit('Behöver minst 6,5 GiB ledigt när träningspaket måste installeras.')
+PY
     .venv/bin/python -m pip install --only-binary=:all: --require-hashes --no-cache-dir -r requirements-training.lock
 fi
 exec .venv/bin/python scripts/train.py "$@"

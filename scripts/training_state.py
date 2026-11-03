@@ -9,7 +9,7 @@ from pathlib import Path
 import pickle
 import shutil
 
-RESERVE_BYTES = 8 * 1024**3
+RESERVE_BYTES = 6 * 1024**3
 MAX_STATE_BYTES = 16 * 1024**2
 MAGIC = b"DIALECT-CHECKPOINT-1\n"
 
@@ -25,7 +25,7 @@ def fingerprint(value):
 
 def check_space(path):
     if shutil.disk_usage(path).free < RESERVE_BYTES:
-        raise RuntimeError("Mindre än 8 GiB ledigt. Frigör utrymme och kör samma kommando igen.")
+        raise RuntimeError("Mindre än 6 GiB ledigt. Frigör utrymme och kör samma kommando igen.")
 
 
 def atomic_write(path, content):
