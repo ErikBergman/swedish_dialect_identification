@@ -35,7 +35,7 @@ Tekniska referenser: [rclones Koofr-stöd](https://rclone.org/koofr/) och [Koofr
 
 ## Etapp 1: granska underlaget före modellval
 
-**Aktuellt tekniskt delsteg:** SweDias publika fyraorts-pilot är vald och alla 16 filer/features är förberedda. Två riktiga träningsbatcher har verifierat sparande och återupptagning. Startkommandot i [pilotplanen](TRAINING_PILOT.md) fortsätter resten av körningen. Inför större experiment behöver SweDia och Isof granskas vidare för individuell ortsanknytning, fler oberoende personer och användningsvillkor. Klang kräver kontroll av vad postnummeruppgiften avser; RixVox kräver källbelagd talarbakgrund.
+**Avslutad teknisk pilot:** SweDias publika urval med fyra orter är färdigtränat efter 30 epoker och 180 batcher. [Resultatet](RESULTS_SWEDIA_PILOT.md) är två rätt av fyra testgrupper, mot en majoritetsreferens på en av fyra. Träning och återupptagning är verifierade, men underlaget är för litet för ett stabilt kvalitetsbesked. Inför större experiment behöver SweDia och Isof granskas vidare för individuell ortsanknytning, fler oberoende personer och användningsvillkor. Klang kräver kontroll av vad postnummeruppgiften avser; RixVox kräver källbelagd talarbakgrund.
 
 **Delsteg klart 2026-11-03:** [tekniskt åtkomsttest](SOURCE_ACCESS_TEST.md) lyckades för ett publikt SweDia-ljudprov och ljud/metadata via Dialektkartan och Folke. Hela SweDias forskningskorpus är inte åtkomstverifierad. Isofs prov visade redan ortskoordinater, men de gällde insamlingsplats; nästa steg är att belägga talaranknytning och tillåten användning för ett konkret urval.
 

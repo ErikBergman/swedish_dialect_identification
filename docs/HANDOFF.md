@@ -3,9 +3,9 @@
 Senast uppdaterad: 2026-11-03, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
-## Aktuellt delmål: ett startkommando för återupptagbar träning
+## Uppnått delmål: återupptagbar träning och första resultat
 
-Erik har beställt ett terminalkommando som startar träning och inte förlorar mer än små delsteg om terminalen avbryts. Koppling till koordinater ska vänta. Startkommandot är implementerat:
+Erik har kört startkommandot till slut. Den verkliga SweDia-modellen är färdigtränad med 30 epoker och 180 sparade batcher; rapport och checkpoint har verifierats. Test: två rätt av fyra källtalargrupper (50 procent), macro-F1 0,33 och majoritetsreferens 25 procent. Validering: två av fyra, macro-F1 0,50. Se [resultat och tolkning](RESULTS_SWEDIA_PILOT.md). Underlaget är för litet för ett stabilt kvalitetsbesked. Koordinatkopplingen ska fortfarande vänta. Befintligt kommando:
 
 ```bash
 bash /Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification/scripts/train.sh
@@ -19,7 +19,7 @@ Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1 och scikit-learn 1.9.1 är installerade
 
 **Godkännande och verklig kontrollkörning klara:** Erik svarade uttryckligen ”Ja, godkänn lagring och lokal träning” för just de 16 SweDia-talproven och `dialects_app_storage:swedish_dialect_identification/training/swedia-public-v1/`. Automatisk granskning godkände därefter förberedelserna. Alla 16 källfiler, totalt 27 989 668 byte, är verifierade på Koofr och 16 lokala featurefiler är klara. Ingen lokal ljudcache finns. Förberedelsekörningens RSS-övre gräns var 252 985 344 byte (cirka 241 MiB).
 
-Två riktiga träningsbatcher har körts i separata processer med `--max-new-batches 1`; den andra återupptog efter den första utan ny ljudhämtning. Ordinarie `runs/swedia-four-towns-v1/checkpoint.bin` innehåller nu steg 2, och startkommandot ovan fortsätter resten av de 30 epokerna. Ingen slutrapport eller full testutvärdering på riktigt tal är ännu körd. `--status` visar aktuell checkpoint. Ge inte ett nytt syntetiskt eller större experiment samma körkatalog.
+Två riktiga träningsbatcher har körts i separata processer med `--max-new-batches 1`; den andra återupptog efter den första utan ny ljudhämtning. Erik fortsatte därefter till steg 180 och alla 30 epoker. Ordinarie `runs/swedia-four-towns-v1/checkpoint.bin` och `report.json` matchar varandra och aktuell programversion. Featurefönster per split: 47/22/23, källtalargrupper 8/4/4. `--status` visar att körningen är klar. En omkörning med samma kod/data tränar inga nya batcher. Ge inte ett nytt syntetiskt eller större experiment samma körkatalog.
 
 En separat full syntetisk körning finns under `runs/training-smoke-synthetic/`: batch 1 och 2 sparades i separata processer, sedan återupptogs till 30 epoker och slutrapport. Detta är inte ett dialektresultat. Den körningen föregick den senare diskreservjusteringen och ska inte återupptas med ändrad kod; behov av ny syntetisk kontroll hanteras i en ny separat testkatalog.
 
@@ -72,8 +72,8 @@ Urvalet av tre klipp är endast ett transportprov och ligger utanför träning/v
 Isofs två testposter innehöll ortskoordinater men relationen var `place_collected`, inte verifierad uppväxtort. Folkes testpost angav CC BY 2.5 SE, medan Dialektkartans licensfält var tomt. Licensfyndet gäller bara den posten. Privata råloggar och metadata, totalt cirka 3 MB, ligger i ignorerade `runs/access-probe/`. Starta inte om hela åtkomstundersökningen; nästa steg är att belägga användningsvillkor och talaranknytning för ett litet konkret urval.
 
 1. Läs `AGENTS.md` och denna överlämning, kontrollera Git-status och aktuella resurser. Bevara användarändringar och använd befintlig Git-identitet. Små commits, ingen push utan instruktion.
-2. Godkännande, förberedelser och två sparade träningsbatcher är redan verifierade. Kör det vanliga startkommandot ovan för att fortsätta från checkpoint steg 2; gör inte om importen och be inte om samma godkännande igen. Inga koordinater ska kopplas på.
-3. Lämna det vanliga startkommandot till Erik för att starta/fortsätta den fulla lilla körningen. Färdiga features återanvänds och träning efter förberedelser kräver inget nätverk. Inget nytt NST-arbete ska startas.
-4. Före större experiment: granska fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
+2. Träningen är klar; gör inte om importen eller träningen och be inte om samma godkännande igen. Läs [resultatrapporten](RESULTS_SWEDIA_PILOT.md). Inga koordinater ska kopplas på.
+3. Före nästa modellförsök: granska fler oberoende talare, individuell ortsanknytning, intervjuarinpass och källvillkor. Sluttestet har nu granskats; ett nytt förbestämt utvärderingsupplägg behövs för fortsatt modellval. Produkt- och modellpublicering är inte klarlagda. Skicka inga externa förfrågningar utan instruktion.
+4. Nytt dataurval eller ny modellkonfiguration ska använda en separat körkatalog. Färdiga features kan återanvändas bara med kontrollerad käll-/konfigurationsbindning. Inget nytt NST-arbete ska startas.
 
 SR-material får fortfarande inte hämtas eller bearbetas: Erik väntar på tillstånd. Kodlicens är inte vald. Inget ljud, identifierande manifest, embeddings, modellvikter eller hemligheter ska in i Git eller publiceras utan kontroll av villkoren.

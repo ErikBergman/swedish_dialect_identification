@@ -63,4 +63,4 @@ Varje körning ska lokalt spara:
 - Beroendeversioner, modell/checkpointrevision, konfiguration och använda beräkningsresurser.
 - Mått, antal per klass, förväxlingsmatris, körtid och felanalys.
 
-Små aggregerade rapporter kan versionshanteras under `docs/`. Ljud, individuella prediktioner, checkpoints och stora körloggar hålls lokalt under ignorerade kataloger. Inga experimentresultat finns ännu.
+Små aggregerade rapporter kan versionshanteras under `docs/`. Ljud, individuella prediktioner, checkpoints och stora körloggar hålls lokalt under ignorerade kataloger. Den första lilla SweDia-piloten är slutförd; se [aggregerade resultat och begränsningar](RESULTS_SWEDIA_PILOT.md). Sluttestet är nu granskat och får inte användas för fortsatt modellval och sedan beskrivas som oberoende.

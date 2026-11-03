@@ -46,3 +46,10 @@
 - Vid återstart hade ledigt utrymme minskat till cirka 7,2 GiB och den ursprungliga 8,5 GiB-startgränsen stoppade körningen före hämtning. Träningsmiljön var redan installerad och ingen lokal ljudcache behövs. Reserven för denna lilla pilot justerades därför till 6 GiB, med extra 512 MiB endast vid paketinstallation.
 - 28 tester passerade efter justeringen. Förberedelserna verifierade alla 16 Koofr-objekt och 16 lokala featurefiler; källjud 27 989 668 byte, uppmätt RSS-övre gräns cirka 241 MiB.
 - En första riktig batch sparades och en ny process återupptog till batch två. Ordinarie startkommando lämnas till Erik för resten av träningen. Sluttestresultat har inte granskats och koordinatkopplingen väntar.
+
+## 2026-11-03: Första SweDia-träningen slutförd
+
+- Erik körde startkommandot till slut: 30 epoker, 180 sparade batcher. Modell/checkpoint och slutrapport matchar; ingen ny träning behövdes för resultatgranskningen.
+- Test: två rätt av fyra källtalargrupper (50 procent), macro-F1 0,33; majoritetsreferens 25 procent. Validering: två av fyra, macro-F1 0,50. Det lilla underlaget medger inget stabilt kvalitetsbesked.
+- Det tekniska träningsdelmålet är uppnått. Nästa modellförsök behöver fler oberoende personer och granskning av talaranknytning, intervjuarinpass och miljöeffekter, med ett nytt förbestämt utvärderingsupplägg eftersom sluttestet nu är granskat. Koordinatkopplingen väntar.
+- Endast aggregerade resultat dokumenteras i [resultatrapporten](RESULTS_SWEDIA_PILOT.md); rådata, talar-ID:n och modellvikter förblir privata.

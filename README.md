@@ -32,6 +32,7 @@ Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort.
 - [Körbart Koofr/rclone-POC](docs/STREAMING_POC.md)
 - [Åtkomsttest: SweDia och Isof](docs/SOURCE_ACCESS_TEST.md)
 - [Startkommando och återupptagbar träning](docs/TRAINING_PILOT.md)
+- [Resultat från första SweDia-piloten](docs/RESULTS_SWEDIA_PILOT.md)
 - [Datakällor och tillstånd](docs/DATA_SOURCES.md)
 - [Bred källinventering](docs/SOURCE_SURVEY.md)
 - [Alla källor: klipp och träningsminuter](docs/SOURCE_VOLUMES.md)
@@ -44,6 +45,8 @@ Detta är en privat teknisk forskningspilot med bara fyra källpersoner per ort.
 
 Skripten finns under `scripts/` och testerna under `tests/`. Transport-POC:et använder standardbiblioteket och rclone. Träningen använder en separat `.venv` med hash-låsta paket i `requirements-training.lock`; Python 3.14.4 på macOS arm64 är verifierat. Lokala metadata/manifest ligger i ignorerade `data/` och resultat i `runs/`. Senare produktionskod kan flyttas till `src/swedish_dialect_identification/`.
 
-## Nästa steg
+## Resultat och nästa steg
 
-Nästa delmål är att starta och återuppta den lilla SweDia-träningspiloten med kommandot ovan. Före större modellförsök behöver talaranknytning, intervjuarinpass och fler oberoende personer granskas. Isof är fortsatt ett kompletterande spår. Kopplingen till koordinater väntar. SR-spåret väntar på svar från SR.
+Första SweDia-träningen är klar: 30 epoker och 180 sparade batcher. Testresultatet är två rätt av fyra källtalargrupper (50 procent, majoritetsreferens 25 procent), vilket är för litet underlag för ett säkert kvalitetsbesked. Se [resultat och begränsningar](docs/RESULTS_SWEDIA_PILOT.md).
+
+Före nästa modellförsök behöver talaranknytning, intervjuarinpass och fler oberoende personer granskas. Det granskade sluttestet ska inte användas för ytterligare modellval och sedan beskrivas som oberoende. Isof är fortsatt ett kompletterande spår. Kopplingen till koordinater väntar. SR-spåret väntar på svar från SR.
