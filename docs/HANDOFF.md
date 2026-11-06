@@ -1,7 +1,11 @@
 # Överlämning till nästa Codexchatt
 
-Senast uppdaterad: 2026-11-03, Europe/Stockholm.
+Senast uppdaterad: 2026-11-06, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
+
+## Lokalt gränssnitt för systemljud
+
+`bash scripts/listen.sh` bygger och öppnar [Dialektlyssnaren](LIVE_DIALECT.md) på macOS. Appen startar vilande. Efter **Start** läser den uppspelningsljud via en Core Audio-tapp och visar poäng för Bara, Burträsk, Fole och Orsa per tiosekundersfönster. Modellprocessen återanvänder den lokala, slutförda 300-epokskörningen och skickar inget till nätet. `bash scripts/listen.sh --self-test` provar kopplingen mellan appen och modellen med syntetiskt ljud utan systemljudbehörighet.
 
 ## Återkommande test kring pilotorterna
 

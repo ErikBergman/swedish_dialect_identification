@@ -8,13 +8,21 @@ Ett första maskininlärningsprojekt för att undersöka regionala drag i svensk
 - Geografiska etiketter med tillräcklig detalj för ortsanknytning; klassindelning fastställs efter datagranskning. Enbart stora regioner som ”Norrland” räcker inte.
 - En enkel referensmodell före tyngre modeller.
 - Utvärdering på tidigare ohörda talare; geografiska metadata behandlas som osäkra etiketter.
-- Ett lokalt demo först när modellen har utvärderats.
+- Ett lokalt demo för den utvärderade fyrortsmodellen.
 
 **Beslut 2026-11-03:** NST Swedish ASR väljs bort helt som datakälla, även för grovträning. Nästa källval ska prioritera detaljerad geografisk metadata.
 
-Ett tidigare Koofr/rclone-POC fungerar: tre NST-klipp (432 kB, 13,5 sekunder) har importerats till Koofr och lästs därifrån till RAM med verifierade kontrollsummor och signalmått. Avbrott och omstart är provade. Ingen färdig dialektmodell finns.
+Ett tidigare Koofr/rclone-POC fungerar: tre NST-klipp (432 kB, 13,5 sekunder) har importerats till Koofr och lästs därifrån till RAM med verifierade kontrollsummor och signalmått. Avbrott och omstart är provade.
 
 Ingen lokal ljudcache eller full datasetsynkronisering används. Piloten behöver cirka 19 MiB lokalt för metadata och manifest och uppmättes till under 100 MiB sammanlagd RSS för Python/rclone. Se [körkommandon, gränser och mätningar](docs/STREAMING_POC.md) samt [överlämningen](docs/HANDOFF.md).
+
+## Lyssna på systemljud i macOS
+
+```bash
+bash /Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification/scripts/listen.sh
+```
+
+Öppna Dialektlyssnaren, tryck på **Start** och spela svenskt tal. Demon visar modellens gissning bland Bara, Burträsk, Fole och Orsa. Se [behörighet, självtest och begränsningar](docs/LIVE_DIALECT.md).
 
 ## Starta träningspiloten
 
