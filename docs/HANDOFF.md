@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-07, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## RixVox valt för metadatapilot
+
+`.venv/bin/python -u scripts/audit_rixvox.py` söker efter belägg för uppväxtort och räknar tillgängliga timmar i andra anföranden. Utdata är granskningskandidater. Ett träningsurval behöver källbelagda koordinatetiketter per talare. [Kommando och metod](RIXVOX.md)
+
 ## Strömmad Klang-träning
 
 `.venv/bin/python -u scripts/train_klang.py` startar en separat koordinatmodell på `sv-raw`. Den läser tre versionslåsta Parquet-filer i HTTP-intervall från Hugging Face, använder matchade prefix som koordinatetiketter och återupptar från sparade features och batcher. [Startkommando och utvärdering](KLANG_EXPANSION.md#strömmad-koordinatträning)
