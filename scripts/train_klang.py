@@ -21,7 +21,7 @@ from sklearn.preprocessing import StandardScaler
 import build_geography as geography
 from klang_stream import BLOCK_BYTES, REVISION, ROWS, SHARDS, RemoteParquet, decode_flac
 import train
-from training_progress import TrainingProgress
+from training_progress import TrainingProgress, training_source_digest
 from training_state import (CorruptCheckpoint, check_space, fingerprint, load_checkpoint, read_json,
                             read_snapshot, run_lock, save_checkpoint, write_json)
 
@@ -54,11 +54,14 @@ def parquet(stream):
 
 def source_index():
     groups = []
-    for shard in range(len(SHARDS)):
-        with RemoteParquet(shard) as stream, parquet(stream) as source:
-            for number in range(source.num_row_groups):
-                table = source.read_row_group(number, columns=["id", "speaker", "region"], use_threads=False)
-                groups.append({"shard": shard, "group": number, "rows": table.to_pylist()})
+    with TrainingProgress(len(SHARDS), description="Klang-metadata") as progress:
+        for shard in range(len(SHARDS)):
+            started = monotonic()
+            with RemoteParquet(shard) as stream, parquet(stream) as source:
+                for number in range(source.num_row_groups):
+                    table = source.read_row_group(number, columns=["id", "speaker", "region"], use_threads=False)
+                    groups.append({"shard": shard, "group": number, "rows": table.to_pylist()})
+            progress.advance(batch_seconds=monotonic() - started)
     rows = [r for group in groups for r in group["rows"]]
     if len(rows) != ROWS or len({r["id"] for r in rows}) != ROWS or any(not r["id"] or not r["speaker"] for r in rows):
         raise ValueError("Klang-indexet har fel antal klipp eller saknade talar-ID:n.")
@@ -99,31 +102,31 @@ def read_features(group, eligible, ffmpeg):
 
 
 def prepare_features(directory, groups, binding, ffmpeg):
-    samples = []
-    total = sum(len(rows) for _, rows in groups)
-    for group, eligible in groups:
-        cached, pending, paths = {}, {}, {}
-        for offset, row in eligible.items():
-            path = directory / "features" / (fingerprint(row["id"]) + ".bin")
-            paths[offset] = path
-            try:
-                sample = read_snapshot(path)
-            except (CorruptCheckpoint, FileNotFoundError):
-                pending[offset] = row
-            else:
-                if sample["binding"] != binding or sample["row"] != row:
-                    raise ValueError("Cachade Klang-features avviker från körplanen.")
-                cached[offset] = sample
-        if pending:
-            for offset, sample in read_features(group, pending, ffmpeg):
-                sample["binding"] = binding
-                save_checkpoint(paths[offset], sample)
-                cached[offset] = sample
-                if len(cached) % 25 == 0:
-                    print(f"Ljudfeatures sparade {len(samples) + len(cached)}/{total}", flush=True)
-        samples.extend(cached[offset] for offset in eligible)
-        print(f"Ljudfeatures klara {len(samples)}/{total}", flush=True)
-    return samples
+    rows = [row for _, eligible in groups for row in eligible.values()]
+    paths = {row["id"]: directory / "features" / (fingerprint(row["id"]) + ".bin") for row in rows}
+    cached = {}
+    for row in rows:
+        try:
+            sample = read_snapshot(paths[row["id"]])
+        except (CorruptCheckpoint, FileNotFoundError):
+            continue
+        if sample["binding"] != binding or sample["row"] != row:
+            raise ValueError("Cachade Klang-features avviker från körplanen.")
+        cached[row["id"]] = sample
+    with TrainingProgress(len(rows), description="Ljudfeatures", saved=len(cached)) as progress:
+        for group, eligible in groups:
+            pending = {offset: row for offset, row in eligible.items() if row["id"] not in cached}
+            if pending:
+                started = monotonic()
+                with closing(read_features(group, pending, ffmpeg)) as stream:
+                    for offset, sample in stream:
+                        clip_id = pending[offset]["id"]
+                        sample["binding"] = binding
+                        save_checkpoint(paths[clip_id], sample)
+                        cached[clip_id] = sample
+                        progress.advance(batch_seconds=monotonic() - started)
+                        started = monotonic()
+    return [cached[row["id"]] for row in rows]
 
 
 def split_samples(samples):
@@ -211,7 +214,7 @@ def main():
                     "batch": BATCH, "seed": SEED, "software": train.software_binding(),
                     "pyarrow": arrow_version,
                     "ffmpeg": subprocess.check_output([ffmpeg, "-version"], text=True).splitlines()[0],
-                    "scripts": {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+                    "scripts": {name: training_source_digest(Path(__file__).parent / name)
                                 for name in ("train_klang.py", "klang_stream.py")},
                     "attribution": "Klang Research Team, Klang Dialects (https://huggingface.co/datasets/KlangAI/klang-dialects), CC BY 4.0, MFCC-bearbetning",
                     "geography_attribution": geography.ATTRIBUTION, "license": LICENSE}

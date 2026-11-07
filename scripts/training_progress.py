@@ -1,4 +1,4 @@
-"""Visa sparade träningsbatchar och uppskatta tiden utifrån verkligt arbete."""
+"""Visa förlopp och uppskatta tiden utifrån verkligt arbete."""
 
 from datetime import timedelta
 import hashlib
@@ -15,6 +15,8 @@ DISPLAY_ONLY_DIGESTS = {
         "4a7606d23ddbf28562378240003e8ec3304a648f8a657ceafc88d3569fdced06",  # cross_validate.py
     "ba1da8e05052cc476f9dd5902e2cb1c49003e2fe44a1853d2f342ca377f1c435":
         "f1a33c783ca9c88fe271b28930daef0477407b1cccfea0be5417e0e8786f5166",  # train_long.py
+    "fc52c48c6c8a3a782ee76adb42c6525cdb7bf039fd82c1ba52510ed38e0a18bb":
+        "d5e5052ea4b6ec63a6824ca1b7e79b9692236a85c95e53bab1cfd4b35efc929d",  # train_klang.py
 }
 
 
@@ -28,7 +30,7 @@ def format_time(seconds):
 
 
 class TrainingProgress:
-    def __init__(self, total):
+    def __init__(self, total, *, description="Träning", saved=0):
         try:
             from rich.console import Console
             from rich.progress import BarColumn, MofNCompleteColumn, Progress, TaskProgressColumn, TextColumn
@@ -38,13 +40,14 @@ class TrainingProgress:
         self.console = Console(stderr=True)
         self.interactive = self.console.is_terminal and not self.console.is_dumb_terminal
         self.progress = Progress(
-            TextColumn("Träning"), BarColumn(bar_width=None), TaskProgressColumn(),
+            TextColumn("{task.description}"), BarColumn(bar_width=None), TaskProgressColumn(),
             MofNCompleteColumn(), TextColumn("{task.fields[timing]}"),
             console=self.console, auto_refresh=False, disable=not self.interactive,
         )
-        self.task = self.progress.add_task("Träning", total=total, timing="Mäter takt …")
+        timing = "Redan sparat" if saved == total else "Mäter takt …"
+        self.task = self.progress.add_task(description, total=total, completed=saved, timing=timing)
         self.total = total
-        self.completed = 0
+        self.completed = saved
         self.measured_batches = 0
         self.elapsed = 0.0
         self.last_render = 0.0

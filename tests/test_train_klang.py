@@ -12,6 +12,23 @@ import train_klang
 
 
 class KlangTrainingTests(unittest.TestCase):
+    def test_feature_progress_starts_at_cached_count_and_counts_new_saves(self):
+        first, second = {"id": "cached"}, {"id": "pending"}
+        group = {"shard": 0, "group": 0}
+        groups = [(group, {0: first, 1: second})]
+        cached = {"row": first, "binding": "fixture"}
+        pending = {"row": second}
+        with (patch.object(train_klang, "read_snapshot", side_effect=[cached, FileNotFoundError]),
+              patch.object(train_klang, "read_features", return_value=(row for row in [(1, pending)])) as read,
+              patch.object(train_klang, "save_checkpoint") as save,
+              patch.object(train_klang, "TrainingProgress") as display):
+            result = train_klang.prepare_features(Path("/unused"), groups, "fixture", "ffmpeg")
+        self.assertEqual(result, [cached, {"row": second, "binding": "fixture"}])
+        display.assert_called_once_with(2, description="Ljudfeatures", saved=1)
+        display.return_value.__enter__.return_value.advance.assert_called_once()
+        read.assert_called_once_with(group, {1: second}, "ffmpeg")
+        save.assert_called_once()
+
     def test_range_reader_keeps_requests_bounded(self):
         data = b"0123456789"
         calls = []
