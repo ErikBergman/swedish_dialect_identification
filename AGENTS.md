@@ -12,3 +12,4 @@
 - Håll talare och härledda klipp inom samma datasplit. Kanal eller inspelningsort är inte en verifierad dialektetikett.
 - Lägg aldrig ljud, hemligheter eller stora modellfiler i Git. Undvik identifierande talarmetadata i versionshanteringen.
 - Kör relevanta kontroller vid kodändringar. Dokumentationsändringar kräver granskning av innehåll och länkar, inte nya tester.
+- Visa träningsförlopp med Rich i alla träningskommandon. Uppskatta total och återstående träningstid från de första sekundernas verkliga batcher och räkna redan sparat arbete vid återupptagning.

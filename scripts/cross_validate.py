@@ -18,6 +18,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
 import self_test
 import train
+from training_progress import TrainingProgress, training_source_digest
 from training_state import (check_space, fingerprint, load_checkpoint, read_json,
                             read_snapshot, run_lock, save_checkpoint, write_json)
 
@@ -65,7 +66,7 @@ def make_folds(cache):
     return folds
 
 
-def run_fold(cache, directory, config, *, baseline_epoch=35, max_new_batches=None):
+def run_fold(cache, directory, config, *, baseline_epoch=35, max_new_batches=None, progress=None):
     checkpoint = directory / "checkpoint.bin"
     baseline = directory / (f"epoch-{baseline_epoch}.bin")
 
@@ -82,7 +83,8 @@ def run_fold(cache, directory, config, *, baseline_epoch=35, max_new_batches=Non
         if current["epoch"] >= baseline_epoch and not baseline.exists():
             raise ValueError("Baselinesnapshot saknas trots att träningen gått förbi den.")
     state, arrays = train.train_batches(cache, directory, config=config,
-                                        after_commit=save_baseline, max_new_batches=max_new_batches)
+                                        after_commit=save_baseline, max_new_batches=max_new_batches,
+                                        progress=progress)
     if state["epoch"] < config["epochs"]:
         return None
     before = read_snapshot(baseline)
@@ -157,7 +159,7 @@ def main():
                 raise ValueError("Den tidigare 35-epoksmodellens bindning eller position avviker.")
             config = {**reference_state["config"], "epochs": PLAN["epochs"][-1]}
             provenance = {"plan": PLAN, "config": config, "software": train.software_binding(),
-                          "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                          "runner_sha256": training_source_digest(Path(__file__)),
                           "input_sha256": originals}
             journal = output / "plan-private.json"
             if journal.exists() and read_json(journal) != provenance:
@@ -167,18 +169,18 @@ def main():
             write_json(output / "splits-private.json", {
                 str(n): [item["record"] for item in fold] for n, fold in enumerate(folds)})
             results = []
-            for number, fold in enumerate(folds):
-                print(f"Korsvalidering {number+1}/4", flush=True)
-                result = run_fold(fold, output / f"fold-{number}", config)
-                results.append(result)
-                if number == 0:
-                    # Fold 0 har exakt originalets split: prefixet ska återge den faktiska 35-epoksmodellen.
-                    prefix = read_snapshot(output / "fold-0/epoch-35.bin")
-                    for key in ("coef_", "intercept_"):
-                        np.testing.assert_array_equal(getattr(prefix["model"], key), getattr(reference_state["model"], key))
-                    np.testing.assert_array_equal(prefix["scaler"].mean_, reference_state["scaler"].mean_)
-                    if prefix["model"].t_ != reference_state["model"].t_:
-                        raise ValueError("Optimerartillståndet matchar inte referensen.")
+            with TrainingProgress(sum(train.batch_count(fold, config) for fold in folds)) as progress:
+                for number, fold in enumerate(folds):
+                    result = run_fold(fold, output / f"fold-{number}", config, progress=progress)
+                    results.append(result)
+                    if number == 0:
+                        # Fold 0 har exakt originalets split: prefixet ska återge den faktiska 35-epoksmodellen.
+                        prefix = read_snapshot(output / "fold-0/epoch-35.bin")
+                        for key in ("coef_", "intercept_"):
+                            np.testing.assert_array_equal(getattr(prefix["model"], key), getattr(reference_state["model"], key))
+                        np.testing.assert_array_equal(prefix["scaler"].mean_, reference_state["scaler"].mean_)
+                        if prefix["model"].t_ != reference_state["model"].t_:
+                            raise ValueError("Optimerartillståndet matchar inte referensen.")
             pooled = aggregate(results, reference_state["model"].classes_.tolist())
             if pooled["35"]["test_groups"] != len(cache):
                 raise ValueError("Alla källtalargrupper ska ha testats exakt en gång.")

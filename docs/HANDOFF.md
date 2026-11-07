@@ -1,7 +1,11 @@
 # Överlämning till nästa Codexchatt
 
-Senast uppdaterad: 2026-11-06, Europe/Stockholm.
+Senast uppdaterad: 2026-11-07, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
+
+## Träningsindikator
+
+Alla träningskommandon använder en gemensam Rich-stapel. Den extrapolerar tränings- och checkpointtid efter cirka tre sekunder med nya batcher. Fyrdelade körningar visar en sammanlagd uppskattning. Vid återupptagning mäts takten på nytt. Befintliga checkpoints och features kan fortfarande läsas. [Träning och tidsuppskattning](LONG_TRAINING.md)
 
 ## Lokalt gränssnitt för systemljud
 

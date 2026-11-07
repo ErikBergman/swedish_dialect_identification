@@ -3,7 +3,6 @@
 
 import argparse
 from datetime import datetime
-import hashlib
 from pathlib import Path
 import signal
 import subprocess
@@ -14,6 +13,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 import cross_validate as cv
 import self_test
 import train
+from training_progress import TrainingProgress, training_source_digest
 from training_state import check_space, read_json, run_lock, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +57,7 @@ def main():
             plan = {"epochs": [35, args.epochs], "fold_assignment": cv.PLAN,
                     "training": config, "software": train.software_binding(),
                     "source_features": [r["binding"] for r in cache],
-                    "script_sha256": {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+                    "script_sha256": {name: training_source_digest(Path(__file__).parent / name)
                                       for name in ("train_long.py", "cross_validate.py", "self_test.py")},
                     "policy": "fixed_epochs_exploratory_cv_no_model_selection"}
             path = output / "plan-private.json"
@@ -68,9 +68,9 @@ def main():
                 return
             write_json(path, plan)
             results = []
-            for number, fold in enumerate(folds):
-                print(f"Fold {number+1}/4, mål {args.epochs} epoker", flush=True)
-                results.append(cv.run_fold(fold, output / f"fold-{number}", config))
+            with TrainingProgress(sum(train.batch_count(fold, config) for fold in folds)) as progress:
+                for number, fold in enumerate(folds):
+                    results.append(cv.run_fold(fold, output / f"fold-{number}", config, progress=progress))
             classes = sorted({r["record"]["label"] for r in cache})
             report = {"status": "complete", "plan": plan, "results": summarize(results, args.epochs, classes),
                       "new_people_added": 0, "audio_downloaded_bytes": 0,

@@ -2,6 +2,7 @@
 """Återupptagbar privat forskningspilot: fyra orter, MFCC och SGD."""
 
 import argparse
+from contextlib import nullcontext
 from datetime import datetime
 import hashlib
 import io
@@ -12,6 +13,7 @@ import resource
 import signal
 import subprocess
 import sys
+from time import monotonic
 
 import numpy as np
 import scipy
@@ -26,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 from prepare_swedia import discover, ensure_object, run_rclone
 from stream_poc import stream_object
+from training_progress import TrainingProgress, training_source_digest
 from training_state import (CorruptCheckpoint, check_space, fingerprint,
                             load_checkpoint, read_snapshot, run_lock,
                             save_checkpoint, write_json)
@@ -51,7 +54,7 @@ def software_binding():
     names = ("train.py", "training_state.py", "prepare_swedia.py", "stream_poc.py")
     return {"python": sys.version, "numpy": np.__version__, "scipy": scipy.__version__,
             "sklearn": sklearn.__version__, "source_sha256": fingerprint({
-                name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+                name: training_source_digest(Path(__file__).parent / name)
                 for name in names})}
 
 
@@ -163,7 +166,12 @@ def training_arrays(cache):
     return result
 
 
-def train_batches(cache, directory, *, config=None, after_commit=None, max_new_batches=None):
+def batch_count(cache, config):
+    windows = sum(len(item["features"]) for item in cache if item["record"]["split"] == "train")
+    return config["epochs"] * math.ceil(windows / config["batch_size"])
+
+
+def train_batches(cache, directory, *, config=None, after_commit=None, max_new_batches=None, progress=None):
     config = dict(TRAIN_CONFIG if config is None else config)
     directory = Path(directory)
     path = directory / "checkpoint.bin"
@@ -186,27 +194,31 @@ def train_batches(cache, directory, *, config=None, after_commit=None, max_new_b
         save_checkpoint(path, state)
     scaled = state["scaler"].transform(train_x)
     new_batches = 0
-    while state["epoch"] < config["epochs"]:
-        epoch = state["epoch"]
-        order = np.random.default_rng(config["seed"] + epoch).permutation(len(train_x))
-        while state["offset"] < len(order):
-            start = state["offset"]
-            batch = order[start:start + config["batch_size"]]
-            state["model"].partial_fit(scaled[batch], train_y[batch], classes=classes)
-            state["offset"] += len(batch)
-            state["step"] += 1
-            if state["offset"] == len(order):
-                state["epoch"], state["offset"] = epoch + 1, 0
-            # Modell, optimerarens räknare och nästa position sparas tillsammans.
-            save_checkpoint(path, state)
-            new_batches += 1
-            print(f"Epoch {epoch+1}/{config['epochs']}, sparad batch {state['step']}", flush=True)
-            if after_commit:
-                after_commit(state)
-            if max_new_batches is not None and new_batches >= max_new_batches:
-                return state, arrays
-            if state["epoch"] != epoch:
-                break
+    indicator = TrainingProgress(batch_count(cache, config)) if progress is None else nullcontext(progress)
+    with indicator as display:
+        display.advance(saved=state["step"])
+        while state["epoch"] < config["epochs"]:
+            epoch = state["epoch"]
+            order = np.random.default_rng(config["seed"] + epoch).permutation(len(train_x))
+            while state["offset"] < len(order):
+                started = monotonic()
+                start = state["offset"]
+                batch = order[start:start + config["batch_size"]]
+                state["model"].partial_fit(scaled[batch], train_y[batch], classes=classes)
+                state["offset"] += len(batch)
+                state["step"] += 1
+                if state["offset"] == len(order):
+                    state["epoch"], state["offset"] = epoch + 1, 0
+                # Modell, optimerarens räknare och nästa position sparas tillsammans.
+                save_checkpoint(path, state)
+                new_batches += 1
+                if after_commit:
+                    after_commit(state)
+                display.advance(batch_seconds=monotonic() - started)
+                if max_new_batches is not None and new_batches >= max_new_batches:
+                    return state, arrays
+                if state["epoch"] != epoch:
+                    break
     return state, arrays
 
 
