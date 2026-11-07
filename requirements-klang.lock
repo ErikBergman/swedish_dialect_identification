@@ -1,0 +1,2 @@
+# Extra binärhjul för Klang-strömning på Python 3.14, macOS arm64.
+pyarrow==26.0.1 --hash=sha256:15435b595c14583f6ac8495c3ef89ac3fed6bc94f168467bfd3b6ba53ad3a643

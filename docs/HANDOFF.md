@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-07, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Strömmad Klang-träning
+
+`.venv/bin/python -u scripts/train_klang.py` startar en separat koordinatmodell på `sv-raw`. Den läser tre versionslåsta Parquet-filer i HTTP-intervall från Hugging Face, använder matchade prefix som koordinatetiketter och återupptar från sparade features och batcher. [Startkommando och utvärdering](KLANG_EXPANSION.md#strömmad-koordinatträning)
+
 ## Separat koordinatdataset
 
 Erik har nu startat koordinatspåret. `data/geography-v1/locations.csv` kopplar ortnamn, femsiffriga postnummer och tresiffriga prefix till de två målvariablerna `latitude` och `longitude`. Bygg och slå upp med `scripts/build_geography.py`. Prefixpunkter har eget typfält och källstöd. Namnkollisioner kräver kontroll av kommunkod. [Dataset, uppslag och källor](GEOGRAPHY.md)
