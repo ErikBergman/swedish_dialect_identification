@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-07, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Separat koordinatdataset
+
+Erik har nu startat koordinatspåret. `data/geography-v1/locations.csv` kopplar ortnamn, femsiffriga postnummer och tresiffriga prefix till de två målvariablerna `latitude` och `longitude`. Bygg och slå upp med `scripts/build_geography.py`. Prefixpunkter har eget typfält och källstöd. Namnkollisioner kräver kontroll av kommunkod. [Dataset, uppslag och källor](GEOGRAPHY.md)
+
 ## Klang valt för nästa datapilot
 
 Erik vill försöka använda hela Klang. `sv-raw` har 1 883 klipp-ID:n, varav 1 804 också finns i `sv-clean`. De fyra exakta referensprefixen har 1 talar-ID kring 233, 4 kring 621 och 0 vardera kring 794 och 937. En kopia av de fyra befintliga SGD-modellerna kan tränas vidare med tillförlitligt etiketterade batcher. Att använda hela Klang kräver en träningsuppgift som kan ta emot klipp utan fyrortsetikett. [Revision, täckning och modellalternativ](KLANG_EXPANSION.md)

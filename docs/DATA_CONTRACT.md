@@ -39,6 +39,8 @@ Planerat internt manifest: UTF-8 JSONL, en rad per ljudklipp eller segment. Impl
 
 Beslut 2026-11-03: NST är bortvalt helt. Träningskällor ska ha dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område knutet till talaren. Spara uppgiftens innebörd, geografiska upplösning och källa. Ett platsnamn eller en koordinat för inspelningsplats, postnummerområde eller valkrets styrker inte i sig uppväxtort. Om en representativ områdespunkt används ska den märkas som sådan; den får inte öka etikettens påstådda precision.
 
+Det [separata koordinatdatasetet](GEOGRAPHY.md) ger `latitude` och `longitude` i WGS84 per ort, postnummer eller postnummerprefix. Vid en framtida koppling till ljudmanifestet ska nyckeltyp, källrevision och matchningsstatus följa med koordinatparet. Saknade eller tvetydiga matchningar lämnas utan koordinatetiketter. Prefixpunkter behåller sin grövre upplösning och källans stödantal.
+
 ## Separat transportformat i historiskt POC
 
 `scripts/stream_poc.py` använder tills vidare ett enklare privat JSON-manifest, inte det fullständiga JSONL-kontraktet ovan. Varje objekt har `id`, `remote`, `bytes`, `sha256` och `local_control`. NST-importen lägger till källans arkivmedlem, revisions-/licensreferenser och valda metadata. Samtliga transportprov är `excluded`; NST är bortvalt även från framtida modellförsök. Detta format får inte användas som ett färdigt träningsmanifest. Fältens namn ska mappas explicit vid en senare pipelineutbyggnad.
