@@ -19,6 +19,7 @@ from training_state import fingerprint, read_json, run_lock, write_json
 
 
 REVISION = "1f5f37f5ec8740eae318eeae7bf190074454d0d1"
+LEGACY_SOURCE_DIGEST = "7bef0572026c2c0982a2d6f011284a1b0034ffda1812e4a3cdb5da755caa02db"
 HUB = "https://huggingface.co"
 REPOSITORY = "KBLab/rixvox-v2"
 TREE = f"{HUB}/api/datasets/{REPOSITORY}/tree/{REVISION}/data?limit=1000"
@@ -99,8 +100,8 @@ def summarize_rows(rows, places):
             evidence.append({"speaker_id": speaker, "speech_id": speech, "protocol_id": row["protocol_id"],
                              "year": row["year"], "excerpt": match.group(0),
                              "possible_places": place_candidates(match.group(1), places)})
-    return {"rows": len(rows), "seconds": [[speaker, speech, duration]
-                                           for (speaker, speech), duration in sorted(durations.items())],
+    return {"rows": len(rows), "duration_ms": [[speaker, speech, duration]
+                                               for (speaker, speech), duration in sorted(durations.items())],
             "evidence": evidence}
 
 
@@ -119,18 +120,30 @@ def candidates(parts):
     durations = Counter()
     evidence = defaultdict(dict)
     for part in parts:
-        for speaker, speech, seconds in part["seconds"]:
-            durations[speaker, speech] += seconds
+        for speaker, speech, milliseconds in part["duration_ms"]:
+            durations[speaker, speech] += milliseconds
         for row in part["evidence"]:
             evidence[row["speaker_id"]][row["speech_id"], row["excerpt"]] = row
     excluded = {(speaker, row["speech_id"]) for speaker, rows in evidence.items() for row in rows.values()}
     available = Counter()
-    for (speaker, speech), seconds in durations.items():
+    for (speaker, speech), milliseconds in durations.items():
         if speaker in evidence and (speaker, speech) not in excluded:
-            available[speaker] += seconds
+            available[speaker] += milliseconds
     return [{"speaker_id": speaker, "review_status": "needs_manual_verification",
-             "other_speech_seconds": available[speaker], "evidence": list(rows.values())}
+             "other_speech_seconds": available[speaker] / 1000, "evidence": list(rows.values())}
             for speaker, rows in sorted(evidence.items())]
+
+
+def load_cached_part(path, binding, legacy_binding):
+    part = read_json(path)
+    if part["binding"] == legacy_binding and "seconds" in part:
+        # The previous cache stored the raw Parquet values under a misleading name.
+        part["duration_ms"] = part.pop("seconds")
+        part["binding"] = binding
+        write_json(path, part)
+    if part["binding"] != binding or "duration_ms" not in part:
+        raise ValueError("Sparad RixVox-metadata hör till en annan körplan.")
+    return part
 
 
 def main():
@@ -145,14 +158,12 @@ def main():
         with run_lock(RUN):
             places, geo_digest = load_places()
             binding = fingerprint([REVISION, geo_digest, hashlib.sha256(Path(__file__).read_bytes()).hexdigest()])
+            legacy_binding = fingerprint([REVISION, geo_digest, LEGACY_SOURCE_DIGEST])
             paths = {number: RUN / "shards" / f"{number:04d}.json" for number in shards}
             parts = {}
             for number, path in paths.items():
                 if path.exists():
-                    part = read_json(path)
-                    if part["binding"] != binding:
-                        raise ValueError("Sparad RixVox-metadata hör till en annan körplan.")
-                    parts[number] = part
+                    parts[number] = load_cached_part(path, binding, legacy_binding)
             with TrainingProgress(len(shards), description="RixVox-metadata", saved=len(parts)) as progress:
                 if len(parts) < len(shards):
                     catalogue = source_catalogue()
@@ -165,11 +176,13 @@ def main():
                             parts[number] = part
                             progress.advance(batch_seconds=monotonic() - started)
             results = candidates(parts.values())
+            candidate_seconds = sum(row["other_speech_seconds"] for row in results)
             report = {"revision": REVISION, "shards": shards,
                       "metadata_rows": sum(part["rows"] for part in parts.values()),
                       "candidate_speakers": len(results),
                       "candidates_with_other_speech": sum(row["other_speech_seconds"] > 0 for row in results),
-                      "candidate_hours": round(sum(row["other_speech_seconds"] for row in results) / 3600, 3),
+                      "candidate_seconds": round(candidate_seconds, 3),
+                      "candidate_hours": round(candidate_seconds / 3600, 3),
                       "status": "awaiting_label_review"}
             write_json(RUN / "candidates-private.json", results)
             write_json(RUN / "report.json", report)
