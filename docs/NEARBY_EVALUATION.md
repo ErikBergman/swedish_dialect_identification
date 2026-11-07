@@ -28,6 +28,24 @@ I förväxlingsmatriserna visar raderna källortens område enligt facit och kol
 | Fole | 1 | 0 | **2** | 1 |
 | Orsa | 3 | 1 | 0 | **4** |
 
+## Diagnostisk jämförelse med Klang-koordinatmodellen
+
+På Klangs testdel med 309 klipp från 107 talar-ID:n var medelfelet **251,5 km** mot **259,3 km** för träningsmängdens medelkoordinat. Skillnaden var 7,8 km till modellens fördel. Ett parat bootstrapintervall med 10 000 omdragningar av hela talar-ID-grupper var −2,0 till 17,5 km. Facit är uppskattade prefixpunkter.
+
+På samma 60 SweDia-klipp som ovan tog vi medelvärdet av varje klipps MFCC-fönster, förutsade en punkt med Klang-modellen och valde den av pilotorternas GeoNames-punkter som låg närmast enligt storcirkelavstånd. Detta är en diagnostisk omvandling till områdesklasser.
+
+| Modell | Hela urvalet | Macro-F1 | Närområdet |
+|---|---:|---:|---:|
+| Dialektlyssnarens SweDia-modell, 300 epoker | 24/60 | 0,384 | 14/32 |
+| Klang-koordinatmodell, närmaste pilotort | 24/60 | 0,204 | 9/32 |
+
+| Facit ↓ / Klang-modellens val → | Bara | Burträsk | Fole | Orsa |
+|---|---:|---:|---:|---:|
+| Bara | **0** | 0 | 12 | 8 |
+| Burträsk | 0 | **0** | 1 | 7 |
+| Fole | 0 | 0 | **2** | 6 |
+| Orsa | 0 | 0 | 2 | **22** |
+
 ## Körkommandon
 
 Kör testet på den färdiga 300-epokskörningen från valfri katalog.
