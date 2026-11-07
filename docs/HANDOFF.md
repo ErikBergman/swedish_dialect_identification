@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-07, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Klang valt för nästa datapilot
+
+Erik vill försöka använda hela Klang. `sv-raw` har 1 883 klipp-ID:n, varav 1 804 också finns i `sv-clean`. De fyra exakta referensprefixen har 1 talar-ID kring 233, 4 kring 621 och 0 vardera kring 794 och 937. En kopia av de fyra befintliga SGD-modellerna kan tränas vidare med tillförlitligt etiketterade batcher. Att använda hela Klang kräver en träningsuppgift som kan ta emot klipp utan fyrortsetikett. [Revision, täckning och modellalternativ](KLANG_EXPANSION.md)
+
 ## Träningsindikator
 
 Alla träningskommandon använder en gemensam Rich-stapel. Den extrapolerar tränings- och checkpointtid efter cirka tre sekunder med nya batcher. Fyrdelade körningar visar en sammanlagd uppskattning. Vid återupptagning mäts takten på nytt. Befintliga checkpoints och features kan fortfarande läsas. [Träning och tidsuppskattning](LONG_TRAINING.md)

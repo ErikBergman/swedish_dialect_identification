@@ -10,7 +10,7 @@ Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, ark
 - **Utökningsgranskning 2026-11-03:** [rapport och metod](SOURCE_EXPANSION.md). SweDias metadata gav 17 ytterligare talarkoder för Bara och Fole; ljudåtkomst och projektets villkor behöver klarläggas. Orsa och Burträsk hittades inte i de granskade arkivlistorna. Isofs avgränsade ortsfrågor gav ännu inget godkänt fyrortsurval. Privata kontaktutkast finns, inget utskick eller ny ljudimport är gjort.
 - SweDias publika Göteborgswebbplats är vald för en avgränsad privat forskningspilot: 16 talprov från fyra orter. Användningen begränsas till forskning enligt katalogvillkoren. Detta innebär inte tillstånd för en offentlig produkt, modellpublicering eller åtkomst till hela forskningsdatabasen. Se [pilotplanen](TRAINING_PILOT.md).
 - Kräv dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område kopplat till talaren. Kontrollera vad ortsetiketten faktiskt avser.
-- Klang är ett kompletterande spår om postnummerfältets innebörd och geografiska detalj räcker. RixVox kräver komplettering med källbelagd talarbakgrund; valkrets ensam räcker inte.
+- Klang är valt för nästa datapilot. [Geografisk granskning av hela materialet](KLANG_EXPANSION.md) visar hur många talar-ID:n som finns i de fyra pilotorternas postnummerprefix. RixVox kräver komplettering med källbelagd talarbakgrund; valkrets ensam räcker inte.
 - NST ska inte användas för grovträning, finjustering eller utvärdering. Inga fler NST-hämtningar eller metadatautredningar ingår i planen.
 
 ## NST: bortvald källa, historiskt transport-POC
@@ -19,11 +19,11 @@ Se även [den bredare källinventeringen](SOURCE_SURVEY.md) med NST, RixVox, ark
 
 Metadata innehåller bara tio breda födelse-/uppväxtregioner, exempelvis ”Norrland”, och uppfyller inte projektets krav på geografisk detalj. Talar-ID:n visar dessutom motsägelser. Det genomförda transportprovet behålls som historik; materialet ska inte gå vidare till träning eller utvärdering.
 
-## Klang Dialects: kompletterande kandidat för datapilot
+## Klang Dialects: valt för nästa datapilot
 
 [Klangs datasetkort](https://huggingface.co/datasets/KlangAI/klang-dialects) anger CC BY 4.0. `sv-clean` innehåller 1 804 klipp, 656 talar-ID:n och 5,15 timmar. `region` är ett frivilligt, självrapporterat tresiffrigt postnummerprefix. Geografisk täckning är starkast i söder. Samma person kan ha flera talar-ID:n. `sv-raw` överlappar `sv-clean`; båda är publicerade som `test`.
 
-**Om Klang väljs efter geografisk granskning:** använd endast `sv-clean`, lås en revision och skapa egna uppdelningar för denna uppgift. Något nytt beslut om träningskälla är inte fattat. Talar-ID är en grupperingsnyckel, inte en garanti för unika personer. Region är en svag geografisk etikett. Kontrollera dubbletter och möjliga återkommande personer innan resultaten beskrivs som talaroberoende. Materialet är inte ett verifierat dialektfacit.
+För ett experiment med hela materialet används `sv-raw` en gång, eftersom det inkluderar `sv-clean`. Revision och metadatautfall finns i [Klang-granskningen](KLANG_EXPANSION.md). Skapa egna uppdelningar för uppgiften. Talar-ID är en grupperingsnyckel, och samma person kan förekomma under flera ID:n. Kontrollera dubbletter och möjliga återkommande personer innan resultaten beskrivs som talaroberoende. Regionfältet ger en svag geografisk etikett.
 
 Vid import: spara attribution, licensreferens, revision och ändringsbeskrivning. Kontrollera metadata utan att oavsiktligt hämta ljud; ljudet ingår i Parquetfilerna.
 
