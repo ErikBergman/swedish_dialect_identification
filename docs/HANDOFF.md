@@ -3,9 +3,9 @@
 Senast uppdaterad: 2026-11-07, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
-## RixVox valt för metadatapilot
+## RixVox för ett större koordinaturval
 
-`.venv/bin/python -u scripts/audit_rixvox.py` söker efter belägg för uppväxtort och räknar tillgängliga timmar i andra anföranden. Utdata är granskningskandidater. Ett träningsurval behöver källbelagda koordinatetiketter per talare. [Kommando och metod](RIXVOX.md)
+Erik vill använda en så stor del av RixVox som möjligt. `.venv/bin/python -u scripts/audit_rixvox_upbringing.py` har granskat riksdagens textarkiv 1993/94–2023/24 och hittat 139 talarkandidater, varav 38 med ett eller flera föreslagna ortnamn. `.venv/bin/python -u scripts/index_rixvox.py` indexerar varaktighet och två talar-ID-kolumner i alla 944 RixVox-filer. Åttafilsprovet gav 5,076 möjliga timmar från 15 kandidater före etikett- och kvalitetsgranskning. Kommandona kan återupptas. Helindexering, beläggsgranskning och ny träning återstår. [Kommando, metod och kontrollresultat](RIXVOX.md)
 
 ## Strömmad Klang-träning
 
