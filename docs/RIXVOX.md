@@ -14,7 +14,7 @@ Första steget söker efter uppväxtbelägg i riksdagens 31 CSVT-arkiv från rik
 
 Andra steget räknar segment och timmar från alla 944 filer i den låsta RixVox-revisionen. Det läser varaktighet och två ID-kolumner via HTTP-intervall. Talare länkas med exakta ID:n från RixVox och SWERIKs personregister. Motstridiga länkar utelämnas. Indexet läser inga ljudkolumner och kan användas igen efter ny etikettgranskning. [RixVox-v2:s källrevision](https://huggingface.co/datasets/KBLab/rixvox-v2/tree/1f5f37f5ec8740eae318eeae7bf190074454d0d1) · [SWERIKs ID-tabell](https://github.com/swerik-project/riksdagen-persons/blob/886131d8338105fac866866913bceb051b50fc4c/data/person.csv)
 
-Rich visar takten för båda stegen. Kör samma kommando efter avbrott för att fortsätta från sparade riksmöten och filer. `runs/rixvox-upbringing-v1/report.json` innehåller textresultaten, `runs/rixvox-index-v1/report.json` innehåller de summerade ljudtimmarna och `runs/rixvox-index-v1/coverage-private.json` ger timunderlaget per kandidat för att kunna prioritera granskningen. Hela indexeringen är förberedd. Åttafilsprovet tog 80 sekunder med sex parallella läsare. Det verkliga tempot kan variera under en körning.
+Rich visar takten för båda stegen. Kör samma kommando efter avbrott för att fortsätta från sparade riksmöten och filer. `runs/rixvox-upbringing-v1/report.json` innehåller textresultaten, `runs/rixvox-index-v1/report.json` innehåller de summerade ljudtimmarna och `runs/rixvox-index-v1/coverage-private.json` ger timunderlaget per kandidat för att kunna prioritera granskningen. Hela indexeringen är klar. Den omfattar 3 564 952 segment och kopplade de ursprungliga 38 kandidaterna till 53 294 segment på sammanlagt 357,773 timmar före granskning. Åttafilsprovet tog 80 sekunder med sex parallella läsare. Det verkliga tempot kan variera under en körning.
 
 ### Genomförd kontroll
 
@@ -28,6 +28,23 @@ De 5,076 timmarna avser enbart de åtta filerna, före kontroll av källbelägg 
 Inför träning granskas varje belägg i sitt sammanhang, en entydig lokal koordinat väljs och anföranden med själva uppväxtbelägget undantas. Dela på talare före ljudströmning och utvärdera på andra talare samt på det fasta SweDia-testet. Äldre uppväxtbelägg kan sökas i SWERIKs historiska protokoll för att öka täckningen före 1993. [SWERIKs protokoll](https://github.com/swerik-project/riksdagen-records)
 
 Om målet är att använda även ljud från personer utan belagd uppväxtort kan vi först träna en separat talencoder med självövervakning på strömmat RixVox-ljud. Därefter tränas koordinatdelen på det granskade urvalet. Den nuvarande koordinatmodellen använder fasta ljudfeatures och har ingen sådan encoder.
+
+## Geografisk täckning kring pilotorterna
+
+Granskning den 8 november 2026. Jag gick igenom utdragen för alla 139 textkandidater, öppnade 121 originalanföranden för 68 kandidater och verifierade talar-ID, anförandenummer och datum. Där ingick alla 38 tidigare indexerade kandidater. Jag kompletterade med riktade offentliga biografiska källor och kunde koppla fyra personer utanför de 139 textkandidaterna till RixVox med riksdagens talar-ID. Vid uppslag av stadsdelar användes även Malmö stads områdesindelning. [Sveriges riksdags anföranden](https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/anforanden/) · [Riksdagens användningsvillkor](https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/anvandarstod/anvandningsvillkor/) · [Malmö stads områdesindelning](https://malmo.se/Fakta-och-statistik/Statistik-for-Malmos-omraden/Vad-ar-delomraden-och-GeSO.html)
+
+Avstånden är fågelvägen till de fyra pilotorternas GeoNames-punkter. **Närområde** betyder högst 50 km och **reserv** betyder över 50 till och med 100 km. Gränserna mäter geografisk täckning. Talarna räknas en gång och bara när källan beskriver deras egen uppväxt i en avgränsad plats. För vissa belägg är platsen en stad eller socken. Dess referenspunkt används då för avståndsberäkningen med den grövre precisionen uttryckligen angiven. Valkrets, födelseort ensam, skolgång, sommarvistelse och nuvarande bostadsort räcker inte som uppväxtbelägg. [Koordinatdatasetet](GEOGRAPHY.md) · [Pilotorternas referenspunkter](LIVE_DIALECT.md#ortspunkter-och-tolkning)
+
+| Område | Talare högst 50 km | Råa ljudtimmar | Extra talare 50–100 km | Råa ljudtimmar |
+| --- | ---: | ---: | ---: | ---: |
+| Bara | 6 | 23,49 | 2 | 77,79 |
+| Burträsk | 0 | 0 | 3 | 44,56 |
+| Fole | 2 | 12,00 | 0 | 0 |
+| Orsa | 0 | 0 | 1 | 8,43 |
+
+Närområdena omfattar åtta talare och 35,49 timmar. Reserven omfattar ytterligare sex talare och 130,78 timmar. En talare står för cirka 77,6 av de 77,79 timmarna i Baras reserv. Fyra av de åtta nära talarna har belägg på nivån namngiven bebyggelsepunkt. Tre räknas på Malmö stads nivå och en på gotländsk sockennivå. Ljudtimmarna är summerade segmentlängder före borttagning av själva beläggsanförandena och före ljudkontroll. Ingen ny ljudströmning ingick i granskningen. Urvalet bygger på textträffar och en riktad komplettering, så ytterligare talare kan finnas i RixVox.
+
+För fyrortsträning saknas i det granskade urvalet fortfarande lokal täckning kring Burträsk och Orsa. Reservmaterialet har större geografisk spridning och bör hållas separat vid träningsplanering. De aggregerade siffrorna ligger i `runs/rixvox-geography-review-v1/report.json`. Källänkar, precision, talar-ID och beslut ligger i den privata filen `runs/rixvox-geography-review-v1/reviews-private.json`.
 
 ## Ursprunglig fyrfilspilot
 

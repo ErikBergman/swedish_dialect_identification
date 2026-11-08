@@ -3,9 +3,9 @@
 Senast uppdaterad: 2026-11-08, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
-## RixVox för ett större koordinaturval
+## RixVox och geografisk täckning
 
-Erik vill använda en så stor del av RixVox som möjligt. `.venv/bin/python -u scripts/audit_rixvox_upbringing.py` har granskat riksdagens textarkiv 1993/94–2023/24 och hittat 139 talarkandidater, varav 38 med ett eller flera föreslagna ortnamn. `.venv/bin/python -u scripts/index_rixvox.py` indexerar varaktighet och två talar-ID-kolumner i alla 944 RixVox-filer. Åttafilsprovet gav 5,076 möjliga timmar från 15 kandidater före etikett- och kvalitetsgranskning. Kommandona kan återupptas. Helindexering, beläggsgranskning och ny träning återstår. [Kommando, metod och kontrollresultat](RIXVOX.md)
+Helindexeringen är klar för alla 944 RixVox-filer. En granskning av riksdagstexter och kompletterande offentliga uppväxtuppgifter hittade sex talare inom 50 km från Bara och två inom 50 km från Fole. Inom samma avstånd hittades inga kring Burträsk eller Orsa i det granskade urvalet. Ytterligare sex talare ligger 50–100 km från en pilotort. Timtalen bygger på ljudmetadata. Beläggsanföranden och ljudkvalitet behöver kontrolleras inför träning. Aggregerad rapport och privata källbeslut ligger i `runs/rixvox-geography-review-v1/`. [Metod och täckning](RIXVOX.md#geografisk-täckning-kring-pilotorterna)
 
 ## Klang med dataaugmentering
 
