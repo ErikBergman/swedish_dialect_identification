@@ -15,7 +15,7 @@ final class SystemAudioTap {
     private var ioProc: AudioDeviceIOProcID?
     private var running = false
 
-    func start(deliver: @escaping (Data, UInt32, DispatchSemaphore) -> Void) throws {
+    func start(blockSeconds: Int, deliver: @escaping (Data, UInt32, DispatchSemaphore) -> Void) throws {
         let description = CATapDescription(monoGlobalTapButExcludeProcesses: [])
         description.isPrivate = true
         description.muteBehavior = .unmuted
@@ -52,7 +52,7 @@ final class SystemAudioTap {
                       "skapa ljudingång")
 
             let rate = UInt32(format.mSampleRate.rounded())
-            let windowBytes = Int(rate) * 10 * MemoryLayout<Float>.size
+            let windowBytes = Int(rate) * blockSeconds * MemoryLayout<Float>.size
             let callbackQueue = DispatchQueue(label: "dialects.audio")
             let slot = DispatchSemaphore(value: 1)
             var window = Data(capacity: windowBytes)

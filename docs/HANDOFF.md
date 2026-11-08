@@ -1,6 +1,6 @@
 # Överlämning till nästa Codexchatt
 
-Senast uppdaterad: 2026-11-07, Europe/Stockholm.
+Senast uppdaterad: 2026-11-08, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
 ## RixVox för ett större koordinaturval
@@ -25,7 +25,7 @@ Alla träningskommandon använder en gemensam Rich-stapel. Den extrapolerar trä
 
 ## Lokalt gränssnitt för systemljud
 
-`bash scripts/listen.sh` bygger och öppnar [Dialektlyssnaren](LIVE_DIALECT.md) på macOS. Appen startar vilande. Efter **Start** läser den uppspelningsljud via en Core Audio-tapp och visar poäng för Bara, Burträsk, Fole och Orsa per tiosekundersfönster. Modellprocessen återanvänder den lokala, slutförda 300-epokskörningen och skickar inget till nätet. `bash scripts/listen.sh --self-test` provar kopplingen mellan appen och modellen med syntetiskt ljud utan systemljudbehörighet.
+`bash scripts/listen.sh` bygger och öppnar [Dialektlyssnaren](LIVE_DIALECT.md) på macOS. Appen startar vilande. Efter **Start** läser den uppspelningsljud via en Core Audio-tapp och använder den slutförda Klang-modellen för att visa avstånd till Bara, Burträsk, Fole och Orsa. Första bedömningen kräver tre användbara tiousekundersblock. Under pauser ligger det senaste resultatet kvar. `bash scripts/listen.sh --self-test` provar den lokala modellkopplingen och pauslogiken med syntetiskt ljud.
 
 ## Återkommande test kring pilotorterna
 
