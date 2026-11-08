@@ -20,7 +20,7 @@ from scipy.signal import butter, sosfilt
 import evaluate_nearby as nearby
 from live_dialect import reference_points
 import train_klang as klang
-from training_progress import TrainingProgress
+from training_progress import TrainingProgress, training_source_digest
 from training_state import (CorruptCheckpoint, check_space, decode_snapshot, fingerprint, read_json,
                             read_snapshot, run_lock, save_checkpoint, write_json)
 
@@ -185,7 +185,7 @@ def compare(state, clean, modified, labels):
     return outcomes
 
 
-def compare_swedia(baseline, augmented, model_hash):
+def compare_swedia(baseline, augmented, model_hash, *, run_name=None):
     # Use the fixed local benchmark without fetching any further audio.
     if not (nearby.SUITE / "manifest-private.json").is_file():
         return {"status": "missing_local_benchmark"}
@@ -211,7 +211,7 @@ def compare_swedia(baseline, augmented, model_hash):
                            for point in coordinates]
             result[name] = {"all": nearby.metrics(rows, predictions, classes),
                             "nearby": nearby.metrics([rows[i] for i in local], [predictions[i] for i in local], classes)}
-        entry = {"run": RUN.name, "epochs": klang.EPOCHS, "model_sha256": [model_hash],
+        entry = {"run": run_name or RUN.name, "epochs": klang.EPOCHS, "model_sha256": [model_hash],
                  "suite": "swedia-nearby-v1", "method": "klang_mfcc_clip_mean_nearest_geonames_town_v1",
                  "suite_sha256": fingerprint([{"row": row, "sha256": sample["sha256"]}
                                                for row, sample in zip(rows, samples, strict=True)]),
@@ -244,8 +244,8 @@ def main():
                 "effects": EFFECTS, "schedule": "alternate_original_and_rotating_variant_per_clip",
                 "augmentation_ffmpeg": ffmpeg_details,
                 "augmentation_source_sha256": {
-                    name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
-                    for name in (Path(__file__).name, "train_klang.py")
+                    Path(__file__).name: training_source_digest(Path(__file__)),
+                    "train_klang.py": hashlib.sha256(Path(klang.__file__).read_bytes()).hexdigest(),
                 }}
         binding = fingerprint(plan)
         items = {sample["row"]["id"]: (split, sample)

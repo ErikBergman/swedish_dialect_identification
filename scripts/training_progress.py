@@ -19,6 +19,8 @@ COMPATIBLE_SOURCE_DIGESTS = {
         "d5e5052ea4b6ec63a6824ca1b7e79b9692236a85c95e53bab1cfd4b35efc929d",  # train_klang.py
     "8540ab2d1b737ef40b31c9d3a9e1601fa932127b3b62002ae69001283189a588":
         "d5e5052ea4b6ec63a6824ca1b7e79b9692236a85c95e53bab1cfd4b35efc929d",  # shared helpers, same baseline
+    "8f4709df44c86cf595dd80bb8256b0cf6c0f971a814183cee0abf7501cc47360":
+        "384d181eccc1e248d750e00342fa48d7f9e61114b115d9a7291c17c0d83d837a",  # optional label for the shared SweDia report
 }
 
 
