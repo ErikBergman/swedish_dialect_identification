@@ -46,6 +46,22 @@ På samma 60 SweDia-klipp som ovan tog vi medelvärdet av varje klipps MFCC-fön
 | Fole | 0 | 0 | **2** | 6 |
 | Orsa | 0 | 0 | 2 | **22** |
 
+## Ljudkänslighet i Klang-modellen
+
+Den 8 november 2026 kördes Dialektlyssnarens tre tiousekundersblock på ett referensklipp från Fårö, som hör till Foles jämförelseområde. Klippet valdes med lägsta manifestfingeravtryck bland närområdesprover med minst fyra cachade MFCC-fönster. WAV-filens kontrollsumma matchade det fasta testurvalet. De första 30 sekunderna av varje variant analyserades separat vid 16 kHz. Varianternas RMS-nivå matchades mot referensen. Ljudet bearbetades i RAM.
+
+| Variant | Förflyttning från originalets uppskattade punkt | Närmaste referensort |
+| --- | ---: | --- |
+| Original | 0 km | Fole |
+| −2 halvtoner | 158,8 km | Fole |
+| +2 halvtoner | 21,2 km | Orsa |
+| Telefonbandbredd, 300–3 400 Hz | 21,3 km | Orsa |
+| Vitt brus, cirka 20 dB signal/brus | 70,6 km | Orsa |
+| Opus, 16 kbit/s | 12,5 km | Fole |
+| Eko, 80 ms och 22 procent amplitud | 3,8 km | Fole |
+
+Tonhöjden ändrades med FFmpegs Rubber Band-filter, bibehållet tempo och formantbevarande läge. Fole låg 235,3 km från modellens uppskattade punkt för originalet. Provet mäter känslighet för en inspelning och en uppsättning inställningar. Robust träning kan jämföras med originalträningen på samma talaruppdelning, med original och förändrade varianter från varje talare samlade i samma del. Testa både rena och störda klipp och jämför koordinatfel, förväxlingsmatris och förflyttning från det rena originalet.
+
 ## Körkommandon
 
 Kör testet på den färdiga 300-epokskörningen från valfri katalog.
