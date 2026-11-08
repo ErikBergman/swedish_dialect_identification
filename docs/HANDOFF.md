@@ -7,6 +7,10 @@ Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_ident
 
 Erik vill använda en så stor del av RixVox som möjligt. `.venv/bin/python -u scripts/audit_rixvox_upbringing.py` har granskat riksdagens textarkiv 1993/94–2023/24 och hittat 139 talarkandidater, varav 38 med ett eller flera föreslagna ortnamn. `.venv/bin/python -u scripts/index_rixvox.py` indexerar varaktighet och två talar-ID-kolumner i alla 944 RixVox-filer. Åttafilsprovet gav 5,076 möjliga timmar från 15 kandidater före etikett- och kvalitetsgranskning. Kommandona kan återupptas. Helindexering, beläggsgranskning och ny träning återstår. [Kommando, metod och kontrollresultat](RIXVOX.md)
 
+## Klang med dataaugmentering
+
+`.venv/bin/python -u scripts/train_klang_augmented.py` startar den nya körningen med sex ljudvarianter och samma talaruppdelning som originalet. Träning och featureextraktion kan återupptas. Utdata ligger i `runs/klang-augmented-v1/`. Rapporten jämför båda modellerna på rena och störda Klang-klipp samt på det fasta SweDia-testet när dess lokala featurecache finns. [Kommando, inställningar och mått](KLANG_EXPANSION.md#träning-med-dataaugmentering)
+
 ## Strömmad Klang-träning
 
 `.venv/bin/python -u scripts/train_klang.py` startar en separat koordinatmodell på `sv-raw`. Den läser tre versionslåsta Parquet-filer i HTTP-intervall från Hugging Face, använder matchade prefix som koordinatetiketter och återupptar från sparade features och batcher. [Startkommando och utvärdering](KLANG_EXPANSION.md#strömmad-koordinatträning)

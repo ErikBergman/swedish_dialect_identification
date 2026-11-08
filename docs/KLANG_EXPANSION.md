@@ -42,3 +42,26 @@ Skriptet granskar alla 1 883 källrader och läser de tre versionslåsta Parquet
 Första försöket tränar två linjära regressorer för latitud och longitud i 30 epoker. Testet håller ut cirka 20 procent av talar-ID:na och loggar avstånd till de uppskattade målkoordinaterna i kilometer. Baslinjen gissar alltid träningsmängdens medelkoordinat. Den befintliga fyrortsmodellens testresultat mäter en annan uppgift.
 
 Kör samma kommando efter ett avbrott. Färdiga features återanvänds. En påbörjad Parquet-radgrupp om högst 100 klipp kan behöva läsas om och högst en träningsbatch om åtta klipp behöver göras om. Rich visar förlopp och beräknad tid separat för metadata, strömning med featureextraktion och modellträning. Featurestapeln börjar på antalet klipp som redan finns i cachen. `runs/klang-coordinates-v1/checkpoint.bin` innehåller modeller och skalning, och `report.json` innehåller aggregerade resultat. Lokalt lagras enbart metadata, features och modellresultat. Använd `--check-only` för att prova metadata och avkodning av ett klipp.
+
+## Träning med dataaugmentering
+
+```bash
+cd "/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification" &&
+  .venv/bin/python -u scripts/train_klang_augmented.py
+```
+
+Körningen använder den slutförda Klang-baslinjens index, checkpoint, originalfeatures och talaruppdelning. FFmpeg behöver stöd för Rubber Band och libopus. Kontrollera ljudflödet med samma kommando följt av `--check-only`. Det strömmar ett klipp från vardera splitten, provar alla sex varianter och avslutar före träning.
+
+| Ljudvariant | Träning | Test |
+| --- | --- | --- |
+| Tonhöjd med bibehållet tempo och formantbevarande filter | −1,5 och +1,5 halvtoner | −2 och +2 halvtoner |
+| Begränsad bandbredd | 150–4 800 Hz | 300–3 400 Hz |
+| Syntetiskt vitt brus | 24 dB signal/brus | 18 dB signal/brus |
+| Opus | 24 kbit/s | 16 kbit/s |
+| Eko | 55 ms vid 14 procent av amplituden | 80 ms vid 22 procent av amplituden |
+
+Effekterna appliceras var för sig i RAM. Varje variant behåller originalets koordinatetikett. RMS-nivån matchas så långt det går utan klippning. De 1 235 träningsklippen har ett exempel per epok och växlar mellan originalet och de sex varianterna. Över 30 epoker används originalet 15 gånger per klipp. Modelltyp, skalning från rena träningsfeatures, batchordning och antal optimeringssteg följer baslinjen. Testvarianterna hör till samma 309 undanhållna klipp och används för utvärdering.
+
+Rich visar framsteg och tidsuppskattning för featureextraktionen och träningen. Originalen läses om i HTTP-intervall från den låsta Klang-revisionen och kontrolleras mot tidigare ljudhashar. Varje färdig uppsättning MFCC-vektorer sparas atomärt per klipp. Efter ett avbrott kan den aktuella Parquet-radgruppen behöva läsas om. Samma kommando återupptar sparade features och modellbatcher. Ljud sparas inte på disk.
+
+`runs/klang-augmented-v1/checkpoint.bin` innehåller den nya modellen. `runs/klang-augmented-v1/report.json` jämför båda modellerna på samma rena och störda Klang-klipp med koordinatfel och förflyttning från den rena gissningen. Om de lokala testfeaturesen för de 60 SweDia-proverna finns jämför rapporten också träffar, macro-F1 och förväxlingsmatriser för de fyra områdena. Den nya modellens SweDia-resultat läggs då till i [resultatloggen](nearby-evaluations.json). [Fast testurval och Fårö-provet](NEARBY_EVALUATION.md)
