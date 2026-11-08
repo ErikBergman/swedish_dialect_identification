@@ -3,6 +3,10 @@
 Senast uppdaterad: 2026-11-08, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Första lokala Klang- och RixVox-träningen
+
+`.venv/bin/python -u scripts/train_rixvox_local.py` kompletterar den befintliga Klang-augmenteringen med ett tak på tolv klipp per granskad RixVox-talare inom 50 km. Bara och Fole tillför talare. Uppväxtbelägg, textmetadata och ljudnivå gallras före träning. Utdata och återupptagning ligger i `runs/rixvox-local-klang-v1/`. [Kommando och jämförelsetest](RIXVOX.md#första-lokala-träningskörningen-med-klang-och-rixvox)
+
 ## RixVox och geografisk täckning
 
 Helindexeringen är klar för alla 944 RixVox-filer. En granskning av riksdagstexter och kompletterande offentliga uppväxtuppgifter hittade sex talare inom 50 km från Bara och två inom 50 km från Fole. Inom samma avstånd hittades inga kring Burträsk eller Orsa i det granskade urvalet. Ytterligare sex talare ligger 50–100 km från en pilotort. Timtalen bygger på ljudmetadata. Beläggsanföranden och ljudkvalitet behöver kontrolleras inför träning. Aggregerad rapport och privata källbeslut ligger i `runs/rixvox-geography-review-v1/`. [Metod och täckning](RIXVOX.md#geografisk-täckning-kring-pilotorterna)

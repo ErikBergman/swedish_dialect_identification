@@ -46,6 +46,25 @@ Närområdena omfattar åtta talare och 35,49 timmar. Reserven omfattar ytterlig
 
 För fyrortsträning saknas i det granskade urvalet fortfarande lokal täckning kring Burträsk och Orsa. Reservmaterialet har större geografisk spridning och bör hållas separat vid träningsplanering. De aggregerade siffrorna ligger i `runs/rixvox-geography-review-v1/report.json`. Källänkar, precision, talar-ID och beslut ligger i den privata filen `runs/rixvox-geography-review-v1/reviews-private.json`.
 
+## Första lokala träningskörningen med Klang och RixVox
+
+```bash
+cd "/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification" &&
+  .venv/bin/python -u scripts/train_rixvox_local.py
+```
+
+Körningen utgår från färdiga `klang-coordinates-v1` och `klang-augmented-v1` samt den lokala uppväxtgranskningen och det fulla RixVox-indexet. FFmpeg, PyArrow och projektets `.venv` används. Utdata ligger i `runs/rixvox-local-klang-v1/`. Lägg till `--metadata-only` för att förbereda det privata klippurvalet före ljudströmning och träning.
+
+Urvalet utgår från de åtta granskade personerna inom 50 km. Det har sex talare kring Bara och två kring Fole. Burträsk och Orsa ingår i det fasta fyrortstestet. RixVox-exemplen får respektive belagd bebyggelsepunkt, stadsreferens eller sockenreferens som två koordinatetiketter. Reservtalarna ligger utanför den första körningen.
+
+För varje person granskas upp till tre RixVox-filer med flest direkt länkade segment i indexet. Endast daterade anföranden med entydigt riksdags-ID och anförande-ID ingår. Alla segment på kända uppväxtbeläggsdatum för samma person gallras bort. Hela anförandet gallras bort om en uppväxtformulering hittas i de granskade segmenten. Anföranden på filgränser gallras också bort för att minska risken att bara en del av texten kontrollerats.
+
+Varje vald segmentrad är 6–30 sekunder, har svenskt språkpoäng på minst 0,90, är markerad som tal och har högst 0,50 i Whisper-ordfel mot protokollet. Urvalet omfattar högst 12 segment, tre per anförande och två ljudradgrupper per talare. Ljudet kontrolleras också för minsta signalnivå och exakta dubbletter. Det här är automatisk gallring av protokollinpassning, språk och signalnivå. Talarröst och inspelningskvalitet har ännu inte verifierats med lyssning.
+
+Endast ljudkolumner för valda radgrupper hämtas till RAM. Den valda radens talar-ID, anförande-ID och längd kontrolleras igen innan avkodning. Det sparas metadata per fil, MFCC-features per klipp och en atomär checkpoint per träningsbatch. Rich visar återstående tid per fas. Samma kommando fortsätter efter avbrott från sparat arbete. En pågående radgrupp kan behöva hämtas om.
+
+Koordinatmodellen tränas från grunden i 30 epoker med samma Klang-klipp och augmentering som i Klang-kontrollen, plus de valda RixVox-originalen. Den färdiga `report.json` jämför modellerna på samma undanhållna rena och störda Klang-klipp. De cachade 60 SweDia-proven används också för träffar och förväxlingsmatriser när de finns lokalt. Den nya modellens SweDia-resultat sparas då i [resultatloggen](nearby-evaluations.json). Exakta ljuddubbletter mot Klang-testet och tillgängliga SweDia-källhashar filtreras. Rapporten mäter överföring till de fasta testen. Ett separat talartest inom RixVox ingår först när det finns fler lokalt märkta talare. [Datasetkort och attribution](https://huggingface.co/datasets/KBLab/rixvox-v2/tree/1f5f37f5ec8740eae318eeae7bf190074454d0d1)
+
 ## Ursprunglig fyrfilspilot
 
 ```bash
