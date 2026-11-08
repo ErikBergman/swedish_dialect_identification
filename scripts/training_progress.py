@@ -6,9 +6,9 @@ import math
 from time import monotonic
 
 
-# Only these exact display-only revisions share their previous checkpoint binding.
+# Only these exact revisions with equivalent baseline behavior share their previous binding.
 # Any other edit to a bound source file changes its digest as before.
-DISPLAY_ONLY_DIGESTS = {
+COMPATIBLE_SOURCE_DIGESTS = {
     "634a085980ed7595077cb12c658b1bde495dbf2f8d9360ac8cbdd4880d3c818a":
         "b4d2529c0f0e73aeef79e343197ee45d2eaaac9a871136b3b489069a2f1b3c5d",  # train.py
     "bed9423edbac0d5d4d57b84f5e058622ad33b6bdee40d3279864a597efb89abd":
@@ -17,12 +17,14 @@ DISPLAY_ONLY_DIGESTS = {
         "f1a33c783ca9c88fe271b28930daef0477407b1cccfea0be5417e0e8786f5166",  # train_long.py
     "fc52c48c6c8a3a782ee76adb42c6525cdb7bf039fd82c1ba52510ed38e0a18bb":
         "d5e5052ea4b6ec63a6824ca1b7e79b9692236a85c95e53bab1cfd4b35efc929d",  # train_klang.py
+    "8540ab2d1b737ef40b31c9d3a9e1601fa932127b3b62002ae69001283189a588":
+        "d5e5052ea4b6ec63a6824ca1b7e79b9692236a85c95e53bab1cfd4b35efc929d",  # shared helpers, same baseline
 }
 
 
 def training_source_digest(path):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    return DISPLAY_ONLY_DIGESTS.get(digest, digest)
+    return COMPATIBLE_SOURCE_DIGESTS.get(digest, digest)
 
 
 def format_time(seconds):

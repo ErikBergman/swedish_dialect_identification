@@ -81,7 +81,7 @@ def eligible_groups(groups, targets):
             yield group, eligible
 
 
-def read_features(group, eligible, ffmpeg):
+def read_audio(group, eligible, ffmpeg):
     with RemoteParquet(group["shard"]) as stream, parquet(stream) as source:
         offset = 0
         for batch in source.iter_batches(batch_size=BATCH, row_groups=[group["group"]],
@@ -91,9 +91,7 @@ def read_features(group, eligible, ffmpeg):
                     row = eligible[offset]
                     if item["id"] != row["id"]:
                         raise ValueError("Ljudraden stämmer inte med Klang-indexet.")
-                    audio = decode_flac(item["audio"]["bytes"], ffmpeg)
-                    yield offset, {"row": row, "audio_sha256": hashlib.sha256(audio).hexdigest(),
-                                   "features": train.extract_features(audio).mean(axis=0)}
+                    yield offset, decode_flac(item["audio"]["bytes"], ffmpeg)
                 offset += 1
             if offset > max(eligible):
                 return
@@ -101,18 +99,33 @@ def read_features(group, eligible, ffmpeg):
             raise ValueError("Radgruppen tog slut före de förväntade ljudraderna.")
 
 
-def prepare_features(directory, groups, binding, ffmpeg):
-    rows = [row for _, eligible in groups for row in eligible.values()]
-    paths = {row["id"]: directory / "features" / (fingerprint(row["id"]) + ".bin") for row in rows}
+def feature_path(directory, row):
+    return directory / "features" / (fingerprint(row["id"]) + ".bin")
+
+
+def load_cached_features(directory, rows, binding):
     cached = {}
     for row in rows:
         try:
-            sample = read_snapshot(paths[row["id"]])
+            sample = read_snapshot(feature_path(directory, row))
         except (CorruptCheckpoint, FileNotFoundError):
             continue
         if sample["binding"] != binding or sample["row"] != row:
             raise ValueError("Cachade Klang-features avviker från körplanen.")
         cached[row["id"]] = sample
+    return cached
+
+
+def read_features(group, eligible, ffmpeg):
+    with closing(read_audio(group, eligible, ffmpeg)) as stream:
+        for offset, audio in stream:
+            yield offset, {"row": eligible[offset], "audio_sha256": hashlib.sha256(audio).hexdigest(),
+                           "features": train.extract_features(audio).mean(axis=0)}
+
+
+def prepare_features(directory, groups, binding, ffmpeg):
+    rows = [row for _, eligible in groups for row in eligible.values()]
+    cached = load_cached_features(directory, rows, binding)
     with TrainingProgress(len(rows), description="Ljudfeatures", saved=len(cached)) as progress:
         for group, eligible in groups:
             pending = {offset: row for offset, row in eligible.items() if row["id"] not in cached}
@@ -122,7 +135,7 @@ def prepare_features(directory, groups, binding, ffmpeg):
                     for offset, sample in stream:
                         clip_id = pending[offset]["id"]
                         sample["binding"] = binding
-                        save_checkpoint(paths[clip_id], sample)
+                        save_checkpoint(feature_path(directory, sample["row"]), sample)
                         cached[clip_id] = sample
                         progress.advance(batch_seconds=monotonic() - started)
                         started = monotonic()
@@ -152,7 +165,7 @@ def arrays(samples, targets):
     return np.stack([s["features"] for s in samples]), np.asarray([targets[s["row"]["region"]] for s in samples])
 
 
-def fit(directory, binding, features, labels):
+def fit(directory, binding, features, labels, *, variants=None):
     path = directory / "checkpoint.bin"
     if path.exists() or path.with_name(path.name + ".previous").exists():
         state = load_checkpoint(path)
@@ -165,27 +178,40 @@ def fit(directory, binding, features, labels):
                                          random_state=SEED, shuffle=False) for _ in range(2)]}
     x = state["feature_scaler"].transform(features)
     y = state["target_scaler"].transform(labels)
+    if variants is not None:
+        clip_indices = np.arange(len(x))
+        variant_count = variants.shape[1]
+        variants = state["feature_scaler"].transform(variants.reshape(-1, x.shape[1])).reshape(variants.shape)
+        initial_slots = np.random.default_rng(SEED).integers(2 * variant_count, size=len(x))
     per_epoch = (len(x) + BATCH - 1) // BATCH
     with TrainingProgress(EPOCHS * per_epoch) as progress:
         progress.advance(saved=state["step"])
         for epoch in range(state["step"] // per_epoch, EPOCHS):
+            epoch_features = x
+            if variants is not None:
+                slots = (initial_slots + epoch) % (2 * variant_count)
+                epoch_features = np.where(slots[:, None] % 2 == 0, x, variants[clip_indices, slots // 2])
             order = np.random.default_rng(SEED + epoch).permutation(len(x))
             for index in range(state["step"] % per_epoch, per_epoch):
                 started = monotonic()
                 batch = order[index * BATCH:(index + 1) * BATCH]
                 for column, model in enumerate(state["models"]):
-                    model.partial_fit(x[batch], y[batch, column])
+                    model.partial_fit(epoch_features[batch], y[batch, column])
                 state["step"] += 1
                 save_checkpoint(path, state)
                 progress.advance(batch_seconds=monotonic() - started)
     return state
 
 
-def evaluate(state, features, labels):
+def predict_coordinates(state, features):
     x = state["feature_scaler"].transform(features)
     coordinates = state["target_scaler"].inverse_transform(
         np.column_stack([model.predict(x) for model in state["models"]]))
-    coordinates = np.clip(coordinates, [-90, -180], [90, 180])
+    return np.clip(coordinates, [-90, -180], [90, 180])
+
+
+def evaluate(state, features, labels):
+    coordinates = predict_coordinates(state, features)
     errors = [geography.distance_km(predicted, expected)
               for predicted, expected in zip(coordinates, labels, strict=True)]
     baseline = [geography.distance_km(state["target_scaler"].mean_, expected) for expected in labels]
