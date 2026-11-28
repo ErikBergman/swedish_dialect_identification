@@ -1,5 +1,6 @@
 """Lokal Klang-process för Dialektlyssnaren. Ljud kommer via stdin."""
 
+import argparse
 from collections import deque
 import io
 import json
@@ -10,7 +11,7 @@ from time import monotonic
 import wave
 
 import numpy as np
-from scipy.signal import resample_poly
+from scipy.signal import istft, resample_poly, stft
 
 import build_geography as geography
 import train
@@ -48,9 +49,29 @@ def reference_points():
     return points
 
 
-def window_features(samples, rate):
+def suppress_background_noise(samples, rate):
+    # Estimate the spectrum of steady background noise from the quietest FFT frames.
+    frame_length = round(0.032 * rate)
+    _, _, spectrum = stft(samples, nperseg=frame_length)
+    power = np.abs(spectrum) ** 2
+    frame_power = power.mean(axis=0)
+    quiet_count = max(1, len(frame_power) // 5)
+    quiet = np.argpartition(frame_power, quiet_count - 1)[:quiet_count]
+    noise_power = power[:, quiet].mean(axis=1, keepdims=True)
+
+    # Keep at least 40% amplitude to limit changes to speech and its MFCCs.
+    remaining_power = np.maximum(power - noise_power, 0) / np.maximum(power, np.finfo(power.dtype).tiny)
+    gain = np.sqrt(np.maximum(remaining_power, 0.4**2))
+    _, filtered = istft(spectrum * gain, nperseg=frame_length)
+    return filtered[:len(samples)]
+
+
+def window_features(samples, rate, *, noise_suppression=False):
     if not np.isfinite(samples).all():
         raise ValueError("Ljudet innehåller ogiltiga sampel.")
+
+    if noise_suppression:
+        samples = suppress_background_noise(samples, rate)
 
     # Require roughly three seconds of signal above −45 dBFS in this block.
     frame_size = rate // 10
@@ -83,16 +104,17 @@ def assess(features, state, points):
 
 
 class ListeningWindow:
-    def __init__(self, state, points):
+    def __init__(self, state, points, *, noise_suppression=False):
         self.state = state
         self.points = points
+        self.noise_suppression = noise_suppression
         self.recent = deque(maxlen=ASSESSMENT_WINDOWS)
         self.last_signal = None
 
     def push(self, samples, rate, now):
         if self.last_signal is not None and now - self.last_signal >= HISTORY_TIMEOUT:
             self.recent.clear()
-        features = window_features(samples, rate)
+        features = window_features(samples, rate, noise_suppression=self.noise_suppression)
         assessment = None
         if features is not None:
             self.last_signal = now
@@ -119,11 +141,15 @@ def serve(stream, send, window):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--noise-suppression", action="store_true", help="Dämpa bakgrundsbrus.")
+    args = parser.parse_args()
+
     def send(message):
         print(json.dumps(message, ensure_ascii=False, allow_nan=False), flush=True)
 
     try:
-        window = ListeningWindow(load_model(), reference_points())
+        window = ListeningWindow(load_model(), reference_points(), noise_suppression=args.noise_suppression)
         send({"ready": True, "window_seconds": WINDOW_SECONDS, "required_windows": ASSESSMENT_WINDOWS})
         serve(sys.stdin.buffer, send, window)
     except (OSError, KeyError, ValueError, RuntimeError) as error:

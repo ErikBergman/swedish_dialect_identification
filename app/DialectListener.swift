@@ -15,7 +15,7 @@ private final class Listener: ObservableObject {
     @Published private(set) var isActive = false
     private var session: ListeningSession?
 
-    func start() {
+    func start(noiseSuppression: Bool) {
         guard session == nil else { return }
         let session = ListeningSession()
         self.session = session
@@ -25,7 +25,7 @@ private final class Listener: ObservableObject {
         status = "Läser in Klang-modellen …"
         session.queue.async {
             do {
-                let timing = try session.worker.start()
+                let timing = try session.worker.start(noiseSuppression: noiseSuppression)
                 DispatchQueue.main.async {
                     self.startTap(session, blockSeconds: timing.blockSeconds, requiredBlocks: timing.requiredBlocks)
                 }
@@ -90,6 +90,7 @@ private final class Listener: ObservableObject {
 
 private struct ListenerView: View {
     @StateObject private var listener = Listener()
+    @State private var noiseSuppression = false
 
     private var nearestTown: String? {
         guard let distances = listener.assessment?.distancesKm else { return nil }
@@ -103,10 +104,18 @@ private struct ListenerView: View {
                     .font(.headline)
                 Spacer()
                 Button(listener.isActive ? "Stopp" : "Start") {
-                    if listener.isActive { listener.stop() } else { listener.start() }
+                    if listener.isActive {
+                        listener.stop()
+                    } else {
+                        listener.start(noiseSuppression: noiseSuppression)
+                    }
                 }
                 .buttonStyle(.borderedProminent)
             }
+
+            Toggle("Brusreducering", isOn: $noiseSuppression)
+                .toggleStyle(.checkbox)
+                .disabled(listener.isActive)
 
             Text(listener.status)
                 .font(.callout)
@@ -187,7 +196,7 @@ enum DialectListener {
         do {
             let worker = ModelWorker()
             defer { worker.close() }
-            let timing = try worker.start()
+            let timing = try worker.start(noiseSuppression: true)
             let listener = Listener()
             let rate: UInt32 = 48000
             let samples = (0 ..< Int(rate) * timing.blockSeconds).map { Float(0.1 * sin(Double($0) * 0.1)) }

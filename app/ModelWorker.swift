@@ -23,14 +23,15 @@ final class ModelWorker {
     private let input = Pipe()
     private let output = Pipe()
 
-    func start() throws -> (blockSeconds: Int, requiredBlocks: Int) {
+    func start(noiseSuppression: Bool) throws -> (blockSeconds: Int, requiredBlocks: Int) {
         guard let projectPath = Bundle.main.url(forResource: "ProjectPath", withExtension: nil) else {
             throw AudioTapError("Projektvägen saknas. Bygg appen med scripts/listen.sh.")
         }
         let root = URL(fileURLWithPath: try String(contentsOf: projectPath, encoding: .utf8),
                        isDirectory: true)
         process.executableURL = root.appendingPathComponent(".venv/bin/python")
-        process.arguments = [root.appendingPathComponent("scripts/live_dialect.py").path]
+        let scriptPath = root.appendingPathComponent("scripts/live_dialect.py").path
+        process.arguments = noiseSuppression ? [scriptPath, "--noise-suppression"] : [scriptPath]
         process.currentDirectoryURL = root
         process.standardInput = input
         process.standardOutput = output
