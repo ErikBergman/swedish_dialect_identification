@@ -4,7 +4,7 @@ Erik har valt födelseort som geografisk proxy för nästa större träning. Det
 
 ## Installation på iMac
 
-Använd en vanlig Terminal på Apple Silicon. Homebrews aktuella stödda installation kräver macOS 15 eller senare. För en privat GitHub-kopia används GitHub CLI-inloggning. Klistra in hela blocket i Terminal. Installation av Homebrew kan begära datorns administratörslösenord, och GitHub kan öppna webbläsaren för inloggning. [Homebrew](https://docs.brew.sh/Installation)
+Använd en vanlig Terminal på Apple Silicon. Homebrews aktuella stödda installation kräver macOS 15 eller senare. Klistra in hela blocket i Terminal. Installation av Homebrew kan begära datorns administratörslösenord. Repot är publikt och kan klonas direkt. [Homebrew](https://docs.brew.sh/Installation)
 
 ```bash
 (
@@ -13,10 +13,7 @@ Använd en vanlig Terminal på Apple Silicon. Homebrews aktuella stödda install
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   fi
   eval "$(/opt/homebrew/bin/brew shellenv)"
-  brew install git gh python@3.14
-  gh auth status --hostname github.com >/dev/null 2>&1 ||
-    gh auth login --hostname github.com --git-protocol https --web
-  gh auth setup-git
+  brew install git python@3.14
   mkdir -p "$HOME/Projects"
   git clone https://github.com/ErikBergman/swedish_dialect_identification.git \
     "$HOME/Projects/swedish_dialect_identification"
@@ -106,3 +103,9 @@ Utanför en interaktiv terminal skrivs läsbara statusrader med längre mellanru
 Alla artefakter ligger under Git-ignorerade `runs/rixvox-birthplace-v1/`. `checkpoint.bin` är modellen, `bookmarks/` innehåller valbara återstartspunkter och `report.json` innehåller validerings- och testmått. Rapporten mäter förutsägelse av födelseort med denna datadelning. Uppväxtort och faktisk dialekt har egna betydelser.
 
 RixVox-v2 publiceras av KBLab under ODC-BY, med originalmaterial från Sveriges riksdag. Källhänvisningar sparas i körplanen. SWERIK bygger på Wikidata, vars strukturerade fakta och koordinater tillhandahålls under CC0. Ljud, personregister, features och modellvikter hålls utanför Git. [RixVox-licens och attribution](https://huggingface.co/datasets/KBLab/rixvox-v2#license) · [SWERIKs datainsamling](https://swerik-project.github.io/blog/2024/The-Swerik-MP-catalog-is-now-available/) · [Wikidatas licens](https://www.wikidata.org/wiki/Wikidata:Licensing)
+
+## Verifiering inför leverans
+
+Installationen har körts i en separat ren klon med ny virtuell Python 3.14-miljö på macOS arm64. Alla 79 tester passerar där. Testerna omfattar hela det nya kommandot med syntetiska Parquet-/WAV-data, återstart mitt i träning och skalning, korrupt senaste checkpoint, återstart från namngivet bokmärke, avbrott mellan sparad epok och bokmärke, dubbletter över person- och splitgränser samt oförändrad modell vid omkörning av färdig träning.
+
+Ett verkligt begränsat nätprov har hämtat de båda SWERIK-tabellerna och Wikidatas koordinatsvar. Registret gav 5 213 personer med entydiga koordinater. Två RixVox-filer gav 7 445 metadatarader, varav 2 216 kandidater efter person-, koordinat- och kvalitetskontroll. En ljudgrupp gav verifierade features för 51 klipp från åtta personer. Detta verifierar dataflödet, medan full datavolym, iMac M1-prestanda och modellens slutliga kvalitet återstår att mäta på den större körningen.
