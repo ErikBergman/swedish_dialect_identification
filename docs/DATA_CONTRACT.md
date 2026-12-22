@@ -37,6 +37,8 @@ Planerat internt manifest: UTF-8 JSONL, en rad per ljudklipp eller segment. Impl
 
 ## Geografisk detalj vid källval
 
+**Nytt beslut för den större RixVox-körningen:** Erik accepterar födelseort som geografisk proxy. Den separata körningen sparar `place_id`, ortskoordinater och Wikidata-revision per person. Den använder målet `birthplace_coordinates_wgs84`, behåller personerna inom samma split och redovisar bortfall. Födelseorten behandlas som en egen etikett. [Körplan och återupptagning](RIXVOX_BIRTHPLACE.md)
+
 Beslut 2026-11-03: NST är bortvalt helt. Träningskällor ska ha dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område knutet till talaren. Spara uppgiftens innebörd, geografiska upplösning och källa. Ett platsnamn eller en koordinat för inspelningsplats, postnummerområde eller valkrets styrker inte i sig uppväxtort. Om en representativ områdespunkt används ska den märkas som sådan; den får inte öka etikettens påstådda precision.
 
 Det [separata koordinatdatasetet](GEOGRAPHY.md) ger `latitude` och `longitude` i WGS84 per ort, postnummer eller postnummerprefix. Vid en framtida koppling till ljudmanifestet ska nyckeltyp, källrevision och matchningsstatus följa med koordinatparet. Saknade eller tvetydiga matchningar lämnas utan koordinatetiketter. Prefixpunkter behåller sin grövre upplösning och källans stödantal.

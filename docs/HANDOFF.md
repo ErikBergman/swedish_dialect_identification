@@ -3,6 +3,12 @@
 Senast uppdaterad: 2026-11-08, Europe/Stockholm.
 Projekt: `/Users/erikbergman/Documents/Programmering/Repos/swedish_dialect_identification`.
 
+## Aktuellt: större RixVox-körning med födelseort
+
+Erik har valt födelseort som geografisk proxy, kompakt Rich-förlopp (variant 1) och uttryckligen beställt GitHub-push. `bash scripts/setup_imac.sh` installerar de låsta träningsberoendena på Apple Silicon. `bash scripts/train_birthplace.sh` bygger egna personkopplingar, koordinater, metadata och features och tränar MFCC/SGD-regressorer för latitud och longitud. Den behöver inga privata Klang-/SweDia-körningar. Samma kommando återupptar efter avbrott. Epokbokmärken och batchbokmärken kan användas med `--resume-from`, som får en separat återstartskatalog. [Installations- och körinstruktioner](RIXVOX_BIRTHPLACE.md)
+
+Födelseortsbeslutet gäller den här nya körningen och ersätter kravet på belagd uppväxt för dess etiketter. Äldre resultat och äldre körkatalogers datakontrakt behålls som historik. Kör inte en full datapreparering eller nattträning automatiskt här. Erik startar den större körningen på iMacen.
+
 ## Första lokala Klang- och RixVox-träningen
 
 `.venv/bin/python -u scripts/train_rixvox_local.py` kompletterar den befintliga Klang-augmenteringen med ett tak på tolv klipp per granskad RixVox-talare inom 50 km. Bara och Fole tillför talare. Uppväxtbelägg, textmetadata och ljudnivå gallras före träning. Utdata och återupptagning ligger i `runs/rixvox-local-klang-v1/`. [Kommando och jämförelsetest](RIXVOX.md#första-lokala-träningskörningen-med-klang-och-rixvox)

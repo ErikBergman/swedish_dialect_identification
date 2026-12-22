@@ -9,6 +9,14 @@ from training_progress import TrainingProgress
 
 
 class TrainingProgressTests(unittest.TestCase):
+    def test_multiunit_batch_uses_actual_elapsed_time(self):
+        output = io.StringIO()
+        with contextlib.redirect_stderr(output), TrainingProgress(10) as display:
+            display.advance(batch_seconds=3, units=3)
+            self.assertEqual(display.completed, 3)
+            self.assertEqual(display.elapsed, 3)
+            self.assertIn("Totalt ~0:00:10 · Kvar ~0:00:07", output.getvalue())
+
     def test_resumed_batches_count_toward_progress_but_not_training_speed(self):
         output = io.StringIO()
         with contextlib.redirect_stderr(output), TrainingProgress(12) as display:

@@ -69,12 +69,12 @@ class TrainingProgress:
         if not self.interactive:
             self.render(force=True)
 
-    def advance(self, *, saved=0, batch_seconds=None):
+    def advance(self, *, saved=0, batch_seconds=None, units=1):
         was_calibrating = self.elapsed < 3
         self.completed += saved
         if batch_seconds is not None:
-            self.completed += 1
-            self.measured_batches += 1
+            self.completed += units
+            self.measured_batches += units
             self.elapsed += batch_seconds
         remaining = self.total - self.completed
         if remaining == 0:

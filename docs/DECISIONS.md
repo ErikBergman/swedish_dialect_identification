@@ -1,5 +1,14 @@
 # Beslutslogg
 
+## Nytt beslut: födelseort, iMac M1 och publicerad träningskod
+
+- Erik väljer födelseort som geografisk etikett för större RixVox-träning och accepterar längre körning över natten eller flera dygn.
+- Körningen är fristående från tidigare privata piloter och använder de entydiga personkopplingarna och födelseorterna i SWERIK, med exakta Wikidata-ID:n för koordinatuppslag.
+- Behåll MFCC/SGD som första större koordinatbaslinje. Standard är alla 944 källfiler, kvalitetssållning, persondelning 70/15/15 och 30 epoker.
+- Rich-variant 1 är vald. Varje träningsbatch sparas, med epokbokmärken och separata återstarter från valda bokmärken.
+- Erik har uttryckligen beställt att uppdateringen ska pushas till GitHub. Ljud, individuella metadata och träningsartefakter hålls lokala.
+- Se [installations- och körplanen](RIXVOX_BIRTHPLACE.md).
+
 ## 2026-11-02: Inriktning och arbetssätt
 
 - Bygg ett avgränsat första ML-projekt med breda dialektområden. Exakta klasser avgörs av datatäckning och etikettkvalitet.

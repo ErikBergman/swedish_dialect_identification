@@ -1,6 +1,16 @@
 # Swedish dialect identification
 
-Ett första maskininlärningsprojekt för att undersöka regionala drag i svenskt tal. Målet är en reproducerbar modell med mer detaljerad geografisk anknytning, där träningsmaterialet har dokumenterad uppväxtort eller ett tydligt avgränsat lokalt område. Faktisk geografisk precision och osäkerhet ska utvärderas.
+Ett maskininlärningsprojekt för att undersöka regionala drag i svenskt tal. Nästa större RixVox-körning använder födelseort som geografisk proxy enligt Eriks beslut. Faktisk geografisk precision och osäkerhet ska utvärderas. De tidigare piloterna med uppväxtort och lokala dialektprov finns kvar för jämförelse.
+
+## Träna födelseortsmodellen på iMac M1
+
+[Installation, start, resurser och bokmärken](docs/RIXVOX_BIRTHPLACE.md). Efter installation från en ren klon:
+
+```bash
+bash scripts/train_birthplace.sh
+```
+
+Samma kommando återupptar efter ett avbrott. Rich visar faserna och återstående tid. Träningen sparar efter varje batch och skapar namngivna bokmärken efter varje epok. Hela flödet bygger sina egna metadata och features från offentliga källor.
 
 ## Första versionen
 
